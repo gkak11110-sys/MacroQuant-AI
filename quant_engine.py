@@ -28,16 +28,65 @@ warnings.filterwarnings("ignore")
 DASHBOARD_JSON = os.path.join(DATA_DIR, "dashboard.json")
 LEDGER_JSON = os.path.join(DATA_DIR, "prediction_log.json")
 
+# 예측 근거(요인 기여도) 그룹 정의
 DRIVER_GROUPS = {
-    "미장 선행(1D)": ["sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "spy_ret_1d", "us_sox_gap_1d"],
-    "기술·추세": ["ret_1d", "ret_5d", "ret_20d", "ret_60d", "ma20_gap", "ma60_gap", "ma120_gap", "rsi_14", "bb_pos"],
-    "반도체·섹터": ["rs_sox_20d", "rs_spy_20d", "sox_ret_5d", "sox_ret_20d", "nvda_ret_5d", "vol_z20"],
+    "미장 선행(1D)": ["sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "us_sox_gap_1d"],
+    "단기 수급·캔들": ["ret_1d", "ret_3d", "ma5_gap", "intraday_ret", "hl_pos", "rsi_14", "bb_pos", "vol_z20", "vol_20d"],
+    "중장기 추세": ["ret_5d", "ret_20d", "ret_60d", "ma20_gap", "ma60_gap", "ma120_gap", "vol_60d"],
+    "반도체·섹터": ["sox_ret_5d", "sox_ret_20d", "sox_ret_60d", "nvda_ret_5d", "rs_sox_5d", "rs_spy_5d", "rs_sox_20d", "rs_spy_20d"],
     "거시·금리·환율": [
-        "tnx_chg_1d", "tnx_chg_20d", "vix_level", "vix_chg_1d", "vix_chg_5d",
-        "dxy_chg_20d", "krw_ret_1d", "krw_chg_20d", "oil_chg_20d",
+        "tnx_level", "tnx_chg_1d", "tnx_chg_5d", "tnx_chg_20d",
+        "vix_level", "vix_chg_1d", "vix_chg_5d",
+        "dxy_chg_5d", "dxy_chg_20d", "krw_ret_1d", "krw_chg_5d", "krw_chg_20d",
+        "oil_chg_20d", "t10y2y", "hy_spread", "cpi_yoy", "unrate",
+    ],
+}
+
+# 구간별 전용 피처 세트 (노이즈·과적합 차단)
+HORIZON_FEATURES = {
+    "day1": [
+        "ret_1d", "ret_3d", "ma5_gap", "intraday_ret", "hl_pos",
+        "rsi_14", "bb_pos", "vol_z20", "vol_20d",
+        "sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "us_sox_gap_1d",
+        "tnx_chg_1d", "vix_chg_1d",
+    ],
+    "short": [
+        "ret_1d", "ret_5d", "ret_20d", "ma5_gap", "ma20_gap",
+        "rsi_14", "bb_pos", "vol_20d", "vol_z20",
+        "sox_ret_1d", "sox_ret_5d", "nvda_ret_5d", "rs_sox_5d", "rs_spy_5d",
+        "vix_level", "vix_chg_5d", "tnx_chg_5d",
+    ],
+    "mid": [
+        "ret_5d", "ret_20d", "ret_60d", "ma20_gap", "ma60_gap", "rsi_14", "vol_20d",
+        "sox_ret_20d", "rs_sox_20d", "rs_spy_20d",
+        "tnx_chg_20d", "vix_level", "dxy_chg_20d", "krw_chg_20d", "oil_chg_20d",
+        "t10y2y", "hy_spread",
+    ],
+    "long": [
+        "ret_20d", "ret_60d", "ma60_gap", "ma120_gap", "vol_60d",
+        "sox_ret_20d", "sox_ret_60d", "rs_sox_20d", "rs_spy_20d",
+        "tnx_level", "tnx_chg_20d", "vix_level", "dxy_chg_20d", "krw_chg_20d",
         "t10y2y", "hy_spread", "cpi_yoy", "unrate",
     ],
 }
+
+# 구간별 정규화 & 앙상블 가중치 (단기일수록 얕은 트리 + 강한 정규화)
+HORIZON_MODEL_CFG = {
+    "day1": {"n_est": 40, "max_depth": 2, "num_leaves": 4, "min_child": 28, "reg_lambda": 5.0, "ridge_alpha": 40.0, "gbm_w": 0.40},
+    "short": {"n_est": 50, "max_depth": 3, "num_leaves": 6, "min_child": 22, "reg_lambda": 3.0, "ridge_alpha": 25.0, "gbm_w": 0.50},
+    "mid": {"n_est": 55, "max_depth": 3, "num_leaves": 7, "min_child": 18, "reg_lambda": 1.5, "ridge_alpha": 15.0, "gbm_w": 0.55},
+    "long": {"n_est": 55, "max_depth": 3, "num_leaves": 7, "min_child": 18, "reg_lambda": 1.5, "ridge_alpha": 15.0, "gbm_w": 0.60},
+}
+
+
+def get_horizon_features(h_key: str, market: str) -> list[str]:
+    base = list(HORIZON_FEATURES.get(h_key, HORIZON_FEATURES["mid"]))
+    # 단기 환율 피처는 시장 특성에 맞게 분리 (국장=원/달러, 미장=달러인덱스)
+    if h_key == "day1":
+        base.append("krw_ret_1d" if market == "KR" else "dxy_chg_5d")
+    elif h_key == "short":
+        base.append("krw_chg_5d" if market == "KR" else "dxy_chg_5d")
+    return base
 
 
 def download_universe_prices(symbols: list[str]) -> dict[str, pd.DataFrame]:
@@ -87,23 +136,30 @@ def compute_rsi(series: pd.Series, period: int = 14) -> pd.Series:
 def build_macro_features(macro_df: pd.DataFrame) -> pd.DataFrame:
     mf = pd.DataFrame(index=macro_df.index)
 
-    # 1일 미장·거시 선행 피처 (국장 익일 예측 핵심)
+    # 1일 미장·거시 선행 피처
     mf["sox_ret_1d"] = macro_df["sox"].pct_change(1) if "sox" in macro_df else np.nan
     mf["nvda_ret_1d"] = macro_df["nvda"].pct_change(1) if "nvda" in macro_df else np.nan
     mf["ixic_ret_1d"] = macro_df["ixic"].pct_change(1) if "ixic" in macro_df else np.nan
-    mf["spy_ret_1d"] = macro_df["spy"].pct_change(1) if "spy" in macro_df else np.nan
     mf["tnx_chg_1d"] = macro_df["tnx"].diff(1) if "tnx" in macro_df else np.nan
     mf["vix_chg_1d"] = macro_df["vix"].diff(1) if "vix" in macro_df else np.nan
     mf["krw_ret_1d"] = macro_df["krw"].pct_change(1) if "krw" in macro_df else np.nan
 
-    # 중·장기 섹터 및 거시 추세 피처
+    # 5일 단기 스윙 피처
     mf["sox_ret_5d"] = macro_df["sox"].pct_change(5) if "sox" in macro_df else np.nan
-    mf["sox_ret_20d"] = macro_df["sox"].pct_change(20) if "sox" in macro_df else np.nan
     mf["nvda_ret_5d"] = macro_df["nvda"].pct_change(5) if "nvda" in macro_df else np.nan
+    mf["spy_ret_5d"] = macro_df["spy"].pct_change(5) if "spy" in macro_df else np.nan
+    mf["tnx_chg_5d"] = macro_df["tnx"].diff(5) if "tnx" in macro_df else np.nan
+    mf["vix_chg_5d"] = macro_df["vix"].diff(5) if "vix" in macro_df else np.nan
+    mf["dxy_chg_5d"] = macro_df["dxy"].pct_change(5) if "dxy" in macro_df else np.nan
+    mf["krw_chg_5d"] = macro_df["krw"].pct_change(5) if "krw" in macro_df else np.nan
+
+    # 중·장기 거시 및 섹터 사이클 피처
+    mf["sox_ret_20d"] = macro_df["sox"].pct_change(20) if "sox" in macro_df else np.nan
+    mf["sox_ret_60d"] = macro_df["sox"].pct_change(60) if "sox" in macro_df else np.nan
     mf["spy_ret_20d"] = macro_df["spy"].pct_change(20) if "spy" in macro_df else np.nan
+    mf["tnx_level"] = macro_df["tnx"] if "tnx" in macro_df else np.nan
     mf["tnx_chg_20d"] = macro_df["tnx"].diff(20) if "tnx" in macro_df else np.nan
     mf["vix_level"] = macro_df["vix"] if "vix" in macro_df else np.nan
-    mf["vix_chg_5d"] = macro_df["vix"].diff(5) if "vix" in macro_df else np.nan
     mf["dxy_chg_20d"] = macro_df["dxy"].pct_change(20) if "dxy" in macro_df else np.nan
     mf["krw_chg_20d"] = macro_df["krw"].pct_change(20) if "krw" in macro_df else np.nan
     mf["oil_chg_20d"] = macro_df["oil"].pct_change(20) if "oil" in macro_df else np.nan
@@ -115,58 +171,71 @@ def build_macro_features(macro_df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_features(df: pd.DataFrame, macro_feat_df: pd.DataFrame, market: str) -> pd.DataFrame:
+    o = df["Open"]
+    h = df["High"]
+    l = df["Low"]
     c = df["Close"]
     v = df["Volume"].replace(0, np.nan)
     f = pd.DataFrame(index=df.index)
 
-    # 1) 종목 자체 기술적·변동성 피처
+    # 1) 단기 수급·캔들·변동성 피처
     f["ret_1d"] = c.pct_change(1)
+    f["ret_3d"] = c.pct_change(3)
     f["ret_5d"] = c.pct_change(5)
     f["ret_20d"] = c.pct_change(20)
     f["ret_60d"] = c.pct_change(60)
+
+    f["intraday_ret"] = (c - o) / o.replace(0, np.nan)
+    hl_range = (h - l).replace(0, np.nan)
+    f["hl_pos"] = ((c - l) / hl_range).clip(0.0, 1.0) - 0.5
+
+    f["ma5_gap"] = c / c.rolling(5).mean() - 1.0
     f["ma20_gap"] = c / c.rolling(20).mean() - 1.0
     f["ma60_gap"] = c / c.rolling(60).mean() - 1.0
     f["ma120_gap"] = c / c.rolling(120).mean() - 1.0
+
     f["vol_20d"] = f["ret_1d"].rolling(20).std()
+    f["vol_60d"] = f["ret_1d"].rolling(60).std()
     f["rsi_14"] = (compute_rsi(c, 14) - 50.0) / 50.0
     std20 = c.rolling(20).std().replace(0, np.nan)
     f["bb_pos"] = (c - c.rolling(20).mean()) / (2.0 * std20)
     f["vol_z20"] = (v - v.rolling(20).mean()) / v.rolling(20).std().replace(0, np.nan)
 
-    # 2) 미장·거시 정렬
-    # 동일 날짜 t의 미장 종가(한국시간 t+1 06:00 마감)가 국장 t+1 개장 전 선행변수로 작용
+    # 2) 미장·거시 정렬 (동일 날짜 t 미장 마감 -> 한국 t+1 개장 전 선행 반영)
     m = macro_feat_df.reindex(df.index, method="ffill").copy()
-
-    # 국장 휴장일 직후(미장만 먼저 개장·마감한 경우) 최신 미장 마감 행을 추론 행에 반영
     if market == "KR" and not macro_feat_df.empty and macro_feat_df.index[-1] > df.index[-1]:
         m.iloc[-1] = macro_feat_df.iloc[-1]
 
     for col in [
-        "sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "spy_ret_1d",
-        "sox_ret_5d", "sox_ret_20d", "nvda_ret_5d",
-        "tnx_chg_1d", "tnx_chg_20d", "vix_level", "vix_chg_1d", "vix_chg_5d",
-        "dxy_chg_20d", "krw_ret_1d", "krw_chg_20d", "oil_chg_20d",
-        "t10y2y", "hy_spread", "cpi_yoy", "unrate",
+        "sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d",
+        "sox_ret_5d", "sox_ret_20d", "sox_ret_60d", "nvda_ret_5d",
+        "tnx_level", "tnx_chg_1d", "tnx_chg_5d", "tnx_chg_20d",
+        "vix_level", "vix_chg_1d", "vix_chg_5d",
+        "dxy_chg_5d", "dxy_chg_20d", "krw_ret_1d", "krw_chg_5d", "krw_chg_20d",
+        "oil_chg_20d", "t10y2y", "hy_spread", "cpi_yoy", "unrate",
     ]:
         f[col] = m[col] if col in m else np.nan
 
-    # 미장 반도체 1일 수익률 vs 직전 종가 수익률 괴리 (갭상승·키맞추기 압력)
+    # 섹터·시장 대비 상대강도 및 갭 괴리
     f["us_sox_gap_1d"] = f["sox_ret_1d"] - f["ret_1d"]
+    f["rs_sox_5d"] = f["ret_5d"] - f["sox_ret_5d"]
+    f["rs_spy_5d"] = f["ret_5d"] - (m["spy_ret_5d"] if "spy_ret_5d" in m else 0.0)
     f["rs_sox_20d"] = f["ret_20d"] - f["sox_ret_20d"]
     f["rs_spy_20d"] = f["ret_20d"] - (m["spy_ret_20d"] if "spy_ret_20d" in m else 0.0)
 
     return f.replace([np.inf, -np.inf], np.nan)
 
 
-def make_lgbm(n_estimators: int = 50):
+def make_lgbm(cfg: dict, n_est_override: int | None = None):
     return lgb.LGBMRegressor(
-        n_estimators=n_estimators,
-        max_depth=3,
-        num_leaves=7,
-        learning_rate=0.06,
+        n_estimators=n_est_override or cfg["n_est"],
+        max_depth=cfg["max_depth"],
+        num_leaves=cfg["num_leaves"],
+        learning_rate=0.05,
         subsample=0.8,
         colsample_bytree=0.8,
-        min_child_samples=18,
+        min_child_samples=cfg["min_child"],
+        reg_lambda=cfg["reg_lambda"],
         force_row_wise=True,
         n_jobs=1,
         random_state=42,
@@ -174,20 +243,34 @@ def make_lgbm(n_estimators: int = 50):
     )
 
 
-def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int) -> dict | None:
+def fit_and_predict_horizon(
+    feat_df: pd.DataFrame,
+    close: pd.Series,
+    h_key: str,
+    h_days: int,
+    market: str,
+) -> dict | None:
     y_all = close.shift(-h_days) / close - 1.0
-    valid_mask = y_all.notna() & feat_df["ma60_gap"].notna()
+    warmup_col = "vol_20d" if h_key in ("day1", "short") else "ma60_gap"
+    valid_mask = y_all.notna() & feat_df[warmup_col].notna()
 
-    y_clip = 0.15 if h_days == 1 else 0.45
-    X_train_full = feat_df.loc[valid_mask]
+    selected_cols = [c for c in get_horizon_features(h_key, market) if c in feat_df.columns]
+    if not selected_cols:
+        return None
+
+    y_clip = 0.15 if h_days == 1 else (0.28 if h_days <= 5 else 0.45)
+    X_train_full = feat_df.loc[valid_mask, selected_cols]
     y_train_full = y_all.loc[valid_mask].clip(-y_clip, y_clip)
 
     n = len(X_train_full)
     if n < 100:
         return None
 
-    feat_cols = list(feat_df.columns)
-    X_latest = feat_df.iloc[[-1]]
+    cfg = HORIZON_MODEL_CFG.get(h_key, HORIZON_MODEL_CFG["mid"])
+    gbm_w = cfg["gbm_w"]
+    ridge_w = 1.0 - gbm_w
+
+    X_latest = feat_df.iloc[[-1]][selected_cols]
 
     # Purged Walk-Forward 검증 (학습-검증 사이 h_days 공백으로 데이터 누수 차단)
     oos_preds, oos_trues = [], []
@@ -201,17 +284,17 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
         if tr_end < 70 or te_end <= te_start:
             continue
 
-        imp = SimpleImputer(strategy="median")
+        imp = SimpleImputer(strategy="median", keep_empty_features=True)
         X_tr = imp.fit_transform(X_train_full.iloc[:tr_end])
         y_tr = y_train_full.iloc[:tr_end].values
         X_te = imp.transform(X_train_full.iloc[te_start:te_end])
         y_te = y_train_full.iloc[te_start:te_end].values
 
-        ridge = Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=15.0))])
+        ridge = Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=cfg["ridge_alpha"]))])
         ridge.fit(X_tr, y_tr)
-        gbm = make_lgbm(45).fit(X_tr, y_tr)
+        gbm = make_lgbm(cfg, max(30, cfg["n_est"] - 10)).fit(X_tr, y_tr)
 
-        pred = 0.55 * gbm.predict(X_te) + 0.45 * ridge.predict(X_te)
+        pred = gbm_w * gbm.predict(X_te) + ridge_w * ridge.predict(X_te)
         oos_preds.extend(pred.tolist())
         oos_trues.extend(y_te.tolist())
 
@@ -222,7 +305,8 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     hit_rate = float(np.mean((oos_preds >= 0) == (oos_trues >= 0)) * 100.0) if len(oos_trues) > 5 else 52.0
     mae_pct = float(np.mean(np.abs(residuals)) * 100.0) if len(oos_trues) > 5 else 5.0
 
-    imp_final = SimpleImputer(strategy="median")
+    # 최종 전체 학습 (전용 피처만 사용)
+    imp_final = SimpleImputer(strategy="median", keep_empty_features=True)
     X_all_imp = imp_final.fit_transform(X_train_full)
     X_lat_imp = imp_final.transform(X_latest)
 
@@ -230,10 +314,10 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     X_all_sc = scaler.fit_transform(X_all_imp)
     X_lat_sc = scaler.transform(X_lat_imp)
 
-    ridge_final = Ridge(alpha=15.0).fit(X_all_sc, y_train_full.values)
-    gbm_final = make_lgbm(55).fit(X_all_imp, y_train_full.values)
+    ridge_final = Ridge(alpha=cfg["ridge_alpha"]).fit(X_all_sc, y_train_full.values)
+    gbm_final = make_lgbm(cfg).fit(X_all_imp, y_train_full.values)
 
-    pred_ret = float(0.55 * gbm_final.predict(X_lat_imp)[0] + 0.45 * ridge_final.predict(X_lat_sc)[0])
+    pred_ret = float(gbm_w * gbm_final.predict(X_lat_imp)[0] + ridge_w * ridge_final.predict(X_lat_sc)[0])
 
     cur_vol = float(feat_df["vol_20d"].iloc[-1]) if pd.notna(feat_df["vol_20d"].iloc[-1]) else 0.02
     med_vol = float(feat_df["vol_20d"].median()) if pd.notna(feat_df["vol_20d"].median()) else 0.02
@@ -254,11 +338,15 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     z = pred_ret / expected_sigma
     up_prob = max(15.0, min(85.0, 100.0 / (1.0 + math.exp(-1.35 * z))))
 
+    # 해당 구간에서 실제 사용된 피처 그룹만 예측 근거로 분해
     contrib = ridge_final.coef_ * X_lat_sc[0]
-    col_map = dict(zip(feat_cols, contrib))
+    col_map = dict(zip(selected_cols, contrib))
     drivers = []
     for gname, cols in DRIVER_GROUPS.items():
-        val = sum(col_map.get(c, 0.0) for c in cols) * 100.0
+        active_cols = [c for c in cols if c in col_map]
+        if not active_cols:
+            continue
+        val = sum(col_map[c] for c in active_cols) * 100.0
         drivers.append({"name": gname, "impact_pct": round(float(val), 2)})
     drivers.sort(key=lambda d: abs(d["impact_pct"]), reverse=True)
 
@@ -405,13 +493,13 @@ def main():
         eff_news_score = float(t_news.get("score", 0.0)) + float(group_news.get(item["group"], 0.0)) * 0.15
         headline = t_news.get("top_headline", "")
 
+        digits = 2 if item["market"] == "US" else 0
         h_results = {}
         for h_key, h_meta in HORIZONS.items():
-            raw_pred = fit_and_predict_horizon(feat_df, close, h_meta["days"])
+            raw_pred = fit_and_predict_horizon(feat_df, close, h_key, h_meta["days"], item["market"])
             if not raw_pred:
                 continue
             hybrid = apply_hybrid_overlay(raw_pred, h_key, macro_score, eff_news_score, headline)
-            digits = 2 if item["market"] == "US" else 0
             hybrid["target_base"] = round(cur_price * (1.0 + hybrid["base_ret_pct"] / 100.0), digits)
             hybrid["target_bear"] = round(cur_price * (1.0 + hybrid["bear_ret_pct"] / 100.0), digits)
             hybrid["target_bull"] = round(cur_price * (1.0 + hybrid["bull_ret_pct"] / 100.0), digits)
@@ -420,7 +508,6 @@ def main():
         if not h_results:
             continue
 
-        digits = 2 if item["market"] == "US" else 0
         hist_close = close.tail(60)
         stocks_out.append({
             "symbol": sym,
@@ -436,6 +523,7 @@ def main():
             },
             "horizons": h_results,
         })
+
         if idx % 15 == 0 or idx == len(UNIVERSE):
             print(f"[ML 학습] {idx}/{len(UNIVERSE)} 종목 처리 중... ({time.time() - t_ml:.1f}초)", flush=True)
 
