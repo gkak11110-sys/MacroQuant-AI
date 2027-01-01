@@ -1,6 +1,13 @@
+import os
+
+# Linux OpenMP 스레드 충돌(무한 대기) 원천 차단 — 반드시 numpy/lightgbm import 전에 설정
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+
 import json
 import math
-import os
+import time
 import warnings
 from datetime import datetime
 
@@ -14,14 +21,13 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 from config import DATA_DIR, HORIZONS, KST, UNIVERSE
-from macro_news import MACRO_CSV_PATH, NEWS_MACRO_JSON, run_macro_news, sanitize
+from macro_news import MACRO_CSV_PATH, NEWS_MACRO_JSON, run_macro_news, run_with_timeout, sanitize
 
 warnings.filterwarnings("ignore")
 
 DASHBOARD_JSON = os.path.join(DATA_DIR, "dashboard.json")
 LEDGER_JSON = os.path.join(DATA_DIR, "prediction_log.json")
 
-# 피처 그룹별 한국어 이름 (예측 근거 자동 분해용)
 DRIVER_GROUPS = {
     "기술·추세": ["ret_5d", "ret_20d", "ret_60d", "ma20_gap", "ma60_gap", "ma120_gap", "rsi_14", "bb_pos"],
     "반도체·섹터": ["rs_sox_20d", "rs_spy_20d", "sox_ret_5d", "sox_ret_20d", "nvda_ret_5d", "vol_z20"],
@@ -31,11 +37,23 @@ DRIVER_GROUPS = {
 
 def download_universe_prices(symbols: list[str]) -> dict[str, pd.DataFrame]:
     result = {}
-    batch_size = 25
-    for i in range(0, len(symbols), batch_size):
+    batch_size = 15
+    total_batches = math.ceil(len(symbols) / batch_size)
+
+    for b_idx, i in enumerate(range(0, len(symbols), batch_size), start=1):
         batch = symbols[i:i + batch_size]
         try:
-            raw = yf.download(batch, period="5y", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+            raw = run_with_timeout(
+                35,
+                yf.download,
+                batch,
+                period="5y",
+                auto_adjust=True,
+                progress=False,
+                group_by="ticker",
+                threads=False,
+                timeout=15,
+            )
             for sym in batch:
                 try:
                     sub = raw[sym] if (len(batch) > 1 and isinstance(raw.columns, pd.MultiIndex)) else raw
@@ -47,8 +65,9 @@ def download_universe_prices(symbols: list[str]) -> dict[str, pd.DataFrame]:
                         result[sym] = df
                 except Exception:
                     continue
+            print(f"[주가 수집] 배치 {b_idx}/{total_batches} 완료 (누적 {len(result)}종목)", flush=True)
         except Exception as e:
-            print(f"[WARN] 배치 다운로드 실패 ({batch[:3]}...): {e}")
+            print(f"[WARN] 배치 {b_idx}/{total_batches} 타임아웃/스킵: {e}", flush=True)
     return result
 
 
@@ -65,7 +84,6 @@ def build_features(df: pd.DataFrame, macro_df: pd.DataFrame, market: str) -> pd.
     v = df["Volume"].replace(0, np.nan)
     f = pd.DataFrame(index=df.index)
 
-    # 1) 가격·모멘텀·변동성 피처
     f["ret_1d"] = c.pct_change(1)
     f["ret_5d"] = c.pct_change(5)
     f["ret_20d"] = c.pct_change(20)
@@ -79,7 +97,6 @@ def build_features(df: pd.DataFrame, macro_df: pd.DataFrame, market: str) -> pd.
     f["bb_pos"] = (c - c.rolling(20).mean()) / (2.0 * std20)
     f["vol_z20"] = (v - v.rolling(20).mean()) / v.rolling(20).std().replace(0, np.nan)
 
-    # 2) 거시 & 미국 선행지표 결합 (한국 종목은 1일 시프트해 직전 미장 마감 선행 반영)
     m = macro_df.copy()
     if market == "KR":
         m = m.shift(1)
@@ -104,6 +121,22 @@ def build_features(df: pd.DataFrame, macro_df: pd.DataFrame, market: str) -> pd.
     return f.replace([np.inf, -np.inf], np.nan)
 
 
+def make_lgbm(n_estimators: int = 50):
+    return lgb.LGBMRegressor(
+        n_estimators=n_estimators,
+        max_depth=3,
+        num_leaves=7,
+        learning_rate=0.06,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        min_child_samples=18,
+        force_row_wise=True,
+        n_jobs=1,
+        random_state=42,
+        verbose=-1,
+    )
+
+
 def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int) -> dict | None:
     y_all = close.shift(-h_days) / close - 1.0
     valid_mask = y_all.notna() & feat_df["ma60_gap"].notna()
@@ -118,10 +151,10 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     feat_cols = list(feat_df.columns)
     X_latest = feat_df.iloc[[-1]]
 
-    # 1) Purged Walk-Forward 검증 (학습-검증 사이 h_days 공백으로 데이터 누수 차단)
+    # Purged Walk-Forward 검증 (2분할 경량화 -> 속도 2배 향상 + 누수 차단 유지)
     oos_preds, oos_trues = [], []
-    n_splits = 3 if n >= 260 else 1
-    split_points = np.linspace(int(n * 0.52), n - max(25, h_days + 5), n_splits + 1, dtype=int)
+    n_splits = 2 if n >= 220 else 1
+    split_points = np.linspace(int(n * 0.55), n - max(25, h_days + 5), n_splits + 1, dtype=int)
 
     for s_idx in range(n_splits):
         tr_end = split_points[s_idx] - h_days
@@ -138,13 +171,7 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
 
         ridge = Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=15.0))])
         ridge.fit(X_tr, y_tr)
-
-        gbm = lgb.LGBMRegressor(
-            n_estimators=65, max_depth=3, num_leaves=7, learning_rate=0.05,
-            subsample=0.8, colsample_bytree=0.8, min_child_samples=18,
-            random_state=42, verbose=-1, n_jobs=2,
-        )
-        gbm.fit(X_tr, y_tr)
+        gbm = make_lgbm(45).fit(X_tr, y_tr)
 
         pred = 0.55 * gbm.predict(X_te) + 0.45 * ridge.predict(X_te)
         oos_preds.extend(pred.tolist())
@@ -157,7 +184,6 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     hit_rate = float(np.mean((oos_preds >= 0) == (oos_trues >= 0)) * 100.0) if len(oos_trues) > 5 else 52.0
     mae_pct = float(np.mean(np.abs(residuals)) * 100.0) if len(oos_trues) > 5 else 5.0
 
-    # 2) 전체 최신 데이터로 최종 모델 학습
     imp_final = SimpleImputer(strategy="median")
     X_all_imp = imp_final.fit_transform(X_train_full)
     X_lat_imp = imp_final.transform(X_latest)
@@ -167,15 +193,10 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     X_lat_sc = scaler.transform(X_lat_imp)
 
     ridge_final = Ridge(alpha=15.0).fit(X_all_sc, y_train_full.values)
-    gbm_final = lgb.LGBMRegressor(
-        n_estimators=75, max_depth=3, num_leaves=7, learning_rate=0.05,
-        subsample=0.8, colsample_bytree=0.8, min_child_samples=18,
-        random_state=42, verbose=-1, n_jobs=2,
-    ).fit(X_all_imp, y_train_full.values)
+    gbm_final = make_lgbm(55).fit(X_all_imp, y_train_full.values)
 
     pred_ret = float(0.55 * gbm_final.predict(X_lat_imp)[0] + 0.45 * ridge_final.predict(X_lat_sc)[0])
 
-    # 3) 현재 변동성 비례 시나리오 밴드 (비관 15% / 기준 50% / 낙관 85% — 역전 불가)
     cur_vol = float(feat_df["vol_20d"].iloc[-1]) if pd.notna(feat_df["vol_20d"].iloc[-1]) else 0.02
     med_vol = float(feat_df["vol_20d"].median()) if pd.notna(feat_df["vol_20d"].median()) else 0.02
     vol_ratio = max(0.7, min(1.8, cur_vol / max(med_vol, 0.005)))
@@ -190,13 +211,10 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
     bear_ret = min(pred_ret - 0.005, pred_ret + q_low)
     bull_ret = max(pred_ret + 0.005, pred_ret + q_high)
 
-    # 상승 확률 보정 (15% ~ 85% 범위로 과신 방지)
     expected_sigma = max(cur_vol * math.sqrt(h_days), 0.015)
     z = pred_ret / expected_sigma
-    up_prob = 100.0 / (1.0 + math.exp(-1.35 * z))
-    up_prob = max(15.0, min(85.0, up_prob))
+    up_prob = max(15.0, min(85.0, 100.0 / (1.0 + math.exp(-1.35 * z))))
 
-    # 4) 예측 근거(요인 기여도) 분해
     contrib = ridge_final.coef_ * X_lat_sc[0]
     col_map = dict(zip(feat_cols, contrib))
     drivers = []
@@ -219,16 +237,10 @@ def fit_and_predict_horizon(feat_df: pd.DataFrame, close: pd.Series, h_days: int
 def apply_hybrid_overlay(pred: dict, h_key: str, macro_score: int, news_score: float, news_headline: str) -> dict:
     meta = HORIZONS[h_key]
     up_prob = pred["up_prob"]
-    base_ret = pred["base_ret_pct"]
-
-    # 거시 레짐 미세 보정 (장기일수록 가중치 큼)
     macro_shift = ((macro_score - 50.0) / 50.0) * 5.0 * meta["macro_weight"]
-    # 뉴스 촉매 미세 보정 (단기일수록 가중치 큼, risk_score 양수=악재)
     news_shift = max(-8.0, min(8.0, (-news_score / 25.0) * 6.0 * meta["news_weight"]))
-
     final_prob = round(max(15.0, min(85.0, up_prob + macro_shift + news_shift)), 1)
 
-    # 2단계 신호 충돌 감지 (차트는 상승인데 뉴스 강한 악재, 또는 반대)
     divergence = None
     if up_prob >= 55 and news_score >= 18:
         divergence = "충돌 경고: 차트 강세 vs 단기 악재"
@@ -253,7 +265,6 @@ def apply_hybrid_overlay(pred: dict, h_key: str, macro_score: int, news_score: f
         "divergence": divergence,
         "news_score": round(news_score, 1),
         "news_headline": news_headline,
-        "base_ret_pct": base_ret,
     }
 
 
@@ -270,7 +281,6 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
     records = ledger.get("records", [])
     today_str = datetime.now(KST).strftime("%Y-%m-%d")
 
-    # 1) 과거 기록 자동 채점 (목표 거래일 경과 여부 확인)
     for rec in records:
         if rec.get("graded"):
             continue
@@ -288,7 +298,6 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
             rec["abs_err"] = round(abs(actual_ret - rec["pred_ret_pct"]), 2)
             rec["graded"] = True
 
-    # 2) 오늘 예측 신규 박제 (중복 방지)
     existing_keys = {(r["date"], r["symbol"], r["horizon"]) for r in records}
     for s in stocks_out:
         for h_key, h_data in s["horizons"].items():
@@ -303,7 +312,6 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
                     "graded": False,
                 })
 
-    # 최근 12,000건만 유지해 파일 비대화 방지
     records = records[-12000:]
     with open(LEDGER_JSON, "w", encoding="utf-8") as f:
         json.dump(sanitize({"records": records}), f, ensure_ascii=False)
@@ -320,7 +328,7 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
 
 
 def main():
-    # 거시·뉴스 파일이 없으면 먼저 생성
+    t0 = time.time()
     if not os.path.exists(MACRO_CSV_PATH) or not os.path.exists(NEWS_MACRO_JSON):
         run_macro_news()
 
@@ -333,12 +341,13 @@ def main():
     group_news = nm["news"].get("group_news", {})
 
     symbols = [u["symbol"] for u in UNIVERSE]
-    print(f"[INFO] 총 {len(symbols)}개 종목 5년 주가 일괄 수집 시작...")
+    print(f"[INFO] 총 {len(symbols)}개 종목 주가 수집 시작...", flush=True)
     price_map = download_universe_prices(symbols)
-    print(f"[INFO] 수집 성공: {len(price_map)}/{len(symbols)}개")
+    print(f"[INFO] 주가 수집 완료: {len(price_map)}/{len(symbols)}개 ({time.time() - t0:.1f}초)", flush=True)
 
     stocks_out = []
-    for item in UNIVERSE:
+    t_ml = time.time()
+    for idx, item in enumerate(UNIVERSE, start=1):
         sym = item["symbol"]
         df = price_map.get(sym)
         if df is None:
@@ -350,7 +359,6 @@ def main():
         chg_1d = float((close.iloc[-1] / close.iloc[-2] - 1.0) * 100.0) if len(close) > 1 else 0.0
 
         t_news = ticker_news.get(sym, {})
-        # 종목 뉴스가 없으면 소속 섹터 뉴스의 35%를 간접 반영
         eff_news_score = float(t_news.get("score", 0.0)) + float(group_news.get(item["group"], 0.0)) * 0.15
         headline = t_news.get("top_headline", "")
 
@@ -360,9 +368,10 @@ def main():
             if not raw_pred:
                 continue
             hybrid = apply_hybrid_overlay(raw_pred, h_key, macro_score, eff_news_score, headline)
-            hybrid["target_base"] = round(cur_price * (1.0 + hybrid["base_ret_pct"] / 100.0), 2 if item["market"] == "US" else 0)
-            hybrid["target_bear"] = round(cur_price * (1.0 + hybrid["bear_ret_pct"] / 100.0), 2 if item["market"] == "US" else 0)
-            hybrid["target_bull"] = round(cur_price * (1.0 + hybrid["bull_ret_pct"] / 100.0), 2 if item["market"] == "US" else 0)
+            digits = 2 if item["market"] == "US" else 0
+            hybrid["target_base"] = round(cur_price * (1.0 + hybrid["base_ret_pct"] / 100.0), digits)
+            hybrid["target_bear"] = round(cur_price * (1.0 + hybrid["bear_ret_pct"] / 100.0), digits)
+            hybrid["target_bull"] = round(cur_price * (1.0 + hybrid["bull_ret_pct"] / 100.0), digits)
             h_results[h_key] = hybrid
 
         if not h_results:
@@ -379,7 +388,9 @@ def main():
             "horizons": h_results,
         })
 
-    # 전체 모델 Walk-Forward 평균 적중률 + 실전 자동 채점
+        if idx % 15 == 0 or idx == len(UNIVERSE):
+            print(f"[ML 학습] {idx}/{len(UNIVERSE)} 종목 처리 중... ({time.time() - t_ml:.1f}초)", flush=True)
+
     cv_summary = {}
     for h_key in HORIZONS:
         vals = [s["horizons"][h_key]["cv_hit_rate"] for s in stocks_out if h_key in s["horizons"]]
@@ -397,7 +408,7 @@ def main():
 
     with open(DASHBOARD_JSON, "w", encoding="utf-8") as f:
         json.dump(dashboard, f, ensure_ascii=False, indent=2)
-    print(f"[OK] {len(stocks_out)}종목 단·중·장기 예측 및 채점 완료 -> {DASHBOARD_JSON}")
+    print(f"[OK] {len(stocks_out)}종목 완료 -> 총 소요 {time.time() - t0:.1f}초", flush=True)
 
 
 if __name__ == "__main__":
