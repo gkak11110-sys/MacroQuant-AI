@@ -35,6 +35,6 @@ jobs:
             echo "변경 사항 없음"
           else
             git commit -m "chore: intraday news & macro update"
-            git pull --rebase origin main --autostash
+            git pull --rebase -X theirs --autostash origin main
             git push
           fi
