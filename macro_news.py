@@ -1,1 +1,444 @@
+import json
+import math
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
+import feedparser
+import numpy as np
+import pandas as pd
+import requests
+import yfinance as yf
+from deep_translator import GoogleTranslator
+
+from config import DATA_DIR, FRED_SERIES, KST, MACRO_TICKERS, UNIVERSE
+
+os.makedirs(DATA_DIR, exist_ok=True)
+MACRO_CSV_PATH = os.path.join(DATA_DIR, "macro_history.csv")
+NEWS_MACRO_JSON = os.path.join(DATA_DIR, "news_macro.json")
+
+RSS_QUERIES = [
+    {"query": "반도체 관세 OR 수출규제 OR 삼성전자 OR SK하이닉스 OR HBM", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"query": "연준 금리 OR 미국 증시 OR 환율 OR AI 규제 OR 전력기기", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"query": "NVIDIA OR TSMC OR ASML OR semiconductor tariff OR chip export control", "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"query": "Federal Reserve rate OR US inflation OR recession OR AI data center power", "lang": "en", "gl": "US", "ceid": "US:en"},
+]
+
+RISK_LEXICON = {
+    "macro": {
+        "name": "거시·금리",
+        "ko": {
+            "금리 인상": 20, "매파": 15, "스태그플레이션": 24, "경기 침체": 22, "침체 우려": 18,
+            "물가 쇼크": 20, "인플레이션 재점화": 18, "국채금리 급등": 16, "환율 급등": 15,
+            "유가 급등": 14, "긴축": 14, "파월 경고": 16, "신용경색": 22,
+            "금리 인하": -14, "물가 둔화": -12, "연착륙": -12, "비둘기파": -12, "환율 안정": -8,
+        },
+        "en": {
+            "rate hike": 20, "hawkish": 15, "stagflation": 24, "recession": 22, "inflation surge": 20,
+            "hotter than expected": 16, "yield spike": 16, "higher for longer": 16, "tightening": 14,
+            "rate cut": -14, "cooling inflation": -12, "soft landing": -12, "dovish": -12,
+        },
+    },
+    "policy": {
+        "name": "관세·규제",
+        "ko": {
+            "관세 부과": 22, "보복 관세": 24, "관세 폭탄": 22, "관세": 14, "수출 규제": 22,
+            "수출 통제": 22, "반도체 제재": 22, "대중 제재": 18, "AI 규제": 14, "반독점": 15,
+            "보조금 폐지": 18, "지정학": 15, "전쟁": 22, "공급망 차질": 18,
+            "관세 면제": -16, "관세 유예": -14, "규제 완화": -14, "제재 완화": -14, "보조금 확정": -12,
+        },
+        "en": {
+            "tariff": 16, "export control": 22, "chip ban": 24, "sanction": 20, "trade war": 22,
+            "restriction": 15, "blacklisted": 20, "antitrust": 15, "geopolitical": 15, "ai regulation": 12,
+            "tariff exemption": -16, "tariff pause": -14, "ease restriction": -14,
+        },
+    },
+    "semi_ai": {
+        "name": "반도체·AI 실적",
+        "ko": {
+            "어닝 쇼크": 22, "실적 하회": 18, "가이던스 하향": 22, "투자의견 하향": 16,
+            "재고 과잉": 16, "감산": 14, "수율 문제": 18, "발주 취소": 22, "납품 지연": 16,
+            "AI 거품": 16, "고점 논란": 14, "급락": 16, "폭락": 20, "적자 전환": 18,
+            "어닝 서프라이즈": -16, "실적 상회": -14, "사상 최대": -12, "대규모 수주": -16,
+            "공급 계약": -14, "증설": -10, "목표가 상향": -12, "신고가": -10,
+        },
+        "en": {
+            "earnings miss": 22, "guidance cut": 22, "lowered outlook": 20, "downgrade": 16,
+            "oversupply": 16, "yield issue": 18, "order cut": 22, "delay": 14, "ai bubble": 16,
+            "sell-off": 15, "selloff": 15, "plunge": 18, "slump": 15, "weak demand": 18,
+            "earnings beat": -16, "raises guidance": -18, "upgrade": -12, "record revenue": -14,
+            "strong demand": -14, "major order": -14, "rally": -10, "surge": -10,
+        },
+    },
+}
+
+RELIEF_MODIFIERS = {
+    "ko": ["우려 해소", "우려 완화", "피했다", "철회", "면제", "유예", "기각", "벗어나"],
+    "en": ["fears ease", "ease concerns", "avoid", "exempt", "pause tariff", "dismiss", "rebound"],
+}
+
+GLOSSARY = {
+    "매파적인": "매파적(긴축 선호)",
+    "비둘기파적인": "비둘기파적(완화 선호)",
+    "지침을 낮추": "가이던스(실적 전망) 하향",
+    "지침 하향": "가이던스 하향",
+    "칩 금지": "반도체 수출 금지",
+    "칩 주식": "반도체주",
+    "판매 중단": "매도세",
+}
+
+
+def sanitize(obj):
+    if isinstance(obj, dict):
+        return {k: sanitize(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize(v) for v in obj]
+    if isinstance(obj, (np.floating, float)):
+        return None if (math.isnan(obj) or math.isinf(obj)) else round(float(obj), 4)
+    if isinstance(obj, (np.integer, int)):
+        return int(obj)
+    return obj
+
+
+def fetch_fred_series(series_id: str, lag_days: int, yoy: bool) -> pd.Series | None:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    try:
+        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        from io import StringIO
+        df = pd.read_csv(StringIO(r.text))
+        dt = pd.to_datetime(df.iloc[:, 0], errors="coerce")
+        vals = pd.to_numeric(df.iloc[:, 1], errors="coerce")
+        s = pd.Series(vals.values, index=dt).dropna().sort_index()
+        if yoy:
+            s = s.pct_change(12) * 100.0
+            s = s.dropna()
+        # 발표 시차만큼 미래 방향으로 시프트 -> 과거 학습 시 미래참조 편향 차단
+        s.index = s.index + pd.Timedelta(days=lag_days)
+        return s
+    except Exception as e:
+        print(f"[WARN] FRED {series_id} 수집 실패: {e}")
+        return None
+
+
+def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
+    tickers = list(MACRO_TICKERS.values())
+    raw = yf.download(tickers, period="6y", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+
+    series_map = {}
+    for key, sym in MACRO_TICKERS.items():
+        try:
+            sub = raw[sym] if isinstance(raw.columns, pd.MultiIndex) else raw
+            close = sub["Close"].dropna()
+            close.index = pd.to_datetime(close.index).tz_localize(None)
+            series_map[key] = close
+        except Exception as e:
+            print(f"[WARN] 거시 티커 {sym} 추출 실패: {e}")
+
+    macro_df = pd.DataFrame(series_map).sort_index().ffill()
+
+    # FRED 지표 결합
+    fred_latest = {}
+    for key, meta in FRED_SERIES.items():
+        s = fetch_fred_series(meta["id"], meta["lag_days"], meta["yoy"])
+        if s is not None and not s.empty:
+            fred_latest[key] = round(float(s.iloc[-1]), 2)
+            aligned = s.reindex(macro_df.index, method="ffill")
+            macro_df[key] = aligned
+        else:
+            macro_df[key] = np.nan
+
+    macro_df.to_csv(MACRO_CSV_PATH)
+
+    # 현재 거시 레짐 점수 계산 (0=극단적 위험회피, 50=중립, 100=강한 위험선호)
+    latest = macro_df.iloc[-1]
+    prev20 = macro_df.iloc[-21] if len(macro_df) > 21 else macro_df.iloc[0]
+
+    vix = float(latest.get("vix", 18.0))
+    tnx = float(latest.get("tnx", 4.2))
+    tnx_chg = tnx - float(prev20.get("tnx", tnx))
+    krw = float(latest.get("krw", 1380.0))
+    krw_chg = (krw / float(prev20.get("krw", krw)) - 1.0) * 100.0
+    sox_chg = (float(latest.get("sox", 1.0)) / float(prev20.get("sox", 1.0)) - 1.0) * 100.0
+    spy_chg = (float(latest.get("spy", 1.0)) / float(prev20.get("spy", 1.0)) - 1.0) * 100.0
+    t10y2y = fred_latest.get("t10y2y", 0.2)
+    cpi_yoy = fred_latest.get("cpi_yoy", 2.8)
+    hy = fred_latest.get("hy_spread", 3.5)
+
+    regime_score = 55.0
+    # 1) 변동성·신용
+    if vix >= 28:
+        regime_score -= 22
+    elif vix >= 21:
+        regime_score -= 10
+    elif vix <= 15:
+        regime_score += 8
+    if hy >= 5.0:
+        regime_score -= 15
+    elif hy <= 3.5:
+        regime_score += 5
+
+    # 2) 금리·물가·환율
+    if tnx_chg >= 0.35:
+        regime_score -= 12
+    elif tnx_chg <= -0.25:
+        regime_score += 8
+    if cpi_yoy >= 3.5:
+        regime_score -= 10
+    elif cpi_yoy <= 2.6:
+        regime_score += 6
+    if t10y2y < 0:
+        regime_score -= 8
+    if krw_chg >= 2.5:
+        regime_score -= 8
+    elif krw_chg <= -1.5:
+        regime_score += 5
+
+    # 3) 반도체·증시 모멘텀
+    regime_score += max(-15, min(15, sox_chg * 1.1))
+    regime_score += max(-10, min(10, spy_chg * 1.2))
+    regime_score = int(max(5, min(95, round(regime_score))))
+
+    if regime_score >= 65:
+        regime_label, regime_color = "위험선호 (Risk-On)", "#22c55e"
+    elif regime_score >= 48:
+        regime_label, regime_color = "중립·순환매", "#38bdf8"
+    elif regime_score >= 33:
+        regime_label, regime_color = "금리·변동성 경계", "#f59e0b"
+    else:
+        regime_label, regime_color = "침체·위험회피 (Risk-Off)", "#ef4444"
+
+    macro_snapshot = {
+        "regime_score": regime_score,
+        "regime_label": regime_label,
+        "regime_color": regime_color,
+        "indicators": {
+            "US10Y": {"val": round(tnx, 2), "chg20": round(tnx_chg, 2), "unit": "%", "name": "미 국채 10년"},
+            "VIX": {"val": round(vix, 2), "chg20": round(vix - float(prev20.get("vix", vix)), 2), "unit": "", "name": "공포지수 VIX"},
+            "USDKRW": {"val": round(krw, 1), "chg20": round(krw_chg, 2), "unit": "원", "name": "원/달러 환율"},
+            "SOX": {"val": round(float(latest.get("sox", 0)), 1), "chg20": round(sox_chg, 2), "unit": "%", "name": "필라델피아 반도체"},
+            "T10Y2Y": {"val": t10y2y, "chg20": 0.0, "unit": "%p", "name": "장단기 금리차"},
+            "CPI": {"val": cpi_yoy, "chg20": 0.0, "unit": "%", "name": "미국 CPI(YoY)"},
+        },
+    }
+    return macro_df, macro_snapshot
+
+
+def clean_text(s: str) -> str:
+    return re.sub(r"\s+", " ", (s or "").replace("\n", " ")).strip()
+
+
+def norm_key(title: str) -> str:
+    t = re.sub(r"\s*[-|–]\s*[^-|–]+$", "", title)
+    return re.sub(r"[^a-zA-Z0-9가-힣]", "", t.lower())[:45]
+
+
+def collect_news() -> list[dict]:
+    items = []
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=48)
+
+    for cfg in RSS_QUERIES:
+        url = (
+            f"https://news.google.com/rss/search?q={quote(cfg['query'])}"
+            f"&hl={cfg['lang']}&gl={cfg['gl']}&ceid={cfg['ceid']}"
+        )
+        try:
+            feed = feedparser.parse(url)
+            for entry in feed.entries[:25]:
+                pub = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc) if getattr(entry, "published_parsed", None) else now
+                if pub < cutoff:
+                    continue
+                src = entry.source.title if hasattr(entry, "source") and hasattr(entry.source, "title") else "Google News"
+                items.append({
+                    "title": clean_text(entry.get("title", "")),
+                    "link": entry.get("link", ""),
+                    "source": src,
+                    "lang": cfg["lang"],
+                    "pub_utc": pub,
+                })
+        except Exception as e:
+            print(f"[WARN] RSS 실패: {e}")
+
+    # 핵심 미국 티커 뉴스 보강
+    for sym in ["NVDA", "TSM", "ASML", "MU", "MSFT", "AVGO", "AMD"]:
+        try:
+            for entry in (yf.Ticker(sym).news or [])[:5]:
+                c = entry.get("content") if isinstance(entry.get("content"), dict) else entry
+                title = clean_text(c.get("title", ""))
+                if not title:
+                    continue
+                pub = now
+                if c.get("pubDate"):
+                    try:
+                        pub = datetime.fromisoformat(c["pubDate"].replace("Z", "+00:00"))
+                    except ValueError:
+                        pass
+                if pub < cutoff:
+                    continue
+                link = (c.get("canonicalUrl") or {}).get("url", "") if isinstance(c.get("canonicalUrl"), dict) else c.get("link", "")
+                items.append({"title": title, "link": link, "source": "Yahoo Finance", "lang": "en", "pub_utc": pub})
+        except Exception:
+            pass
+
+    items.sort(key=lambda x: x["pub_utc"], reverse=True)
+    seen, unique = set(), []
+    for it in items:
+        k = norm_key(it["title"])
+        if k and k not in seen:
+            seen.add(k)
+            unique.append(it)
+    return unique
+
+
+def batch_translate(titles: list[str]) -> list[str]:
+    if not titles:
+        return []
+    tr = GoogleTranslator(source="en", target="ko")
+    out = []
+    for i in range(0, len(titles), 10):
+        batch = titles[i:i + 10]
+        try:
+            res = tr.translate("\n".join(batch))
+            lines = [x.strip() for x in res.split("\n")]
+            if len(lines) == len(batch):
+                for line in lines:
+                    for w, f in GLOSSARY.items():
+                        line = line.replace(w, f)
+                    out.append(line)
+                continue
+        except Exception:
+            pass
+        for t in batch:
+            try:
+                time.sleep(0.2)
+                s = tr.translate(t)
+                for w, f in GLOSSARY.items():
+                    s = s.replace(w, f)
+                out.append(s)
+            except Exception:
+                out.append(t)
+    return out
+
+
+def analyze_news(macro_snapshot: dict) -> dict:
+    articles = collect_news()
+    now = datetime.now(timezone.utc)
+    analyzed = []
+
+    for art in articles:
+        txt = art["title"].lower()
+        lang = art["lang"]
+        age_h = (now - art["pub_utc"]).total_seconds() / 3600.0
+        # 시간 감쇄: 6시간 이내 100%, 24시간 65%, 48시간 35%
+        decay = 1.0 if age_h <= 6 else (0.65 if age_h <= 24 else 0.35)
+
+        cat_scores = {"macro": 0.0, "policy": 0.0, "semi_ai": 0.0}
+        for ck, cdata in RISK_LEXICON.items():
+            for kw, w in cdata[lang].items():
+                if kw in txt:
+                    cat_scores[ck] += w * decay
+
+        raw = sum(cat_scores.values())
+        if raw > 0 and any(m in txt for m in RELIEF_MODIFIERS[lang]):
+            raw *= 0.4
+            cat_scores = {k: (v * 0.4 if v > 0 else v) for k, v in cat_scores.items()}
+
+        matched_syms, matched_groups = [], set()
+        for item in UNIVERSE:
+            if any(al in txt for al in item["aliases"]):
+                matched_syms.append(item["symbol"])
+                matched_groups.add(item["group"])
+
+        pcat = max(cat_scores, key=lambda k: abs(cat_scores[k]))
+        if cat_scores[pcat] == 0:
+            pcat = "general"
+
+        analyzed.append({
+            **art,
+            "risk_score": round(raw, 1),
+            "cat_scores": cat_scores,
+            "category": RISK_LEXICON.get(pcat, {}).get("name", "일반"),
+            "symbols": matched_syms[:6],
+            "groups": list(matched_groups),
+        })
+
+    def gauge(val, scale):
+        return int(max(0, min(100, round(30 + (val / scale) * 70))))
+
+    overall = gauge(sum(a["risk_score"] for a in analyzed), 160.0)
+    level = "위험" if overall >= 75 else ("경계" if overall >= 58 else ("주의" if overall >= 38 else "안정"))
+    color = "#ef4444" if overall >= 75 else ("#f97316" if overall >= 58 else ("#eab308" if overall >= 38 else "#22c55e"))
+
+    cat_gauges = {
+        ck: {"name": cdata["name"], "score": gauge(sum(a["cat_scores"][ck] for a in analyzed), 80.0)}
+        for ck, cdata in RISK_LEXICON.items()
+    }
+
+    top_risks = sorted([a for a in analyzed if a["risk_score"] > 2], key=lambda x: x["risk_score"], reverse=True)[:10]
+    top_pos = sorted([a for a in analyzed if a["risk_score"] < -2], key=lambda x: x["risk_score"])[:6]
+
+    # 선별된 영문 기사만 배치 번역
+    en_sel = [a for a in (top_risks + top_pos) if a["lang"] == "en"]
+    for art, ko in zip(en_sel, batch_translate([a["title"] for a in en_sel])):
+        art["title_ko"] = ko
+
+    # 종목별 / 섹터별 뉴스 점수 집계 (2단계 하이브리드 결합용)
+    ticker_news, group_news = {}, {}
+    for a in analyzed:
+        for s in a["symbols"]:
+            ticker_news.setdefault(s, {"score": 0.0, "count": 0, "top_headline": ""})
+            ticker_news[s]["score"] += a["risk_score"]
+            ticker_news[s]["count"] += 1
+            if not ticker_news[s]["top_headline"]:
+                ticker_news[s]["top_headline"] = a.get("title_ko", a["title"])
+        for g in a["groups"]:
+            group_news[g] = group_news.get(g, 0.0) + a["risk_score"]
+
+    # 가독성 최우선 3줄 한국어 브리핑 자동 생성
+    top_cat = max(cat_gauges.values(), key=lambda x: x["score"])
+    briefing = [
+        f"글로벌 거시 환경은 '{macro_snapshot['regime_label']}'({macro_snapshot['regime_score']}점) 국면이며, 미 10년물 {macro_snapshot['indicators']['US10Y']['val']}% · VIX {macro_snapshot['indicators']['VIX']['val']} · 원/달러 {macro_snapshot['indicators']['USDKRW']['val']}원 흐름입니다.",
+        f"뉴스 레이더 종합 위험도는 {overall}점({level})으로, 현재 '{top_cat['name']}'({top_cat['score']}점) 부문의 경계감이 가장 높습니다.",
+        f"최근 48시간 기사 {len(analyzed)}건 중 주요 악재 {len(top_risks)}건, 호재 {len(top_pos)}건이 감지되었습니다."
+        + (f" 핵심 헤드라인: \"{top_risks[0].get('title_ko', top_risks[0]['title'])}\"" if top_risks else " 뚜렷한 돌발 대형 악재는 없습니다."),
+    ]
+
+    def ser(a):
+        return {
+            "title_ko": a.get("title_ko", a["title"]),
+            "title_orig": a["title"] if a["lang"] == "en" else "",
+            "source": a["source"],
+            "link": a["link"],
+            "published_kst": a["pub_utc"].astimezone(KST).strftime("%m/%d %H:%M"),
+            "risk_score": a["risk_score"],
+            "category": a["category"],
+            "symbols": a["symbols"],
+        }
+
+    return {
+        "updated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "analyzed_count": len(analyzed),
+        "overall": {"score": overall, "level": level, "color": color},
+        "briefing": briefing,
+        "categories": cat_gauges,
+        "ticker_news": ticker_news,
+        "group_news": group_news,
+        "top_risks": [ser(a) for a in top_risks],
+        "top_positives": [ser(a) for a in top_pos],
+    }
+
+
+def run_macro_news():
+    _, macro_snap = build_macro_dataset()
+    news_data = analyze_news(macro_snap)
+    payload = sanitize({"macro": macro_snap, "news": news_data})
+    with open(NEWS_MACRO_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"[OK] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) 갱신 완료")
+
+
+if __name__ == "__main__":
+    run_macro_news()
