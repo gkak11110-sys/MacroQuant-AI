@@ -420,17 +420,22 @@ def main():
         if not h_results:
             continue
 
+        digits = 2 if item["market"] == "US" else 0
+        hist_close = close.tail(60)
         stocks_out.append({
             "symbol": sym,
             "name": item["name"],
             "market": item["market"],
             "group": item["group"],
-            "price": round(cur_price, 2 if item["market"] == "US" else 0),
+            "price": round(cur_price, digits),
             "chg_1d": round(chg_1d, 2),
             "last_date": close.index[-1].strftime("%Y-%m-%d"),
+            "history": {
+                "dates": [d.strftime("%y-%m-%d") for d in hist_close.index],
+                "closes": [round(float(v), digits) for v in hist_close.values],
+            },
             "horizons": h_results,
         })
-
         if idx % 15 == 0 or idx == len(UNIVERSE):
             print(f"[ML 학습] {idx}/{len(UNIVERSE)} 종목 처리 중... ({time.time() - t_ml:.1f}초)", flush=True)
 
