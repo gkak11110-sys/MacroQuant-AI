@@ -43,8 +43,8 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 23:47 KST",
-    "analyzed_count": 231,
+    "updated_at_kst": "2027-01-02 00:04 KST",
+    "analyzed_count": 226,
     "overall": {
       "score": 100,
       "level": "위험",
@@ -53,7 +53,7 @@
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
       "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
-      "최근 96시간 기사 231건 중 주요 악재 78건, 호재 4건이 감지되었습니다. 핵심 헤드라인: \"US raises tariff on Canadian autos, intensifying trade war - Reuters\""
+      "최근 96시간 기사 226건 중 주요 악재 74건, 호재 4건이 감지되었습니다. 핵심 헤드라인: \"US raises tariff on Canadian autos, intensifying trade war - Reuters\""
     ],
     "categories": {
       "macro": {
@@ -66,19 +66,34 @@
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 34
+        "score": 36
       }
     },
     "ticker_news": {
-      "NVDA": {
-        "score": 7.0,
-        "count": 22,
-        "top_headline": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest - 24/7 Wall St."
+      "069500.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루"
+      },
+      "005930.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루"
+      },
+      "240810.KQ": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루"
       },
       "MU": {
-        "score": 18.5,
-        "count": 17,
-        "top_headline": "Sandisk or Micron: Here's the Stock I Think Is Better Protected If Memory Prices Fall - The Motley Fool"
+        "score": 21.7,
+        "count": 18,
+        "top_headline": "Sandisk or Micron: Here's the Stock I Think Is Better Protected If Memory Prices Fall"
+      },
+      "NVDA": {
+        "score": 7.0,
+        "count": 25,
+        "top_headline": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest - Yahoo Finance"
       },
       "QQQ": {
         "score": 15.6,
@@ -92,12 +107,12 @@
       },
       "MSFT": {
         "score": 0.0,
-        "count": 4,
+        "count": 5,
         "top_headline": "Snowflake vs. Microsoft: 45% Data Growth vs. a $457B CapEx Hangover—The “Safe” Giant Might Crack First"
       },
       "035420.KS": {
         "score": 40.2,
-        "count": 4,
+        "count": 5,
         "top_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠"
       },
       "TSM": {
@@ -111,24 +126,19 @@
         "top_headline": "Does a stock chart show everything Apple holders earned for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "ADI": {
-        "score": 127.1,
-        "count": 11,
+        "score": 89.1,
+        "count": 9,
         "top_headline": "Does a stock chart show everything Apple holders earned for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "AMD": {
-        "score": 8.4,
-        "count": 8,
+        "score": -7.0,
+        "count": 7,
         "top_headline": "AMD Is Now Bigger Than Micron, Which Earns 17 Times as Much - Yahoo Finance"
-      },
-      "ORCL": {
-        "score": 0.0,
-        "count": 2,
-        "top_headline": "Oracle (ORCL) Stock May Be 41% Undervalued Despite Fresh AI Chip Financing"
       },
       "TSLA": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year"
+        "top_headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year - Yahoo! Finance Canada"
       },
       "ARM": {
         "score": 0.0,
@@ -142,13 +152,13 @@
       },
       "GOOGL": {
         "score": 0.0,
-        "count": 2,
+        "count": 3,
         "top_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq"
       },
       "ASML": {
         "score": 0.0,
-        "count": 6,
-        "top_headline": "ASML gets $7 billion cushion as Congress targets China sales - TheStreet"
+        "count": 4,
+        "top_headline": "Prediction: Here's What ASML Stock Will Be Worth in 5 Years, Now That Its 2030 Sales Forecast Is Within Reach - Nasdaq"
       },
       "SPY": {
         "score": 0.0,
@@ -160,19 +170,9 @@
         "count": 3,
         "top_headline": "President Trump's Portfolio Sells Broadcom Stock and Buys an AI Stock That Could Soar More Than 60% - The Motley Fool"
       },
-      "005930.KS": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "노태문 삼성전자 사장, 전자정보통신산업진흥회장 취임 - 경기일보"
-      },
-      "240810.KQ": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "노태문 삼성전자 사장, 전자정보통신산업진흥회장 취임 - 경기일보"
-      },
       "META": {
         "score": 4.2,
-        "count": 2,
+        "count": 3,
         "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
       },
       "011070.KS": {
@@ -215,14 +215,9 @@
         "count": 2,
         "top_headline": "삼성·SK하이닉스 中 공장 장비 반입 美 승인 해 넘겨 - 매일일보"
       },
-      "069500.KS": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "“코스피 1만 시대 꿈꿨는데”…5100선으로 밀린 코스피, 올해는 웃을까"
-      },
       "360750.KS": {
         "score": 0.0,
-        "count": 3,
+        "count": 2,
         "top_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어"
       },
       "MRVL": {
@@ -236,14 +231,19 @@
         "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - Nasdaq"
       },
       "TLT": {
-        "score": 29.4,
-        "count": 3,
+        "score": 39.2,
+        "count": 4,
         "top_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스"
       },
       "133690.KS": {
         "score": 5.6,
         "count": 1,
         "top_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스"
+      },
+      "ORCL": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback - Yahoo Finance"
       },
       "GLD": {
         "score": 4.9,
@@ -257,10 +257,10 @@
       }
     },
     "group_news": {
-      "반도체 코어": 161.0,
-      "빅테크·AI": 54.9,
-      "지수·ETF": 57.9,
+      "지수·ETF": 67.7,
+      "반도체 코어": 110.8,
       "장비·소부장": 0.0,
+      "빅테크·AI": 54.9,
       "AI인프라·전력": 8.0
     },
     "top_risks": [
@@ -270,18 +270,6 @@
         "source": "Reuters",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
         "published_kst": "01/01 19:10",
-        "risk_score": 38.0,
-        "category": "관세·규제",
-        "symbols": [
-          "ADI"
-        ]
-      },
-      {
-        "title_ko": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates - Motor1.com",
-        "title_orig": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates - Motor1.com",
-        "source": "Motor1.com",
-        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwV054WHZETjBLcFJfLW90YkotdG5WSVlpRFdRVDBoLThtejBsVUhRaGkwQ3kxUUJVaUVQVHYxc2FueTZEVHNDMnFVQkR0eGU1bkRsN2dELVhLVWJCazhLam0tMzVnLXRIY1FMOA?oc=5",
-        "published_kst": "01/01 16:25",
         "risk_score": 38.0,
         "category": "관세·규제",
         "symbols": [
@@ -370,6 +358,16 @@
         "source": "24/7 Wall St.",
         "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSTdXaVFuN1NmZ212YzdCU0NzQ09DcDQ5dlZFUnA0WTlnZWxSUTFRUElYcjFWUWIyVTgwRzlvY3NFTXFUMnF5YmR3M3dMTWY2VzlBSUdDejNfRW5CU0tjNVY5RW90VzQxM1J0MDc2Y2VXQTNfNnVPX043Wk0zc2hBQTV3UlpUbjVaaDVLaVE3VGJ5eEYwUVEyMk1VYVpPVXhpLUJ4dlF2ejRFdWVh?oc=5",
         "published_kst": "01/01 22:52",
+        "risk_score": 16.0,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "2027 could see tariff rates rise to pre-Supreme Court levels — unless Democrats intervene first - Yahoo Finance",
+        "title_orig": "2027 could see tariff rates rise to pre-Supreme Court levels — unless Democrats intervene first - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxORXpfT3VmZTkzOGhtUXZaeW9CNGVNSUQ0WmgwV1dEYmhweko2TEJWR3pSREpNVW9jLVlUR3RvdmIzOVN3dVlQTkotWnNYX3NGV0FycFBIUzh2MWxIVG9QZzhQaTVXYkFDaDNnemhDcEswbTB0R3N0MUh1RktSd2xuczROYWotRTFGSTVNSFhqelpEdXl4YlVvR1B4dFNGQzMtakZubHRyTjlPX0NNWE9UZ1pPR0NsRXlTMnh6WUR5c2xOYkg3RVFYcnlQTi1rSnp6SHBDU2M5Q0paWEJNZnlyekZUb3J4UQ?oc=5",
+        "published_kst": "01/01 21:00",
         "risk_score": 16.0,
         "category": "관세·규제",
         "symbols": []
