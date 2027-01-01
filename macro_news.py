@@ -20,12 +20,13 @@ from config import DATA_DIR, FRED_SERIES, KST, MACRO_TICKERS, UNIVERSE
 os.makedirs(DATA_DIR, exist_ok=True)
 MACRO_CSV_PATH = os.path.join(DATA_DIR, "macro_history.csv")
 NEWS_MACRO_JSON = os.path.join(DATA_DIR, "news_macro.json")
+HISTORY_CSV_PATH = os.path.join(DATA_DIR, "macro_news_history.csv")
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
 }
 
-# 자동 실적 발표일 감시 대상 (글로벌 AI·반도체 풍향계 8종목)
 EARNINGS_WATCH = [
     {"symbol": "NVDA", "name": "엔비디아"},
     {"symbol": "TSM", "name": "TSMC"},
@@ -37,7 +38,6 @@ EARNINGS_WATCH = [
     {"symbol": "AAPL", "name": "애플"},
 ]
 
-# FOMC · 미국 CPI · 삼성전자 잠정실적 등 확정 거시 일정을 코드에 고정하고 싶을 때 추가
 MANUAL_EVENTS = []
 
 RSS_QUERIES = [
@@ -48,7 +48,6 @@ RSS_QUERIES = [
     {"query": "(Microsoft OR Apple OR Broadcom OR Micron OR AMD stock) when:4d", "lang": "en", "gl": "US", "ceid": "US:en"},
 ]
 
-# 구글 뉴스 차단·휴장일 대비 직접 RSS 피드 (항상 병행 수집)
 DIRECT_RSS_FEEDS = [
     {
         "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA,TSM,ASML,AVGO,AMD,MU,MSFT,AAPL&region=US&lang=en-US",
@@ -72,32 +71,33 @@ DIRECT_RSS_FEEDS = [
     },
 ]
 
+# 중립 단어(금리, 환율, fed, inflation) 제거 -> 방향성이 명확한 키워드만 점수 반영
 RISK_LEXICON = {
     "macro": {
         "name": "거시·금리",
         "ko": {
             "금리 인상": 20, "매파": 15, "스태그플레이션": 24, "경기 침체": 22, "침체 우려": 18,
             "물가 쇼크": 20, "인플레이션 재점화": 18, "국채금리 급등": 16, "환율 급등": 15,
-            "유가 급등": 14, "긴축": 14, "파월 경고": 16, "신용경색": 22, "금리": 6, "환율": 6,
+            "유가 급등": 14, "긴축": 14, "파월 경고": 16, "신용경색": 22,
             "금리 인하": -14, "물가 둔화": -12, "연착륙": -12, "비둘기파": -12, "환율 안정": -8,
         },
         "en": {
             "rate hike": 20, "hawkish": 15, "stagflation": 24, "recession": 22, "inflation surge": 20,
             "hotter than expected": 16, "yield spike": 16, "higher for longer": 16, "tightening": 14,
-            "inflation": 7, "fed": 5, "rate cut": -14, "cooling inflation": -12, "soft landing": -12, "dovish": -12,
+            "rate cut": -14, "cooling inflation": -12, "soft landing": -12, "dovish": -12,
         },
     },
     "policy": {
         "name": "관세·규제",
         "ko": {
-            "관세 부과": 22, "보복 관세": 24, "관세 폭탄": 22, "관세": 14, "수출 규제": 22,
-            "수출 통제": 22, "반도체 제재": 22, "대중 제재": 18, "AI 규제": 14, "반독점": 15,
-            "보조금 폐지": 18, "지정학": 15, "전쟁": 22, "공급망 차질": 18,
+            "관세 부과": 20, "보복 관세": 22, "관세 폭탄": 22, "관세": 10, "수출 규제": 20,
+            "수출 통제": 20, "반도체 제재": 22, "대중 제재": 16, "AI 규제": 12, "반독점": 14,
+            "보조금 폐지": 18, "지정학": 14, "전쟁": 20, "공급망 차질": 16,
             "관세 면제": -16, "관세 유예": -14, "규제 완화": -14, "제재 완화": -14, "보조금 확정": -12,
         },
         "en": {
-            "tariff": 16, "export control": 22, "chip ban": 24, "sanction": 20, "trade war": 22,
-            "restriction": 15, "blacklisted": 20, "antitrust": 15, "geopolitical": 15, "ai regulation": 12,
+            "tariff": 12, "export control": 20, "chip ban": 22, "sanction": 18, "trade war": 20,
+            "restriction": 14, "blacklisted": 18, "antitrust": 14, "geopolitical": 14, "ai regulation": 12,
             "tariff exemption": -16, "tariff pause": -14, "ease restriction": -14,
         },
     },
@@ -106,16 +106,16 @@ RISK_LEXICON = {
         "ko": {
             "어닝 쇼크": 22, "실적 하회": 18, "가이던스 하향": 22, "투자의견 하향": 16,
             "재고 과잉": 16, "감산": 14, "수율 문제": 18, "발주 취소": 22, "납품 지연": 16,
-            "AI 거품": 16, "고점 논란": 14, "급락": 16, "폭락": 20, "적자 전환": 18, "하락": 8, "약세": 8,
+            "AI 거품": 16, "고점 논란": 14, "급락": 16, "폭락": 20, "적자 전환": 18, "하락": 6, "약세": 6,
             "어닝 서프라이즈": -16, "실적 상회": -14, "사상 최대": -12, "대규모 수주": -16,
-            "공급 계약": -14, "증설": -10, "목표가 상향": -12, "신고가": -10, "강세": -8, "반등": -8, "상승": -6,
+            "공급 계약": -14, "증설": -10, "목표가 상향": -12, "신고가": -10, "강세": -6, "반등": -6, "상승": -6,
         },
         "en": {
             "earnings miss": 22, "guidance cut": 22, "lowered outlook": 20, "downgrade": 16,
             "oversupply": 16, "yield issue": 18, "order cut": 22, "delay": 14, "ai bubble": 16,
-            "sell-off": 15, "selloff": 15, "plunge": 18, "slump": 15, "weak demand": 18, "drop": 8, "falls": 8, "slide": 8,
+            "sell-off": 15, "selloff": 15, "plunge": 18, "slump": 15, "weak demand": 18, "drop": 6, "falls": 6, "slide": 6,
             "earnings beat": -16, "raises guidance": -18, "upgrade": -12, "record revenue": -14,
-            "strong demand": -14, "major order": -14, "rally": -10, "surge": -10, "jumps": -9, "gains": -7, "soars": -10,
+            "strong demand": -14, "major order": -14, "rally": -10, "surge": -10, "jumps": -9, "gains": -6, "soars": -10,
         },
     },
 }
@@ -344,7 +344,7 @@ def collect_news() -> list[dict]:
     print("[2/4] 한·영 다중 소스 RSS 뉴스 수집 시작...", flush=True)
     items = []
     now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(hours=96)  # 주말·공휴일 대응 4일 창
+    cutoff = now - timedelta(hours=96)
 
     g_cnt = 0
     for cfg in RSS_QUERIES:
@@ -411,7 +411,6 @@ def collect_news() -> list[dict]:
 
 
 def translate_one(text: str, tr: GoogleTranslator) -> str:
-    # 1차: Google Translate JSON 엔드포인트 (개별 번역 · 줄바꿈 깨짐 없음)
     try:
         r = requests.get(
             "https://translate.googleapis.com/translate_a/single",
@@ -428,7 +427,6 @@ def translate_one(text: str, tr: GoogleTranslator) -> str:
     except Exception:
         pass
 
-    # 2차 폴백: deep_translator 개별 호출
     try:
         res = run_with_timeout(6, tr.translate, text)
         if res and res.strip():
@@ -455,6 +453,14 @@ def batch_translate(titles: list[str]) -> list[str]:
         time.sleep(0.12)
     print(f"[번역] 영어 헤드라인 {ok_cnt}/{len(titles)}건 한글 번역 완료", flush=True)
     return out
+
+
+def gauge_smooth(raw_sum: float, n_articles: int, scale: float) -> int:
+    # 기사 수 증가에 따른 100점 포화 방지 (sqrt 정규화 + tanh 포화 완충)
+    norm = raw_sum / math.sqrt(max(n_articles, 20))
+    t = math.tanh(norm / scale)
+    score = 35.0 + (63.0 * t if t >= 0 else 35.0 * t)
+    return int(max(0, min(100, round(score))))
 
 
 def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
@@ -502,30 +508,29 @@ def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
             "groups": list(matched_groups),
         })
 
-    def gauge(val, scale):
-        return int(max(0, min(100, round(30 + (val / scale) * 70))))
-
-    overall = gauge(sum(a["risk_score"] for a in analyzed), 160.0)
+    n_art = len(analyzed)
+    overall = gauge_smooth(sum(a["risk_score"] for a in analyzed), n_art, scale=28.0)
     level = "위험" if overall >= 75 else ("경계" if overall >= 58 else ("주의" if overall >= 38 else "안정"))
     color = "#ef4444" if overall >= 75 else ("#f97316" if overall >= 58 else ("#eab308" if overall >= 38 else "#22c55e"))
 
     cat_gauges = {
-        ck: {"name": cdata["name"], "score": gauge(sum(a["cat_scores"][ck] for a in analyzed), 80.0)}
+        ck: {
+            "name": cdata["name"],
+            "score": gauge_smooth(sum(a["cat_scores"][ck] for a in analyzed), n_art, scale=16.0),
+        }
         for ck, cdata in RISK_LEXICON.items()
     }
 
     top_risks = sorted([a for a in analyzed if a["risk_score"] > 1], key=lambda x: x["risk_score"], reverse=True)[:10]
     top_pos = sorted([a for a in analyzed if a["risk_score"] < -1], key=lambda x: x["risk_score"])[:8]
 
-    # 휴장일 등으로 강한 키워드 기사가 없더라도 최신 주요 기사가 비지 않게 보완
     if not top_risks and analyzed:
         top_risks = analyzed[:6]
     if not top_pos and analyzed:
         pos_fallback = [a for a in analyzed if a not in top_risks][:6]
         top_pos = pos_fallback or analyzed[:6]
 
-    en_sel = []
-    seen_en = set()
+    en_sel, seen_en = [], set()
     for a in (top_risks + top_pos):
         if a["lang"] == "en" and id(a) not in seen_en:
             seen_en.add(id(a))
@@ -544,6 +549,12 @@ def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
         for g in a["groups"]:
             group_news[g] = group_news.get(g, 0.0) + a["risk_score"]
 
+    # 종목·섹터 뉴스 점수도 완만하게 압축 (과도한 확률 쏠림 방지)
+    for s, info in ticker_news.items():
+        info["score"] = round(30.0 * math.tanh(info["score"] / 35.0), 1)
+    for g, val in list(group_news.items()):
+        group_news[g] = round(30.0 * math.tanh(val / 60.0), 1)
+
     top_cat = max(cat_gauges.values(), key=lambda x: x["score"])
     risk_cnt = sum(1 for a in analyzed if a["risk_score"] > 1)
     pos_cnt = sum(1 for a in analyzed if a["risk_score"] < -1)
@@ -551,7 +562,7 @@ def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
     briefing = [
         f"글로벌 거시 환경은 '{macro_snapshot['regime_label']}'({macro_snapshot['regime_score']}점) 국면이며, 미 10년물 {macro_snapshot['indicators']['US10Y']['val']}% · VIX {macro_snapshot['indicators']['VIX']['val']} · 원/달러 {macro_snapshot['indicators']['USDKRW']['val']}원 흐름입니다.",
         f"뉴스 레이더 종합 위험도는 {overall}점({level})으로, 현재 '{top_cat['name']}'({top_cat['score']}점) 부문의 경계감이 가장 높습니다.",
-        f"최근 96시간 기사 {len(analyzed)}건 중 주요 악재 {risk_cnt}건, 호재 {pos_cnt}건이 감지되었습니다."
+        f"최근 96시간 기사 {n_art}건 중 주요 악재 {risk_cnt}건, 호재 {pos_cnt}건이 감지되었습니다."
         + (f" 핵심 헤드라인: \"{top_risks[0].get('title_ko', top_risks[0]['title'])}\"" if top_risks else " 뚜렷한 돌발 대형 악재는 없습니다."),
     ]
 
@@ -569,7 +580,7 @@ def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
 
     return {
         "updated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
-        "analyzed_count": len(analyzed),
+        "analyzed_count": n_art,
         "overall": {"score": overall, "level": level, "color": color},
         "briefing": briefing,
         "categories": cat_gauges,
@@ -660,9 +671,6 @@ def collect_upcoming_events() -> list[dict]:
     return events
 
 
-HISTORY_CSV_PATH = os.path.join(DATA_DIR, "macro_news_history.csv")
-
-
 def append_macro_news_history(macro_snap: dict, news_data: dict):
     today_str = datetime.now(KST).strftime("%Y-%m-%d")
     cats = news_data.get("categories", {})
@@ -698,7 +706,7 @@ def run_macro_news():
         json.dump(payload, f, ensure_ascii=False, indent=2)
     append_macro_news_history(macro_snap, news_data)
     print(
-        f"[4/4] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) + 이벤트({len(events_data)}건) 완료 ({time.time() - t0:.1f}초)",
+        f"[4/4] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건, {news_data['overall']['score']}점) + 이벤트({len(events_data)}건) 완료 ({time.time() - t0:.1f}초)",
         flush=True,
     )
 
