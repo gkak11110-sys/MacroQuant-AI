@@ -9,7 +9,7 @@
     :root {
       --bg: #0b1120; --card: #111827; --card2: #1e293b; --border: #1f2937;
       --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
-      --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+      --green: #22c55e; --red: #ef4444; --amber: #f59e0b; --gold: #facc15;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.45; }
@@ -17,7 +17,9 @@
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
     .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; color: #fff; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; color: #fff; border: none; }
+    .pill-btn { background: #1e293b; border: 1px solid #334155; cursor: pointer; transition: background 0.15s; }
+    .pill-btn:hover { background: #334155; }
     .grid-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 16px; }
     @media (max-width: 960px) { .grid-top { grid-template-columns: 1fr; } }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
@@ -36,30 +38,54 @@
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 12px; }
     .btn { background: var(--card); border: 1px solid #334155; color: #cbd5e1; padding: 8px 13px; border-radius: 9px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
     .btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .btn.fav-active { background: rgba(250, 204, 21, 0.2); border-color: var(--gold); color: var(--gold); }
     select, input[type="search"] { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 11px; border-radius: 9px; font-size: 0.84rem; }
-    .scorebar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); }
+    .scorebar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); align-items: center; }
     .scorechip { background: var(--card); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; }
+    .scorechip.clickable { cursor: pointer; border-color: #334155; color: #e2e8f0; transition: background 0.15s, border-color 0.15s; }
+    .scorechip.clickable:hover { background: #1e293b; border-color: var(--accent); }
     .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 920px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 940px; }
     th { text-align: left; padding: 11px 12px; color: var(--muted); font-size: 0.76rem; border-bottom: 1px solid var(--border); background: #0f172a; }
     td { padding: 11px 12px; border-bottom: 1px solid #1e293b; vertical-align: middle; }
     tr.stock-row { cursor: pointer; transition: background 0.12s; }
     tr.stock-row:hover { background: #1e293b; }
+    tr.stock-row.is-fav { background: rgba(250, 204, 21, 0.045); }
+    tr.stock-row.is-fav:hover { background: rgba(250, 204, 21, 0.10); }
+    tr.stock-row.is-fav td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+    .star-btn { background: none; border: none; cursor: pointer; font-size: 1.15rem; padding: 2px 6px 2px 0; color: #475569; line-height: 1; transition: transform 0.12s, color 0.12s; }
+    .star-btn:hover { transform: scale(1.18); color: var(--gold); }
+    .star-btn.on { color: var(--gold); }
+    .name-cell { display: flex; align-items: flex-start; gap: 4px; }
     .up { color: #4ade80; font-weight: 700; }
     .dn { color: #f87171; font-weight: 700; }
     .tag { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 0.73rem; background: #1e293b; color: #cbd5e1; }
     .tag.warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .prob-bar { width: 84px; height: 6px; background: #334155; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .tag.conf { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); font-weight: 700; margin-left: 4px; }
+    .tag.hit { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); font-weight: 700; }
+    .tag.miss { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); font-weight: 700; }
+    .prob-bar { width: 88px; height: 6px; background: #334155; border-radius: 4px; overflow: hidden; margin-top: 4px; }
     .prob-fill { height: 100%; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; place-items: center; padding: 16px; z-index: 50; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); display: none; place-items: center; padding: 16px; z-index: 50; }
     .modal-bg.open { display: grid; }
-    .modal { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 840px; width: 100%; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .modal { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 860px; width: 100%; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .modal.wide { max-width: 980px; }
     .chart-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
     .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .chart-canvas-wrap { position: relative; height: 270px; width: 100%; }
     .h-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
-    @media (max-width: 680px) { .h-grid { grid-template-columns: 1fr; } .chart-canvas-wrap { height: 230px; } }
+    .ledger-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+    .rank-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 760px) {
+      .h-grid, .rank-grid { grid-template-columns: 1fr; }
+      .ledger-cards { grid-template-columns: repeat(2, 1fr); }
+      .chart-canvas-wrap { height: 230px; }
+    }
     .h-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 0; }
+    .mini-table th { padding: 8px 9px; font-size: 0.74rem; }
+    .mini-table td { padding: 8px 9px; }
+    .empty-box { background: #0f172a; border: 1px dashed #334155; border-radius: 12px; padding: 22px; text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -69,7 +95,8 @@
       <h1>MacroQuant AI v2 <span style="font-size:0.85rem; color:var(--accent); font-weight:500;">Multi-Horizon Hybrid</span></h1>
       <div class="sub" id="updated-meta">데이터를 불러오는 중...</div>
     </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button class="pill pill-btn" onclick="openLedgerModal()">📊 실전 성적표</button>
       <span class="pill" id="macro-badge" style="background:#334155;">거시 국면 로딩 중</span>
       <span class="pill" id="news-badge" style="background:#334155;">뉴스 리스크 로딩 중</span>
     </div>
@@ -103,6 +130,8 @@
     <button class="btn" data-h="mid">중기 (20거래일)</button>
     <button class="btn" data-h="long">장기 (60거래일)</button>
 
+    <button class="btn" id="btn-fav-only">⭐ 즐겨찾기만 (0)</button>
+
     <select id="f-market">
       <option value="ALL">전체 시장</option>
       <option value="KR">한국 (KR)</option>
@@ -118,11 +147,12 @@
     </select>
     <select id="f-signal">
       <option value="ALL">전체 신호</option>
+      <option value="CONF">★ 확신 신호만 (58%+ / 42%-)</option>
       <option value="UP">상승 우위 (55%+)</option>
       <option value="DIV">신호 충돌 경고만</option>
       <option value="DN">하락 경계 (45%-)</option>
     </select>
-    <input type="search" id="f-search" placeholder="종목명·티커 검색 (예: 삼성, NVDA, 변압기)" style="flex:1; min-width:200px;" />
+    <input type="search" id="f-search" placeholder="종목명·티커 검색 (예: 삼성, NVDA, 변압기)" style="flex:1; min-width:180px;" />
   </div>
 
   <div class="scorebar" id="scorebar"></div>
@@ -131,13 +161,13 @@
     <table>
       <thead>
         <tr>
-          <th>종목 (클릭 시 차트·4시나리오)</th>
+          <th>종목 (⭐ 고정 · 클릭 시 차트)</th>
           <th>현재가 (1D)</th>
-          <th>상승 확률 · 신호</th>
+          <th>상승 확률 · 신호 (분류 모델)</th>
           <th>기준 예측 (수익률)</th>
           <th>시나리오 밴드 (비관 ~ 낙관)</th>
           <th>핵심 예측 근거</th>
-          <th>검증 적중률</th>
+          <th>검증 적중률 (전체 / 확신)</th>
         </tr>
       </thead>
       <tbody id="stock-tbody"></tbody>
@@ -145,8 +175,14 @@
   </div>
 </div>
 
+<!-- 종목 상세 & 차트 팝업 -->
 <div class="modal-bg" id="modal-bg">
   <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- 실전 성적표 팝업 -->
+<div class="modal-bg" id="ledger-modal-bg">
+  <div class="modal wide" id="ledger-modal-content"></div>
 </div>
 
 <script>
@@ -154,10 +190,62 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 const fmtPrice = (val, mkt) => val == null ? "-" : (mkt === "KR" ? `${Math.round(val).toLocaleString()}원` : `$${Number(val).toFixed(2)}`);
 const fmtPct = v => v == null ? "-" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
 
-let STATE = { horizon: "day1", newsTab: "risk", nm: null, dash: null, modalSym: null, chartMode: "short" };
+const FAV_KEY = "macroquant_favs_v2";
+const H_LABELS = { day1: "익일 (1D)", short: "단기 (5D)", mid: "중기 (20D)", long: "장기 (60D)" };
+const H_LONG_LABELS = { day1: "익일 (1거래일)", short: "단기 (5거래일)", mid: "중기 (20거래일)", long: "장기 (60거래일)" };
+
+function loadFavs() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveFavs(set) {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch {}
+}
+
+let STATE = {
+  horizon: "day1",
+  newsTab: "risk",
+  nm: null,
+  dash: null,
+  ledger: [],
+  favs: loadFavs(),
+  favOnly: false,
+  modalSym: null,
+  chartMode: "short",
+  ledgerTab: "recent",
+  ledgerH: "ALL",
+  ledgerConfOnly: false,
+};
 let DETAIL_CHART = null;
 
-// 현재가 시점(수직선) 및 현재가 수준(수평선) 표시용 인라인 플러그인
+function updateFavButtonUI() {
+  const btn = document.getElementById("btn-fav-only");
+  btn.textContent = `⭐ 즐겨찾기만 (${STATE.favs.size})`;
+  btn.classList.toggle("fav-active", STATE.favOnly);
+}
+
+function toggleFav(sym, e) {
+  if (e) e.stopPropagation();
+  if (STATE.favs.has(sym)) STATE.favs.delete(sym);
+  else STATE.favs.add(sym);
+  saveFavs(STATE.favs);
+  updateFavButtonUI();
+  renderTable();
+  // 모달이 열려 있고 해당 종목이면 모달 별표도 갱신
+  const mStar = document.getElementById("modal-star-btn");
+  if (mStar && STATE.modalSym === sym) {
+    const on = STATE.favs.has(sym);
+    mStar.classList.toggle("on", on);
+    mStar.textContent = on ? "★" : "☆";
+  }
+}
+
+// 현재가 시점(수직선) 및 현재가 수준(수평선) 플러그인
 const refLinePlugin = {
   id: "refLinePlugin",
   afterDatasetsDraw(chart) {
@@ -212,15 +300,16 @@ function addBusinessDays(dateStr, count) {
 }
 
 function destroyChart() {
-  if (DETAIL_CHART) {
-    DETAIL_CHART.destroy();
-    DETAIL_CHART = null;
-  }
+  if (DETAIL_CHART) { DETAIL_CHART.destroy(); DETAIL_CHART = null; }
 }
 
 function closeModal() {
   destroyChart();
   document.getElementById("modal-bg").classList.remove("open");
+}
+
+function closeLedgerModal() {
+  document.getElementById("ledger-modal-bg").classList.remove("open");
 }
 
 function renderStockChart(s, mode) {
@@ -236,8 +325,6 @@ function renderStockChart(s, mode) {
   const rawCloses = s.history?.closes || [];
   const pastDates = rawDates.length ? rawDates.slice(-maxPast) : [s.last_date?.slice(2) || "현재"];
   const pastCloses = rawCloses.length ? rawCloses.slice(-maxPast) : [s.price];
-
-  // 마지막 실제 종가가 현재가와 일치하도록 보정
   pastCloses[pastCloses.length - 1] = s.price;
 
   const todayIdx = pastCloses.length - 1;
@@ -255,13 +342,7 @@ function renderStockChart(s, mode) {
   for (const h of horizonDefs) {
     const hd = s.horizons?.[h.key];
     if (hd && h.offset <= maxFuture) {
-      anchors.push({
-        offset: h.offset,
-        base: hd.target_base,
-        bear: hd.target_bear,
-        bull: hd.target_bull,
-        tag: h.tag,
-      });
+      anchors.push({ offset: h.offset, base: hd.target_base, bear: hd.target_bear, bull: hd.target_bull, tag: h.tag });
       anchorTags[todayIdx + h.offset] = h.tag;
     }
   }
@@ -286,7 +367,6 @@ function renderStockChart(s, mode) {
   for (let i = 0; i <= todayIdx; i++) histData[i] = pastCloses[i];
   anchorPointRadius[todayIdx] = 4.5;
 
-  // 각 예측 구간 사이를 선형 보간해 끊김 없는 콘(Fan) 생성 + 실제 예측 시점에만 포인트 점 표시
   for (let a = 0; a < anchors.length - 1; a++) {
     const p1 = anchors[a];
     const p2 = anchors[a + 1];
@@ -366,9 +446,7 @@ function renderStockChart(s, mode) {
       interaction: { mode: "index", intersect: false },
       plugins: {
         refLinePlugin: { todayIdx, curPrice: s.price },
-        legend: {
-          labels: { color: "#cbd5e1", boxWidth: 14, font: { size: 11 } },
-        },
+        legend: { labels: { color: "#cbd5e1", boxWidth: 14, font: { size: 11 } } },
         tooltip: {
           backgroundColor: "rgba(15, 23, 42, 0.95)",
           borderColor: "#334155",
@@ -389,10 +467,7 @@ function renderStockChart(s, mode) {
         },
       },
       scales: {
-        x: {
-          ticks: { color: "#94a3b8", maxTicksLimit: 9, font: { size: 11 } },
-          grid: { color: "rgba(30, 41, 59, 0.55)" },
-        },
+        x: { ticks: { color: "#94a3b8", maxTicksLimit: 9, font: { size: 11 } }, grid: { color: "rgba(30, 41, 59, 0.55)" } },
         y: {
           ticks: {
             color: "#94a3b8",
@@ -407,13 +482,20 @@ function renderStockChart(s, mode) {
 }
 
 async function init() {
+  updateFavButtonUI();
   try {
-    const [r1, r2] = await Promise.all([
-      fetch(`./data/news_macro.json?t=${Date.now()}`),
-      fetch(`./data/dashboard.json?t=${Date.now()}`)
+    const ts = Date.now();
+    const [r1, r2, r3] = await Promise.all([
+      fetch(`./data/news_macro.json?t=${ts}`),
+      fetch(`./data/dashboard.json?t=${ts}`),
+      fetch(`./data/prediction_log.json?t=${ts}`).catch(() => null),
     ]);
-    if (r1.ok) STATE.nm = await r1.json();
-    if (r2.ok) STATE.dash = await r2.json();
+    if (r1 && r1.ok) STATE.nm = await r1.json();
+    if (r2 && r2.ok) STATE.dash = await r2.json();
+    if (r3 && r3.ok) {
+      const lj = await r3.json();
+      STATE.ledger = Array.isArray(lj.records) ? lj.records : [];
+    }
     if (STATE.dash?.stocks?.length && !STATE.dash.stocks[0].horizons?.day1) {
       STATE.horizon = "short";
       document.querySelectorAll("[data-h]").forEach(b => b.classList.toggle("active", b.dataset.h === "short"));
@@ -464,10 +546,14 @@ function renderTable() {
     `모델 업데이트: ${d.updated_at_kst} · 총 ${d.stock_count}종목 · 뉴스 업데이트: ${STATE.nm?.news?.updated_at_kst || "-"}`;
 
   const live = d.live_ledger?.[h] || {};
+  const confHit = d.cv_conf_hit_rate?.[h];
+  const confCov = d.cv_conf_coverage?.[h];
+
   document.getElementById("scorebar").innerHTML = `
-    <span class="scorechip">Walk-Forward 검증 평균 적중률: <strong style="color:var(--accent)">${d.cv_avg_hit_rate?.[h] ?? "-"}%</strong></span>
-    <span class="scorechip">실전 누적 채점(${live.graded_count || 0}건): <strong style="color:var(--green)">${live.live_hit_rate != null ? live.live_hit_rate + "%" : "데이터 축적 중"}</strong></span>
-    <span class="scorechip">※ 투자 참고용 퀀트 확률 모델 (확정 수익 보장 아님)</span>`;
+    <span class="scorechip">검증 전체 적중률: <strong style="color:var(--accent)">${d.cv_avg_hit_rate?.[h] ?? "-"}%</strong></span>
+    <span class="scorechip">★ 확신 구간(58%+ / 42%-) 적중률: <strong style="color:var(--gold)">${confHit != null ? confHit + "%" : "-"}</strong>${confCov != null ? ` <span style="font-size:0.74rem;">(출현 ${confCov}%)</span>` : ""}</span>
+    <span class="scorechip clickable" onclick="openLedgerModal()">📊 실전 성적표 (${live.graded_count || 0}건): <strong style="color:var(--green)">${live.live_hit_rate != null ? live.live_hit_rate + "%" : "대기 중"}</strong> ▸</span>
+    <span class="scorechip">※ 투자 참고용 확률 모델</span>`;
 
   const mkt = document.getElementById("f-market").value;
   const grp = document.getElementById("f-group").value;
@@ -475,34 +561,62 @@ function renderTable() {
   const q = document.getElementById("f-search").value.trim().toLowerCase();
 
   let rows = (d.stocks || []).filter(s => s.horizons && s.horizons[h]);
+  if (STATE.favOnly) rows = rows.filter(s => STATE.favs.has(s.symbol));
   if (mkt !== "ALL") rows = rows.filter(s => s.market === mkt);
   if (grp !== "ALL") rows = rows.filter(s => s.group === grp);
+  if (sig === "CONF") rows = rows.filter(s => s.horizons[h].final_up_prob >= 58 || s.horizons[h].final_up_prob <= 42);
   if (sig === "UP") rows = rows.filter(s => s.horizons[h].final_up_prob >= 55);
   if (sig === "DN") rows = rows.filter(s => s.horizons[h].final_up_prob <= 45);
   if (sig === "DIV") rows = rows.filter(s => Boolean(s.horizons[h].divergence));
   if (q) rows = rows.filter(s => s.name.toLowerCase().includes(q) || s.symbol.toLowerCase().includes(q) || s.group.toLowerCase().includes(q));
 
-  rows.sort((a, b) => b.horizons[h].final_up_prob - a.horizons[h].final_up_prob);
+  // 즐겨찾기 항상 최상단 고정 + 그룹 내 상승확률 내림차순
+  rows.sort((a, b) => {
+    const fa = STATE.favs.has(a.symbol) ? 1 : 0;
+    const fb = STATE.favs.has(b.symbol) ? 1 : 0;
+    if (fa !== fb) return fb - fa;
+    return b.horizons[h].final_up_prob - a.horizons[h].final_up_prob;
+  });
+
+  if (!rows.length) {
+    document.getElementById("stock-tbody").innerHTML = `
+      <tr><td colspan="7" style="text-align:center; padding:26px; color:var(--muted);">
+        ${STATE.favOnly ? "즐겨찾기한 종목이 없습니다. 원하는 종목 왼쪽의 ☆ 별표를 눌러 추가해 보세요." : "조건에 맞는 종목이 없습니다."}
+      </td></tr>`;
+    return;
+  }
 
   document.getElementById("stock-tbody").innerHTML = rows.map(s => {
     const hd = s.horizons[h];
+    const isFav = STATE.favs.has(s.symbol);
+    const isConf = hd.is_high_conf ?? (hd.final_up_prob >= 58 || hd.final_up_prob <= 42);
     const pColor = hd.final_up_prob >= 55 ? "#22c55e" : hd.final_up_prob <= 45 ? "#ef4444" : "#eab308";
     const topDrv = (hd.drivers || []).slice(0, 2).map(dr =>
       `<span class="tag">${esc(dr.name)} ${dr.impact_pct >= 0 ? "+" : ""}${dr.impact_pct}%</span>`
     ).join(" ");
+    const confTxt = hd.cv_conf_hit_rate != null ? `확신 <strong style="color:var(--gold)">${hd.cv_conf_hit_rate}%</strong> · ` : "";
+
     return `
-      <tr class="stock-row" data-sym="${esc(s.symbol)}">
+      <tr class="stock-row ${isFav ? 'is-fav' : ''}" data-sym="${esc(s.symbol)}">
         <td>
-          <div style="font-weight:700;">${esc(s.name)}</div>
-          <div style="font-size:0.74rem; color:var(--muted);">${esc(s.symbol)} · ${esc(s.group)}</div>
-          ${hd.divergence ? `<div style="margin-top:4px;"><span class="tag warn">${esc(hd.divergence)}</span></div>` : ""}
+          <div class="name-cell">
+            <button class="star-btn ${isFav ? 'on' : ''}" title="즐겨찾기 고정" onclick="toggleFav('${esc(s.symbol)}', event)">${isFav ? "★" : "☆"}</button>
+            <div>
+              <div style="font-weight:700;">${esc(s.name)}</div>
+              <div style="font-size:0.74rem; color:var(--muted);">${esc(s.symbol)} · ${esc(s.group)}</div>
+              ${hd.divergence ? `<div style="margin-top:4px;"><span class="tag warn">${esc(hd.divergence)}</span></div>` : ""}
+            </div>
+          </div>
         </td>
         <td>
           <div style="font-weight:600;">${fmtPrice(s.price, s.market)}</div>
           <div class="${s.chg_1d >= 0 ? 'up' : 'dn'}" style="font-size:0.76rem;">${fmtPct(s.chg_1d)}</div>
         </td>
         <td>
-          <div style="font-weight:700; color:${pColor};">${hd.final_up_prob}% · ${esc(hd.signal)}</div>
+          <div style="font-weight:700; color:${pColor};">
+            ${hd.final_up_prob}% · ${esc(hd.signal)}
+            ${isConf ? `<span class="tag conf">확신</span>` : ""}
+          </div>
           <div class="prob-bar"><div class="prob-fill" style="width:${hd.final_up_prob}%; background:${pColor};"></div></div>
         </td>
         <td>
@@ -516,7 +630,7 @@ function renderTable() {
         <td>${topDrv}</td>
         <td>
           <strong>${hd.cv_hit_rate}%</strong>
-          <div style="font-size:0.73rem; color:var(--muted);">MAE ±${hd.cv_mae_pct}%</div>
+          <div style="font-size:0.73rem; color:var(--muted);">${confTxt}MAE ±${hd.cv_mae_pct}%</div>
         </td>
       </tr>`;
   }).join("");
@@ -532,28 +646,29 @@ function setChartMode(mode) {
 function openDetail(sym) {
   const s = (STATE.dash?.stocks || []).find(x => x.symbol === sym);
   if (!s) return;
+  closeLedgerModal();
   STATE.modalSym = sym;
   STATE.chartMode = (STATE.horizon === "mid" || STATE.horizon === "long") ? "full" : "short";
+  const isFav = STATE.favs.has(sym);
 
-  const labels = {
-    day1: "익일 (1거래일)",
-    short: "단기 (5거래일)",
-    mid: "중기 (20거래일)",
-    long: "장기 (60거래일)"
-  };
   const cards = ["day1", "short", "mid", "long"].map(k => {
     const hd = s.horizons[k];
     if (!hd) return "";
+    const isConf = hd.is_high_conf ?? (hd.final_up_prob >= 58 || hd.final_up_prob <= 42);
+    const confPart = hd.cv_conf_hit_rate != null ? ` · 확신 <strong style="color:var(--gold)">${hd.cv_conf_hit_rate}%</strong>` : "";
     return `
       <div class="h-card">
-        <div style="font-size:0.8rem; color:var(--accent); font-weight:700;">${labels[k]}</div>
+        <div style="font-size:0.8rem; color:var(--accent); font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+          <span>${H_LONG_LABELS[k]}</span>
+          ${isConf ? `<span class="tag conf">확신 신호</span>` : ""}
+        </div>
         <div style="font-size:1.15rem; font-weight:700; margin:6px 0;">${fmtPrice(hd.target_base, s.market)} <span class="${hd.base_ret_pct>=0?'up':'dn'}" style="font-size:0.88rem;">(${fmtPct(hd.base_ret_pct)})</span></div>
         <div style="font-size:0.8rem; color:var(--muted);">상승 확률: <strong style="color:#fff;">${hd.final_up_prob}%</strong> (${esc(hd.signal)})</div>
         <div style="font-size:0.78rem; margin-top:6px;">
           비관(15%): <span class="dn">${fmtPrice(hd.target_bear, s.market)} (${fmtPct(hd.bear_ret_pct)})</span><br/>
           낙관(85%): <span class="up">${fmtPrice(hd.target_bull, s.market)} (${fmtPct(hd.bull_ret_pct)})</span>
         </div>
-        <div style="margin-top:8px; font-size:0.75rem; color:var(--muted);">검증 적중률 ${hd.cv_hit_rate}% · 평균오차 ±${hd.cv_mae_pct}%</div>
+        <div style="margin-top:8px; font-size:0.75rem; color:var(--muted);">검증 ${hd.cv_hit_rate}%${confPart} · MAE ±${hd.cv_mae_pct}%</div>
       </div>`;
   }).join("");
 
@@ -562,9 +677,12 @@ function openDetail(sym) {
 
   document.getElementById("modal-content").innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
-      <div>
-        <h2 style="margin:0;">${esc(s.name)} <span style="font-size:0.85rem; color:var(--muted);">${esc(s.symbol)}</span></h2>
-        <div class="sub">${esc(s.market)} · ${esc(s.group)} · 현재가 <strong style="color:#fff;">${fmtPrice(s.price, s.market)}</strong> (${s.last_date})</div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button id="modal-star-btn" class="star-btn ${isFav ? 'on' : ''}" style="font-size:1.45rem;" onclick="toggleFav('${esc(s.symbol)}', event)">${isFav ? "★" : "☆"}</button>
+        <div>
+          <h2 style="margin:0;">${esc(s.name)} <span style="font-size:0.85rem; color:var(--muted);">${esc(s.symbol)}</span></h2>
+          <div class="sub">${esc(s.market)} · ${esc(s.group)} · 현재가 <strong style="color:#fff;">${fmtPrice(s.price, s.market)}</strong> (${s.last_date})</div>
+        </div>
       </div>
       <button class="btn" onclick="closeModal()">닫기</button>
     </div>
@@ -590,12 +708,248 @@ function openDetail(sym) {
   renderStockChart(s, STATE.chartMode);
 }
 
+// ── 4번: 실전 성적표 팝업 ──
+function getStockMetaMap() {
+  const m = {};
+  for (const s of (STATE.dash?.stocks || [])) m[s.symbol] = s;
+  return m;
+}
+
+function openLedgerModal() {
+  const gradedAny = STATE.ledger.some(r => r.graded);
+  if (!gradedAny && STATE.ledgerTab === "recent") {
+    STATE.ledgerTab = "recent";
+  }
+  renderLedgerModal();
+  document.getElementById("ledger-modal-bg").classList.add("open");
+}
+
+function setLedgerTab(tab) { STATE.ledgerTab = tab; renderLedgerModal(); }
+function setLedgerH(h) { STATE.ledgerH = h; renderLedgerModal(); }
+function toggleLedgerConf(checked) { STATE.ledgerConfOnly = checked; renderLedgerModal(); }
+
+function renderLedgerModal() {
+  const metaMap = getStockMetaMap();
+  const records = STATE.ledger.map(r => {
+    const sm = metaMap[r.symbol] || {};
+    return {
+      ...r,
+      name: r.name || sm.name || r.symbol,
+      market: r.market || sm.market || (r.symbol.endsWith(".KS") || r.symbol.endsWith(".KQ") ? "KR" : "US"),
+      group: r.group || sm.group || "기타",
+    };
+  });
+
+  const liveSum = STATE.dash?.live_ledger || {};
+  const summaryCards = ["day1", "short", "mid", "long"].map(k => {
+    const info = liveSum[k] || {};
+    const gradedCnt = info.graded_count || 0;
+    const hitTxt = info.live_hit_rate != null ? `${info.live_hit_rate}%` : "대기 중";
+    const confTxt = info.live_conf_hit_rate != null ? `확신 ${info.live_conf_hit_rate}% (${info.conf_graded_count}건)` : "확신 표본 대기";
+    const maeTxt = info.live_mae_pct != null ? `평균오차 ±${info.live_mae_pct}%` : "개장 후 자동 채점";
+    return `
+      <div class="h-card">
+        <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">${H_LONG_LABELS[k]}</div>
+        <div style="font-size:1.2rem; font-weight:700; margin:5px 0; color:${info.live_hit_rate>=55?'#4ade80':info.live_hit_rate!=null?'#f8fafc':'#94a3b8'};">${hitTxt}</div>
+        <div style="font-size:0.75rem; color:#cbd5e1;">누적 채점: <strong>${gradedCnt}건</strong></div>
+        <div style="font-size:0.73rem; color:var(--gold); margin-top:2px;">${confTxt}</div>
+        <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">${maeTxt}</div>
+      </div>`;
+  }).join("");
+
+  let filtered = records;
+  if (STATE.ledgerH !== "ALL") filtered = filtered.filter(r => r.horizon === STATE.ledgerH);
+  if (STATE.ledgerConfOnly) filtered = filtered.filter(r => Boolean(r.high_conf));
+
+  const graded = filtered.filter(r => r.graded).sort((a, b) => (b.actual_date || b.date).localeCompare(a.actual_date || a.date));
+  const pending = filtered.filter(r => !r.graded).sort((a, b) => {
+    const fa = STATE.favs.has(a.symbol) ? 1 : 0;
+    const fb = STATE.favs.has(b.symbol) ? 1 : 0;
+    if (fa !== fb) return fb - fa;
+    return (b.date || "").localeCompare(a.date || "") || ((b.pred_up_prob ?? 50) - (a.pred_up_prob ?? 50));
+  });
+
+  let bodyHtml = "";
+
+  if (STATE.ledgerTab === "recent") {
+    if (!graded.length) {
+      bodyHtml = `
+        <div class="empty-box">
+          <div style="font-size:1rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">아직 채점 완료된 실전 기록이 없습니다.</div>
+          <div>현재 <strong>${pending.length}건</strong>의 예측이 장부(<code>prediction_log.json</code>)에 박제되어 대기 중입니다.<br/>다음 거래일 장 마감 직후 1거래일(1D)부터 자동으로 채점되어 여기에 기록됩니다.</div>
+          <button class="btn active" style="margin-top:12px;" onclick="setLedgerTab('pending')">박제된 대기 내역 ${pending.length}건 보기</button>
+        </div>`;
+    } else {
+      bodyHtml = `
+        <div class="table-wrap" style="margin-top:10px; max-height:420px; overflow:auto;">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>예측일 → 채점일</th>
+                <th>종목</th>
+                <th>구간</th>
+                <th>기준가 → 실제가</th>
+                <th>예측 (상승확률)</th>
+                <th>실제 수익률</th>
+                <th>결과 (오차)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${graded.slice(0, 120).map(r => `
+                <tr class="stock-row" onclick="openDetail('${esc(r.symbol)}')">
+                  <td style="font-size:0.76rem; color:var(--muted);">${esc(r.date)}<br/>→ ${esc(r.actual_date || "-")}</td>
+                  <td>
+                    <div style="font-weight:700;">${esc(r.name)}</div>
+                    <div style="font-size:0.72rem; color:var(--muted);">${esc(r.symbol)} · ${esc(r.group)}</div>
+                  </td>
+                  <td><span class="tag">${H_LABELS[r.horizon] || esc(r.horizon)}</span>${r.high_conf ? `<span class="tag conf">확신</span>` : ""}</td>
+                  <td style="font-size:0.78rem;">${fmtPrice(r.start_price, r.market)}<br/>→ <strong>${fmtPrice(r.actual_price, r.market)}</strong></td>
+                  <td>
+                    <span class="${r.pred_ret_pct>=0?'up':'dn'}">${fmtPct(r.pred_ret_pct)}</span>
+                    ${r.pred_up_prob != null ? `<div style="font-size:0.72rem; color:var(--muted);">확률 ${r.pred_up_prob}%</div>` : ""}
+                  </td>
+                  <td class="${r.actual_ret_pct>=0?'up':'dn'}">${fmtPct(r.actual_ret_pct)}</td>
+                  <td>
+                    <span class="tag ${r.hit ? 'hit' : 'miss'}">${r.hit ? "적중" : "빗나감"}</span>
+                    <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">오차 ±${r.abs_err}%</div>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+  } else if (STATE.ledgerTab === "ranking") {
+    if (!graded.length) {
+      bodyHtml = `<div class="empty-box">채점 완료된 데이터가 쌓이면 섹터별·종목별 실전 적중률 랭킹이 자동 집계됩니다.</div>`;
+    } else {
+      const grpMap = {}, symMap = {};
+      for (const r of graded) {
+        grpMap[r.group] ??= { name: r.group, hits: 0, cnt: 0, err: 0 };
+        grpMap[r.group].hits += r.hit ? 1 : 0;
+        grpMap[r.group].cnt += 1;
+        grpMap[r.group].err += r.abs_err || 0;
+
+        symMap[r.symbol] ??= { symbol: r.symbol, name: r.name, group: r.group, hits: 0, cnt: 0, err: 0 };
+        symMap[r.symbol].hits += r.hit ? 1 : 0;
+        symMap[r.symbol].cnt += 1;
+        symMap[r.symbol].err += r.abs_err || 0;
+      }
+      const grpList = Object.values(grpMap).map(g => ({ ...g, rate: g.hits / g.cnt * 100, mae: g.err / g.cnt }))
+        .sort((a, b) => b.rate - a.rate || b.cnt - a.cnt);
+      const symList = Object.values(symMap).map(s => ({ ...s, rate: s.hits / s.cnt * 100, mae: s.err / s.cnt }))
+        .sort((a, b) => b.rate - a.rate || b.cnt - a.cnt);
+
+      bodyHtml = `
+        <div class="rank-grid">
+          <div class="table-wrap">
+            <div style="padding:10px 12px; font-weight:700; font-size:0.84rem; border-bottom:1px solid var(--border);">섹터별 실전 적중률</div>
+            <table class="mini-table">
+              <thead><tr><th>섹터</th><th>적중률</th><th>채점</th><th>평균오차</th></tr></thead>
+              <tbody>
+                ${grpList.map(g => `
+                  <tr>
+                    <td><strong>${esc(g.name)}</strong></td>
+                    <td class="${g.rate>=55?'up':g.rate<45?'dn':''}">${g.rate.toFixed(1)}%</td>
+                    <td>${g.hits}/${g.cnt}</td>
+                    <td>±${g.mae.toFixed(1)}%</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="max-height:380px; overflow:auto;">
+            <div style="padding:10px 12px; font-weight:700; font-size:0.84rem; border-bottom:1px solid var(--border);">종목별 실전 적중률 (클릭 시 차트)</div>
+            <table class="mini-table">
+              <thead><tr><th>종목</th><th>적중률</th><th>채점</th><th>오차</th></tr></thead>
+              <tbody>
+                ${symList.slice(0, 40).map(s => `
+                  <tr class="stock-row" onclick="openDetail('${esc(s.symbol)}')">
+                    <td><strong>${esc(s.name)}</strong> <span style="font-size:0.72rem; color:var(--muted);">${esc(s.symbol)}</span></td>
+                    <td class="${s.rate>=55?'up':s.rate<45?'dn':''}">${s.rate.toFixed(1)}%</td>
+                    <td>${s.hits}/${s.cnt}</td>
+                    <td>±${s.mae.toFixed(1)}%</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+  } else {
+    bodyHtml = `
+      <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">총 <strong>${pending.length}건</strong>의 예측이 박제되어 채점 대기 중입니다. (즐겨찾기 종목 우선 표시)</div>
+      <div class="table-wrap" style="margin-top:8px; max-height:400px; overflow:auto;">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>박제일</th>
+              <th>종목</th>
+              <th>구간</th>
+              <th>기준가</th>
+              <th>예측 수익률</th>
+              <th>상승 확률</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pending.slice(0, 120).map(r => `
+              <tr class="stock-row ${STATE.favs.has(r.symbol)?'is-fav':''}" onclick="openDetail('${esc(r.symbol)}')">
+                <td style="font-size:0.76rem; color:var(--muted);">${esc(r.date)}</td>
+                <td><strong>${STATE.favs.has(r.symbol) ? "★ " : ""}${esc(r.name)}</strong> <span style="font-size:0.72rem; color:var(--muted);">${esc(r.symbol)}</span></td>
+                <td><span class="tag">${H_LABELS[r.horizon] || esc(r.horizon)}</span>${r.high_conf ? `<span class="tag conf">확신</span>` : ""}</td>
+                <td>${fmtPrice(r.start_price, r.market)}</td>
+                <td class="${r.pred_ret_pct>=0?'up':'dn'}">${fmtPct(r.pred_ret_pct)}</td>
+                <td>${r.pred_up_prob != null ? `<strong>${r.pred_up_prob}%</strong>` : "-"}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  document.getElementById("ledger-modal-content").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+      <div>
+        <h2 style="margin:0;">📊 실전 예측 성적표 <span style="font-size:0.82rem; color:var(--accent); font-weight:500;">Live Accuracy Ledger</span></h2>
+        <div class="sub">매일 박제된 예측값과 실제 종가를 자동 대조 채점 (총 기록 ${records.length}건 · 채점 완료 ${records.filter(r=>r.graded).length}건)</div>
+      </div>
+      <button class="btn" onclick="closeLedgerModal()">닫기</button>
+    </div>
+
+    <div class="ledger-cards">${summaryCards}</div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn ${STATE.ledgerTab==='recent'?'active':''}" style="padding:6px 11px; font-size:0.8rem;" onclick="setLedgerTab('recent')">최근 채점 (예측 vs 실제)</button>
+        <button class="btn ${STATE.ledgerTab==='ranking'?'active':''}" style="padding:6px 11px; font-size:0.8rem;" onclick="setLedgerTab('ranking')">섹터·종목 랭킹</button>
+        <button class="btn ${STATE.ledgerTab==='pending'?'active':''}" style="padding:6px 11px; font-size:0.8rem;" onclick="setLedgerTab('pending')">채점 대기 중 (${pending.length})</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <select onchange="setLedgerH(this.value)" style="padding:5px 9px; font-size:0.8rem;">
+          <option value="ALL" ${STATE.ledgerH==='ALL'?'selected':''}>전체 구간</option>
+          <option value="day1" ${STATE.ledgerH==='day1'?'selected':''}>익일 (1D)</option>
+          <option value="short" ${STATE.ledgerH==='short'?'selected':''}>단기 (5D)</option>
+          <option value="mid" ${STATE.ledgerH==='mid'?'selected':''}>중기 (20D)</option>
+          <option value="long" ${STATE.ledgerH==='long'?'selected':''}>장기 (60D)</option>
+        </select>
+        <label style="font-size:0.8rem; color:#cbd5e1; display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" ${STATE.ledgerConfOnly?'checked':''} onchange="toggleLedgerConf(this.checked)" />
+          확신 신호만
+        </label>
+      </div>
+    </div>
+
+    ${bodyHtml}
+  `;
+}
+
 document.querySelectorAll("[data-h]").forEach(btn => btn.addEventListener("click", () => {
   document.querySelectorAll("[data-h]").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   STATE.horizon = btn.dataset.h;
   renderTable();
 }));
+document.getElementById("btn-fav-only").addEventListener("click", () => {
+  STATE.favOnly = !STATE.favOnly;
+  updateFavButtonUI();
+  renderTable();
+});
 document.getElementById("tab-risk").addEventListener("click", () => {
   STATE.newsTab = "risk";
   document.getElementById("tab-risk").classList.add("active");
@@ -612,14 +966,18 @@ document.getElementById("tab-pos").addEventListener("click", () => {
   document.getElementById(id).addEventListener("input", renderTable)
 );
 document.getElementById("stock-tbody").addEventListener("click", e => {
+  if (e.target.closest(".star-btn")) return;
   const row = e.target.closest("tr.stock-row");
   if (row) openDetail(row.dataset.sym);
 });
 document.getElementById("modal-bg").addEventListener("click", e => {
   if (e.target.id === "modal-bg") closeModal();
 });
+document.getElementById("ledger-modal-bg").addEventListener("click", e => {
+  if (e.target.id === "ledger-modal-bg") closeLedgerModal();
+});
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") { closeModal(); closeLedgerModal(); }
 });
 
 init();
