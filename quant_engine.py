@@ -32,7 +32,7 @@ CONF_HI = 0.58
 CONF_LO = 0.42
 
 DRIVER_GROUPS = {
-    "미장 선행(1D)": ["sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "us_sox_gap_1d"],
+    "미장 선행(1D)": ["sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "us_sox_gap_1d", "ewy_ret_1d", "kr_ewy_gap_1d"],
     "단기 수급·캔들": ["ret_1d", "ret_3d", "ma5_gap", "intraday_ret", "hl_pos", "rsi_14", "bb_pos", "vol_z20", "vol_20d"],
     "중장기 추세": ["ret_5d", "ret_20d", "ret_60d", "ma20_gap", "ma60_gap", "ma120_gap", "vol_60d"],
     "반도체·섹터": ["sox_ret_5d", "sox_ret_20d", "sox_ret_60d", "nvda_ret_5d", "rs_sox_5d", "rs_spy_5d", "rs_sox_20d", "rs_spy_20d"],
@@ -40,7 +40,7 @@ DRIVER_GROUPS = {
         "tnx_level", "tnx_chg_1d", "tnx_chg_5d", "tnx_chg_20d",
         "vix_level", "vix_chg_1d", "vix_chg_5d",
         "dxy_chg_5d", "dxy_chg_20d", "krw_ret_1d", "krw_chg_5d", "krw_chg_20d",
-        "oil_chg_20d", "t10y2y", "hy_spread", "cpi_yoy", "unrate",
+        "ewy_ret_5d", "oil_chg_20d", "t10y2y", "hy_spread", "cpi_yoy", "unrate",
     ],
 }
 
@@ -82,10 +82,27 @@ HORIZON_MODEL_CFG = {
 def get_horizon_features(h_key: str, market: str) -> list[str]:
     base = list(HORIZON_FEATURES.get(h_key, HORIZON_FEATURES["mid"]))
     if h_key == "day1":
-        base.append("krw_ret_1d" if market == "KR" else "dxy_chg_5d")
+        if market == "KR":
+            base.extend(["krw_ret_1d", "ewy_ret_1d", "kr_ewy_gap_1d"])
+        else:
+            base.append("dxy_chg_5d")
     elif h_key == "short":
-        base.append("krw_chg_5d" if market == "KR" else "dxy_chg_5d")
+        if market == "KR":
+            base.extend(["krw_chg_5d", "ewy_ret_5d"])
+        else:
+            base.append("dxy_chg_5d")
     return base
+
+
+def compute_dir_weights(y_reg_vals: np.ndarray, h_days: int) -> np.ndarray:
+    """보합 노이즈(|ret| < dead-zone) 가중치를 0.2로 낮추고, 추세 구간에 가중치 부여."""
+    abs_y = np.abs(y_reg_vals)
+    med = float(np.median(abs_y)) if len(abs_y) else 0.01
+    med = max(med, 0.003)
+    dz = max(0.0025 if h_days == 1 else 0.005, med * 0.35)
+    scale = np.clip(abs_y / med, 0.5, 2.0)
+    weights = np.where(abs_y < dz, 0.20, scale)
+    return weights / max(float(np.mean(weights)), 1e-6)
 
 
 def download_universe_prices(symbols: list[str]) -> dict[str, pd.DataFrame]:
@@ -138,6 +155,7 @@ def build_macro_features(macro_df: pd.DataFrame) -> pd.DataFrame:
     mf["sox_ret_1d"] = macro_df["sox"].pct_change(1) if "sox" in macro_df else np.nan
     mf["nvda_ret_1d"] = macro_df["nvda"].pct_change(1) if "nvda" in macro_df else np.nan
     mf["ixic_ret_1d"] = macro_df["ixic"].pct_change(1) if "ixic" in macro_df else np.nan
+    mf["ewy_ret_1d"] = macro_df["ewy"].pct_change(1) if "ewy" in macro_df else np.nan
     mf["tnx_chg_1d"] = macro_df["tnx"].diff(1) if "tnx" in macro_df else np.nan
     mf["vix_chg_1d"] = macro_df["vix"].diff(1) if "vix" in macro_df else np.nan
     mf["krw_ret_1d"] = macro_df["krw"].pct_change(1) if "krw" in macro_df else np.nan
@@ -145,6 +163,7 @@ def build_macro_features(macro_df: pd.DataFrame) -> pd.DataFrame:
     mf["sox_ret_5d"] = macro_df["sox"].pct_change(5) if "sox" in macro_df else np.nan
     mf["nvda_ret_5d"] = macro_df["nvda"].pct_change(5) if "nvda" in macro_df else np.nan
     mf["spy_ret_5d"] = macro_df["spy"].pct_change(5) if "spy" in macro_df else np.nan
+    mf["ewy_ret_5d"] = macro_df["ewy"].pct_change(5) if "ewy" in macro_df else np.nan
     mf["tnx_chg_5d"] = macro_df["tnx"].diff(5) if "tnx" in macro_df else np.nan
     mf["vix_chg_5d"] = macro_df["vix"].diff(5) if "vix" in macro_df else np.nan
     mf["dxy_chg_5d"] = macro_df["dxy"].pct_change(5) if "dxy" in macro_df else np.nan
@@ -201,7 +220,7 @@ def build_features(df: pd.DataFrame, macro_feat_df: pd.DataFrame, market: str) -
         m.iloc[-1] = macro_feat_df.iloc[-1]
 
     for col in [
-        "sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d",
+        "sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "ewy_ret_1d", "ewy_ret_5d",
         "sox_ret_5d", "sox_ret_20d", "sox_ret_60d", "nvda_ret_5d",
         "tnx_level", "tnx_chg_1d", "tnx_chg_5d", "tnx_chg_20d",
         "vix_level", "vix_chg_1d", "vix_chg_5d",
@@ -211,6 +230,7 @@ def build_features(df: pd.DataFrame, macro_feat_df: pd.DataFrame, market: str) -
         f[col] = m[col] if col in m else np.nan
 
     f["us_sox_gap_1d"] = f["sox_ret_1d"] - f["ret_1d"]
+    f["kr_ewy_gap_1d"] = f["ewy_ret_1d"] - f["ret_1d"]
     f["rs_sox_5d"] = f["ret_5d"] - f["sox_ret_5d"]
     f["rs_spy_5d"] = f["ret_5d"] - (m["spy_ret_5d"] if "spy_ret_5d" in m else 0.0)
     f["rs_sox_20d"] = f["ret_20d"] - f["sox_ret_20d"]
@@ -350,12 +370,13 @@ def fit_and_predict_horizon(
         if len(np.unique(y_tr_cls)) < 2:
             prob_cls = np.full(len(X_te), 0.70 if y_tr_cls[0] == 1 else 0.30)
         else:
+            w_tr = compute_dir_weights(y_tr_reg, h_days)
             logreg = Pipeline([
                 ("sc", StandardScaler()),
                 ("m", LogisticRegression(C=cfg["clf_C"], max_iter=300, random_state=42)),
             ])
-            logreg.fit(X_tr, y_tr_cls)
-            gbm_clf = make_lgbm_clf(cfg, cv_n_est).fit(X_tr, y_tr_cls)
+            logreg.fit(X_tr, y_tr_cls, m__sample_weight=w_tr)
+            gbm_clf = make_lgbm_clf(cfg, cv_n_est).fit(X_tr, y_tr_cls, sample_weight=w_tr)
             prob_cls = gbm_w * gbm_clf.predict_proba(X_te)[:, 1] + lin_w * logreg.predict_proba(X_te)[:, 1]
 
         oos_cls_probs.extend(prob_cls.tolist())
@@ -392,8 +413,11 @@ def fit_and_predict_horizon(
     if len(np.unique(y_dir_full.values)) < 2:
         raw_prob = 0.70 if y_dir_full.values[0] == 1 else 0.30
     else:
-        logreg_final = LogisticRegression(C=cfg["clf_C"], max_iter=300, random_state=42).fit(X_all_sc, y_dir_full.values)
-        gbm_clf_final = make_lgbm_clf(cfg).fit(X_all_imp, y_dir_full.values)
+        w_full = compute_dir_weights(y_reg_full.values, h_days)
+        logreg_final = LogisticRegression(C=cfg["clf_C"], max_iter=300, random_state=42).fit(
+            X_all_sc, y_dir_full.values, sample_weight=w_full
+        )
+        gbm_clf_final = make_lgbm_clf(cfg).fit(X_all_imp, y_dir_full.values, sample_weight=w_full)
         raw_prob = float(
             gbm_w * gbm_clf_final.predict_proba(X_lat_imp)[0, 1]
             + lin_w * logreg_final.predict_proba(X_lat_sc)[0, 1]
@@ -416,7 +440,6 @@ def fit_and_predict_horizon(
     bear_ret = min(pred_ret - min_gap, pred_ret + q_low)
     bull_ret = max(pred_ret + min_gap, pred_ret + q_high)
 
-    # 손익비 (Reward/Risk Ratio = 낙관 상승폭 / 비관 하락폭)
     upside_pct = max(0.0, bull_ret * 100.0)
     downside_pct = max(0.3 if h_days == 1 else 0.5, -bear_ret * 100.0)
     rr_ratio = round(min(9.9, upside_pct / downside_pct), 2)
@@ -457,9 +480,9 @@ def apply_hybrid_overlay(pred: dict, h_key: str, macro_score: int, news_score: f
     is_high_conf = bool(final_prob >= CONF_HI * 100.0 or final_prob <= CONF_LO * 100.0)
 
     divergence = None
-    if up_prob >= 55 and news_score >= 18:
+    if up_prob >= 55 and news_score >= 15:
         divergence = "충돌 경고: 차트 강세 vs 단기 악재"
-    elif up_prob <= 45 and news_score <= -18:
+    elif up_prob <= 45 and news_score <= -15:
         divergence = "반전 주목: 차트 약세 vs 호재 유입"
 
     if final_prob >= 58:
@@ -533,7 +556,7 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
 
     rec_index = {(r["date"], r["symbol"], r["horizon"]): r for r in records}
     for s in stocks_out:
-        base_date = s["last_date"]  # 국장·미장 모두 실제 최종 종가일 기준 박제
+        base_date = s["last_date"]
         for h_key, h_data in s["horizons"].items():
             key = (base_date, s["symbol"], h_key)
             existing = rec_index.get(key)
@@ -555,16 +578,12 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
                 records.append(new_rec)
                 rec_index[key] = new_rec
             elif not existing.get("graded"):
-                existing["start_price"] = s["price"]
-                existing["pred_ret_pct"] = h_data["base_ret_pct"]
-                existing["pred_up_prob"] = h_data["final_up_prob"]
-                existing["rr_ratio"] = h_data["rr_ratio"]
-                existing["high_conf"] = bool(h_data["is_high_conf"])
+                # 최초 박제 예측값 고정(Lock) — 메타 정보 누락분만 보완
                 existing.setdefault("name", s["name"])
                 existing.setdefault("market", s["market"])
                 existing.setdefault("group", s["group"])
 
-    # 미채점 건(장기 60D 포함)은 절대 삭제하지 않고, 채점 완료 건만 최근 50,000건 유지
+    # 미채점 건(장기 60D 포함) 절대 보존 + 채점 완료 건 최대 50,000건 유지
     ungraded_recs = [r for r in records if not r.get("graded")]
     graded_recs = [r for r in records if r.get("graded")][-50000:]
     records = graded_recs + ungraded_recs
