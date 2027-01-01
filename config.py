@@ -13,6 +13,7 @@ HORIZONS = {
 
 # 실시간 시장 거시지표 (yfinance)
 MACRO_TICKERS = {
+    "ewy": "EWY",
     "tnx": "^TNX",        # 미국 10년물 국채금리
     "vix": "^VIX",        # 공포지수 VIX
     "dxy": "DX-Y.NYB",    # 달러인덱스
