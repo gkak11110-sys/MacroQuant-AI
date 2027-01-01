@@ -4,7 +4,7 @@ import os
 import re
 import signal
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 from urllib.parse import quote
 
@@ -21,6 +21,23 @@ os.makedirs(DATA_DIR, exist_ok=True)
 MACRO_CSV_PATH = os.path.join(DATA_DIR, "macro_history.csv")
 NEWS_MACRO_JSON = os.path.join(DATA_DIR, "news_macro.json")
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
+
+# 자동 실적 발표일 감시 대상 (글로벌 AI·반도체 풍향계 8종목)
+EARNINGS_WATCH = [
+    {"symbol": "NVDA", "name": "엔비디아"},
+    {"symbol": "TSM", "name": "TSMC"},
+    {"symbol": "ASML", "name": "ASML"},
+    {"symbol": "AVGO", "name": "브로드컴"},
+    {"symbol": "AMD", "name": "AMD"},
+    {"symbol": "MU", "name": "마이크론"},
+    {"symbol": "MSFT", "name": "마이크로소프트"},
+    {"symbol": "AAPL", "name": "애플"},
+]
+
+# FOMC · 미국 CPI · 삼성전자 잠정실적 등 확정 거시 일정을 코드에 고정하고 싶을 때 추가
+# 형식 예시:
+# {"date": "2027-01-27", "title": "FOMC 금리 결정", "category": "거시", "impact": "high", "symbols": []}
+MANUAL_EVENTS = []
 
 RSS_QUERIES = [
     {"query": "반도체 관세 OR 수출규제 OR 삼성전자 OR SK하이닉스 OR HBM", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
@@ -153,7 +170,7 @@ def fetch_fred_series(series_id: str, lag_days: int, yoy: bool) -> pd.Series | N
 
 
 def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
-    print("[1/3] 글로벌 거시지표 수집 시작...", flush=True)
+    print("[1/4] 글로벌 거시지표 수집 시작...", flush=True)
     tickers = list(MACRO_TICKERS.values())
     raw = run_with_timeout(
         45,
@@ -191,7 +208,7 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
             macro_df[key] = np.nan
 
     macro_df.to_csv(MACRO_CSV_PATH)
-    print(f"[1/3] 거시지표 저장 완료 ({len(macro_df)}행)", flush=True)
+    print(f"[1/4] 거시지표 저장 완료 ({len(macro_df)}행)", flush=True)
 
     latest = macro_df.iloc[-1]
     prev20 = macro_df.iloc[-21] if len(macro_df) > 21 else macro_df.iloc[0]
@@ -275,7 +292,7 @@ def norm_key(title: str) -> str:
 
 
 def collect_news() -> list[dict]:
-    print("[2/3] 한·영 RSS 뉴스 수집 시작...", flush=True)
+    print("[2/4] 한·영 RSS 뉴스 수집 시작...", flush=True)
     items = []
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=48)
@@ -311,7 +328,7 @@ def collect_news() -> list[dict]:
         if k and k not in seen:
             seen.add(k)
             unique.append(it)
-    print(f"[2/3] 중복 제거 후 뉴스 {len(unique)}건 확보", flush=True)
+    print(f"[2/4] 중복 제거 후 뉴스 {len(unique)}건 확보", flush=True)
     return unique
 
 
@@ -441,14 +458,100 @@ def analyze_news(macro_snapshot: dict) -> dict:
     }
 
 
+def _to_date(val) -> date | None:
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    if isinstance(val, pd.Timestamp):
+        return val.date()
+    try:
+        ts = pd.to_datetime(val, errors="coerce")
+        return None if pd.isna(ts) else ts.date()
+    except Exception:
+        return None
+
+
+def extract_earnings_date(cal) -> date | None:
+    if cal is None:
+        return None
+    raw_val = None
+    if isinstance(cal, dict):
+        raw_val = cal.get("Earnings Date")
+    elif isinstance(cal, pd.DataFrame) and not cal.empty:
+        if "Earnings Date" in cal.index:
+            raw_val = cal.loc["Earnings Date"].values.tolist()
+        elif "Earnings Date" in cal.columns:
+            raw_val = cal["Earnings Date"].values.tolist()
+
+    if raw_val is None:
+        return None
+    if isinstance(raw_val, (list, tuple, np.ndarray, pd.Series)):
+        dates = [d for d in (_to_date(x) for x in raw_val) if d is not None]
+        return min(dates) if dates else None
+    return _to_date(raw_val)
+
+
+def collect_upcoming_events() -> list[dict]:
+    print("[3/4] 글로벌 핵심 실적·이벤트 D-Day 수집 시작...", flush=True)
+    today_kst = datetime.now(KST).date()
+    events = []
+
+    # 1) 코드에 등록된 확정 거시·실적 일정
+    for ev in MANUAL_EVENTS:
+        d = _to_date(ev.get("date"))
+        if d is None or d < today_kst - timedelta(days=1) or d > today_kst + timedelta(days=90):
+            continue
+        events.append({
+            "date": d.strftime("%Y-%m-%d"),
+            "title": str(ev.get("title", "")).strip(),
+            "category": str(ev.get("category", "거시")),
+            "impact": str(ev.get("impact", "high")),
+            "symbols": list(ev.get("symbols", [])),
+            "source": "manual",
+        })
+
+    # 2) 글로벌 핵심 AI·반도체 8종목 실적 발표일 자동 조회 (총 25초 예산)
+    t_start = time.time()
+    for item in EARNINGS_WATCH:
+        if time.time() - t_start > 25:
+            print("[WARN] 실적 일정 수집 시간 예산 초과 -> 나머지 스킵", flush=True)
+            break
+        sym = item["symbol"]
+        try:
+            cal = run_with_timeout(5, lambda s=sym: yf.Ticker(s).calendar)
+            ed = extract_earnings_date(cal)
+            if ed and today_kst - timedelta(days=1) <= ed <= today_kst + timedelta(days=75):
+                events.append({
+                    "date": ed.strftime("%Y-%m-%d"),
+                    "title": f"{item['name']}({sym}) 실적 발표",
+                    "category": "실적",
+                    "impact": "high" if sym in ("NVDA", "TSM", "ASML", "MSFT", "AAPL") else "mid",
+                    "symbols": [sym],
+                    "source": "auto",
+                })
+        except Exception as e:
+            print(f"[WARN] 실적 일정 스킵 ({sym}): {e}", flush=True)
+
+    events.sort(key=lambda x: (x["date"], x["title"]))
+    print(f"[3/4] 예정 이벤트 {len(events)}건 확보", flush=True)
+    return events
+
+
 def run_macro_news():
     t0 = time.time()
     _, macro_snap = build_macro_dataset()
     news_data = analyze_news(macro_snap)
-    payload = sanitize({"macro": macro_snap, "news": news_data})
+    events_data = collect_upcoming_events()
+    payload = sanitize({"macro": macro_snap, "news": news_data, "events": events_data})
     with open(NEWS_MACRO_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[3/3] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) 완료 ({time.time() - t0:.1f}초)", flush=True)
+    print(
+        f"[4/4] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) + 이벤트({len(events_data)}건) 완료 ({time.time() - t0:.1f}초)",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":
