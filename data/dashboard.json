@@ -1,5 +1,5 @@
 {
-  "updated_at_kst": "2027-01-02 02:00 KST",
+  "updated_at_kst": "2027-01-02 02:03 KST",
   "stock_count": 94,
   "cv_avg_hit_rate": {
     "day1": 55.1,
@@ -8,7 +8,7 @@
     "long": 56.4
   },
   "cv_conf_hit_rate": {
-    "day1": 61.9,
+    "day1": 61.8,
     "short": 52.9,
     "mid": 48.7,
     "long": 57.2
@@ -196,9 +196,9 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.13,
-          "bear_ret_pct": -1.05,
+          "bear_ret_pct": -1.04,
           "bull_ret_pct": 1.32,
-          "rr_ratio": 1.25,
+          "rr_ratio": 1.27,
           "up_prob": 49.9,
           "cv_hit_rate": 51.5,
           "cv_conf_hit_rate": 46.5,
@@ -218,14 +218,14 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 47.1,
+          "final_up_prob": 46.6,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
           "target_base": 724.35,
-          "target_bear": 715.81,
+          "target_bear": 715.89,
           "target_bull": 732.96
         },
         "short": {
@@ -235,8 +235,8 @@
           "rr_ratio": 0.93,
           "up_prob": 53.8,
           "cv_hit_rate": 52.7,
-          "cv_conf_hit_rate": 50.8,
-          "cv_conf_count": 309,
+          "cv_conf_hit_rate": 51.0,
+          "cv_conf_count": 308,
           "cv_mae_pct": 1.59,
           "drivers": [
             {
@@ -260,11 +260,11 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 51.7,
+          "final_up_prob": 51.3,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
           "target_base": 722.69,
           "target_bear": 701.64,
@@ -298,11 +298,11 @@
               "impact_pct": 0.05
             }
           ],
-          "final_up_prob": 65.4,
+          "final_up_prob": 65.2,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
           "target_base": 742.15,
           "target_bear": 695.27,
@@ -332,11 +332,11 @@
               "impact_pct": -1.48
             }
           ],
-          "final_up_prob": 80.9,
+          "final_up_prob": 80.8,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down",
           "target_base": 783.45,
           "target_bear": 687.31,
@@ -493,7 +493,7 @@
           "bear_ret_pct": -1.78,
           "bull_ret_pct": 1.73,
           "rr_ratio": 0.98,
-          "up_prob": 45.7,
+          "up_prob": 45.6,
           "cv_hit_rate": 56.2,
           "cv_conf_hit_rate": 59.3,
           "cv_conf_count": 189,
@@ -512,11 +512,11 @@
               "impact_pct": 0.06
             }
           ],
-          "final_up_prob": 37.8,
+          "final_up_prob": 37.7,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 24.3,
+          "news_score": 24.5,
           "news_headline": "Broadcom Inc. (AVGO) is a Top-Ranked Momentum Stock: Should You Buy? - Nasdaq",
           "target_base": 663.32,
           "target_bear": 650.73,
@@ -554,11 +554,11 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 37.3,
+          "final_up_prob": 37.2,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 24.3,
+          "news_score": 24.5,
           "news_headline": "Broadcom Inc. (AVGO) is a Top-Ranked Momentum Stock: Should You Buy? - Nasdaq",
           "target_base": 660.07,
           "target_bear": 632.71,
@@ -596,7 +596,7 @@
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": "충돌 경고: 차트 강세 vs 단기 악재",
-          "news_score": 24.3,
+          "news_score": 24.5,
           "news_headline": "Broadcom Inc. (AVGO) is a Top-Ranked Momentum Stock: Should You Buy? - Nasdaq",
           "target_base": 674.45,
           "target_bear": 619.12,
@@ -630,7 +630,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": "충돌 경고: 차트 강세 vs 단기 악재",
-          "news_score": 24.3,
+          "news_score": 24.5,
           "news_headline": "Broadcom Inc. (AVGO) is a Top-Ranked Momentum Stock: Should You Buy? - Nasdaq",
           "target_base": 702.87,
           "target_bear": 593.68,
@@ -786,11 +786,11 @@
           "base_ret_pct": 0.13,
           "bear_ret_pct": -4.29,
           "bull_ret_pct": 4.22,
-          "rr_ratio": 0.98,
+          "rr_ratio": 0.99,
           "up_prob": 47.1,
           "cv_hit_rate": 53.8,
-          "cv_conf_hit_rate": 61.5,
-          "cv_conf_count": 39,
+          "cv_conf_hit_rate": 63.2,
+          "cv_conf_count": 38,
           "cv_mae_pct": 2.02,
           "drivers": [
             {
@@ -806,11 +806,11 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 44.3,
+          "final_up_prob": 44.2,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 135.85,
           "target_bear": 129.85,
@@ -823,8 +823,8 @@
           "rr_ratio": 0.93,
           "up_prob": 42.4,
           "cv_hit_rate": 53.7,
-          "cv_conf_hit_rate": 51.4,
-          "cv_conf_count": 179,
+          "cv_conf_hit_rate": 51.7,
+          "cv_conf_count": 178,
           "cv_mae_pct": 4.51,
           "drivers": [
             {
@@ -852,7 +852,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 135.06,
           "target_bear": 122.16,
@@ -886,11 +886,11 @@
               "impact_pct": -0.26
             }
           ],
-          "final_up_prob": 48.6,
+          "final_up_prob": 48.5,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 139.2,
           "target_bear": 117.23,
@@ -924,7 +924,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 125.32,
           "target_bear": 85.36,
@@ -1030,7 +1030,7 @@
           556.3,
           565.96,
           559.98,
-          520.92,
+          520.91,
           506.78,
           516.96,
           502.75,
@@ -1100,11 +1100,11 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 43.4,
+          "final_up_prob": 43.3,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 431.95,
           "target_bear": 414.36,
@@ -1146,7 +1146,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 428.67,
           "target_bear": 391.26,
@@ -1180,11 +1180,11 @@
               "impact_pct": 0.2
             }
           ],
-          "final_up_prob": 49.6,
+          "final_up_prob": 49.5,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 445.26,
           "target_bear": 381.34,
@@ -1218,7 +1218,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 413.54,
           "target_bear": 307.72,
@@ -1394,11 +1394,11 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 50.9,
+          "final_up_prob": 50.8,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 260.04,
           "target_bear": 257.31,
@@ -1440,7 +1440,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 259.99,
           "target_bear": 254.33,
@@ -1474,11 +1474,11 @@
               "impact_pct": 0.16
             }
           ],
-          "final_up_prob": 68.9,
+          "final_up_prob": 68.8,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 263.97,
           "target_bear": 249.93,
@@ -1512,7 +1512,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 277.56,
           "target_bear": 256.09,
@@ -1688,11 +1688,11 @@
               "impact_pct": 0.05
             }
           ],
-          "final_up_prob": 42.4,
+          "final_up_prob": 42.3,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 163.15,
           "target_bear": 158.85,
@@ -1734,7 +1734,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 162.32,
           "target_bear": 152.82,
@@ -1768,11 +1768,11 @@
               "impact_pct": 0.33
             }
           ],
-          "final_up_prob": 64.7,
+          "final_up_prob": 64.6,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 169.25,
           "target_bear": 151.01,
@@ -1806,7 +1806,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 183.75,
           "target_bear": 153.83,
@@ -1982,11 +1982,11 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 48.3,
+          "final_up_prob": 48.2,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 42.63,
           "target_bear": 42.2,
@@ -1994,9 +1994,9 @@
         },
         "short": {
           "base_ret_pct": -0.4,
-          "bear_ret_pct": -2.63,
+          "bear_ret_pct": -2.64,
           "bull_ret_pct": 1.91,
-          "rr_ratio": 0.73,
+          "rr_ratio": 0.72,
           "up_prob": 49.1,
           "cv_hit_rate": 48.6,
           "cv_conf_hit_rate": 43.9,
@@ -2024,14 +2024,14 @@
               "impact_pct": -0.03
             }
           ],
-          "final_up_prob": 45.1,
+          "final_up_prob": 45.0,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 42.45,
-          "target_bear": 41.5,
+          "target_bear": 41.49,
           "target_bull": 43.43
         },
         "mid": {
@@ -2066,7 +2066,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 42.47,
           "target_bear": 40.75,
@@ -2100,7 +2100,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 44.9,
           "target_bear": 41.33,
@@ -2255,7 +2255,7 @@
         "day1": {
           "base_ret_pct": -0.05,
           "bear_ret_pct": -0.53,
-          "bull_ret_pct": 0.49,
+          "bull_ret_pct": 0.48,
           "rr_ratio": 0.92,
           "up_prob": 49.9,
           "cv_hit_rate": 50.8,
@@ -2280,11 +2280,11 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 38.1,
+          "news_score": 38.3,
           "news_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
           "target_base": 77.75,
           "target_bear": 77.38,
-          "target_bull": 78.17
+          "target_bull": 78.16
         },
         "short": {
           "base_ret_pct": -0.06,
@@ -2292,9 +2292,9 @@
           "bull_ret_pct": 1.32,
           "rr_ratio": 1.27,
           "up_prob": 42.1,
-          "cv_hit_rate": 45.9,
-          "cv_conf_hit_rate": 42.4,
-          "cv_conf_count": 210,
+          "cv_hit_rate": 46.1,
+          "cv_conf_hit_rate": 42.3,
+          "cv_conf_count": 215,
           "cv_mae_pct": 1.29,
           "drivers": [
             {
@@ -2322,7 +2322,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 38.1,
+          "news_score": 38.3,
           "news_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
           "target_base": 77.74,
           "target_bear": 76.98,
@@ -2360,7 +2360,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 38.1,
+          "news_score": 38.3,
           "news_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
           "target_base": 77.59,
           "target_bear": 76.46,
@@ -2394,7 +2394,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": "충돌 경고: 차트 강세 vs 단기 악재",
-          "news_score": 38.1,
+          "news_score": 38.3,
           "news_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
           "target_base": 81.34,
           "target_bear": 77.38,
@@ -2570,11 +2570,11 @@
               "impact_pct": -0.01
             }
           ],
-          "final_up_prob": 48.0,
+          "final_up_prob": 47.9,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 13.6,
+          "news_score": 13.8,
           "news_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing",
           "target_base": 327.01,
           "target_bear": 319.53,
@@ -2616,7 +2616,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 13.6,
+          "news_score": 13.8,
           "news_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing",
           "target_base": 326.13,
           "target_bear": 309.56,
@@ -2654,7 +2654,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 13.6,
+          "news_score": 13.8,
           "news_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing",
           "target_base": 324.95,
           "target_bear": 290.6,
@@ -2688,7 +2688,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 13.6,
+          "news_score": 13.8,
           "news_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing",
           "target_base": 306.58,
           "target_bear": 201.55,
@@ -2841,14 +2841,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": 0.13,
-          "bear_ret_pct": -2.86,
-          "bull_ret_pct": 3.84,
+          "base_ret_pct": 0.12,
+          "bear_ret_pct": -2.87,
+          "bull_ret_pct": 3.83,
           "rr_ratio": 1.34,
           "up_prob": 56.5,
           "cv_hit_rate": 65.2,
-          "cv_conf_hit_rate": 67.1,
-          "cv_conf_count": 350,
+          "cv_conf_hit_rate": 67.2,
+          "cv_conf_count": 348,
           "cv_mae_pct": 1.76,
           "drivers": [
             {
@@ -2864,15 +2864,15 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 53.7,
+          "final_up_prob": 53.6,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루",
-          "target_base": 79824.0,
-          "target_bear": 77440.0,
-          "target_bull": 82781.0
+          "target_base": 79816.0,
+          "target_bear": 77432.0,
+          "target_bull": 82773.0
         },
         "short": {
           "base_ret_pct": -0.53,
@@ -2910,7 +2910,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루",
           "target_base": 79297.0,
           "target_bear": 73119.0,
@@ -2944,11 +2944,11 @@
               "impact_pct": -0.58
             }
           ],
-          "final_up_prob": 28.2,
+          "final_up_prob": 28.1,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루",
           "target_base": 73916.0,
           "target_bear": 62405.0,
@@ -2982,7 +2982,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루",
           "target_base": 74211.0,
           "target_bear": 63983.0,
@@ -3135,11 +3135,11 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.26,
-          "bear_ret_pct": -4.28,
-          "bull_ret_pct": 2.99,
-          "rr_ratio": 0.7,
-          "up_prob": 49.3,
+          "base_ret_pct": -0.28,
+          "bear_ret_pct": -4.29,
+          "bull_ret_pct": 2.97,
+          "rr_ratio": 0.69,
+          "up_prob": 49.1,
           "cv_hit_rate": 55.5,
           "cv_conf_hit_rate": 59.5,
           "cv_conf_count": 257,
@@ -3158,25 +3158,25 @@
               "impact_pct": 0.05
             }
           ],
-          "final_up_prob": 46.5,
+          "final_up_prob": 46.2,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
-          "target_base": 12562.0,
-          "target_bear": 12056.0,
-          "target_bull": 12972.0
+          "target_base": 12560.0,
+          "target_bear": 12055.0,
+          "target_bull": 12969.0
         },
         "short": {
-          "base_ret_pct": -0.88,
-          "bear_ret_pct": -9.47,
-          "bull_ret_pct": 6.86,
-          "rr_ratio": 0.73,
-          "up_prob": 35.7,
-          "cv_hit_rate": 53.8,
-          "cv_conf_hit_rate": 53.6,
-          "cv_conf_count": 235,
+          "base_ret_pct": -0.95,
+          "bear_ret_pct": -9.54,
+          "bull_ret_pct": 6.79,
+          "rr_ratio": 0.71,
+          "up_prob": 34.0,
+          "cv_hit_rate": 53.6,
+          "cv_conf_hit_rate": 54.7,
+          "cv_conf_count": 234,
           "cv_mae_pct": 4.02,
           "drivers": [
             {
@@ -3200,22 +3200,22 @@
               "impact_pct": -0.03
             }
           ],
-          "final_up_prob": 33.6,
+          "final_up_prob": 31.9,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
-          "target_base": 12484.0,
-          "target_bear": 11402.0,
-          "target_bull": 13459.0
+          "target_base": 12475.0,
+          "target_bear": 11393.0,
+          "target_bull": 13450.0
         },
         "mid": {
           "base_ret_pct": -4.1,
           "bear_ret_pct": -25.13,
           "bull_ret_pct": 10.32,
           "rr_ratio": 0.41,
-          "up_prob": 25.5,
+          "up_prob": 25.6,
           "cv_hit_rate": 50.9,
           "cv_conf_hit_rate": 51.1,
           "cv_conf_count": 350,
@@ -3242,7 +3242,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 12079.0,
           "target_bear": 9430.0,
@@ -3276,7 +3276,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 10716.0,
           "target_bear": 4175.0,
@@ -3429,14 +3429,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.27,
-          "bear_ret_pct": -4.46,
-          "bull_ret_pct": 4.58,
-          "rr_ratio": 1.03,
-          "up_prob": 44.6,
+          "base_ret_pct": -0.28,
+          "bear_ret_pct": -4.47,
+          "bull_ret_pct": 4.57,
+          "rr_ratio": 1.02,
+          "up_prob": 44.5,
           "cv_hit_rate": 62.1,
-          "cv_conf_hit_rate": 68.3,
-          "cv_conf_count": 300,
+          "cv_conf_hit_rate": 68.1,
+          "cv_conf_count": 301,
           "cv_mae_pct": 2.41,
           "drivers": [
             {
@@ -3452,15 +3452,15 @@
               "impact_pct": 0.08
             }
           ],
-          "final_up_prob": 39.2,
+          "final_up_prob": 39.0,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
-          "target_base": 87039.0,
-          "target_bear": 83383.0,
-          "target_bull": 91272.0
+          "target_base": 87031.0,
+          "target_bear": 83374.0,
+          "target_bull": 91263.0
         },
         "short": {
           "base_ret_pct": -0.3,
@@ -3494,11 +3494,11 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 47.1,
+          "final_up_prob": 47.0,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 87013.0,
           "target_bear": 78251.0,
@@ -3536,7 +3536,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 80267.0,
           "target_bear": 65762.0,
@@ -3570,7 +3570,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 16.7,
+          "news_score": 16.9,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 80153.0,
           "target_bear": 56170.0,
@@ -3727,7 +3727,7 @@
           "bear_ret_pct": -2.85,
           "bull_ret_pct": 1.8,
           "rr_ratio": 0.63,
-          "up_prob": 39.1,
+          "up_prob": 39.2,
           "cv_hit_rate": 77.5,
           "cv_conf_hit_rate": 83.4,
           "cv_conf_count": 429,
@@ -3750,7 +3750,7 @@
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 33548.0,
           "target_bear": 32740.0,
@@ -3758,12 +3758,12 @@
         },
         "short": {
           "base_ret_pct": 0.15,
-          "bear_ret_pct": -8.91,
-          "bull_ret_pct": 8.22,
+          "bear_ret_pct": -8.87,
+          "bull_ret_pct": 8.21,
           "rr_ratio": 0.92,
-          "up_prob": 44.7,
-          "cv_hit_rate": 59.9,
-          "cv_conf_hit_rate": 61.6,
+          "up_prob": 45.1,
+          "cv_hit_rate": 59.7,
+          "cv_conf_hit_rate": 61.3,
           "cv_conf_count": 341,
           "cv_mae_pct": 4.17,
           "drivers": [
@@ -3788,15 +3788,15 @@
               "impact_pct": -0.06
             }
           ],
-          "final_up_prob": 42.6,
+          "final_up_prob": 43.0,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 33751.0,
-          "target_bear": 30697.0,
-          "target_bull": 36470.0
+          "target_bear": 30711.0,
+          "target_bull": 36467.0
         },
         "mid": {
           "base_ret_pct": -1.27,
@@ -3804,9 +3804,9 @@
           "bull_ret_pct": 22.33,
           "rr_ratio": 0.97,
           "up_prob": 50.1,
-          "cv_hit_rate": 52.0,
-          "cv_conf_hit_rate": 52.8,
-          "cv_conf_count": 320,
+          "cv_hit_rate": 53.2,
+          "cv_conf_hit_rate": 53.4,
+          "cv_conf_count": 322,
           "cv_mae_pct": 10.74,
           "drivers": [
             {
@@ -3826,11 +3826,11 @@
               "impact_pct": -0.22
             }
           ],
-          "final_up_prob": 49.2,
+          "final_up_prob": 49.1,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 33272.0,
           "target_bear": 25909.0,
@@ -3864,7 +3864,7 @@
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 8.9,
           "news_headline": "",
           "target_base": 33892.0,
           "target_bear": 24139.0,
@@ -4040,11 +4040,11 @@
               "impact_pct": -0.0
             }
           ],
-          "final_up_prob": 52.9,
+          "final_up_prob": 52.4,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어",
           "target_base": 24527.0,
           "target_bear": 24311.0,
@@ -4052,13 +4052,13 @@
         },
         "short": {
           "base_ret_pct": -0.31,
-          "bear_ret_pct": -2.61,
-          "bull_ret_pct": 1.76,
+          "bear_ret_pct": -2.6,
+          "bull_ret_pct": 1.75,
           "rr_ratio": 0.67,
           "up_prob": 45.4,
-          "cv_hit_rate": 62.9,
-          "cv_conf_hit_rate": 65.3,
-          "cv_conf_count": 329,
+          "cv_hit_rate": 63.1,
+          "cv_conf_hit_rate": 65.7,
+          "cv_conf_count": 327,
           "cv_mae_pct": 1.5,
           "drivers": [
             {
@@ -4082,15 +4082,15 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 43.3,
+          "final_up_prob": 42.9,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어",
           "target_base": 24434.0,
-          "target_bear": 23870.0,
-          "target_bull": 24941.0
+          "target_bear": 23873.0,
+          "target_bull": 24939.0
         },
         "mid": {
           "base_ret_pct": 0.9,
@@ -4099,8 +4099,8 @@
           "rr_ratio": 1.0,
           "up_prob": 61.0,
           "cv_hit_rate": 55.1,
-          "cv_conf_hit_rate": 57.3,
-          "cv_conf_count": 419,
+          "cv_conf_hit_rate": 57.4,
+          "cv_conf_count": 420,
           "cv_mae_pct": 3.41,
           "drivers": [
             {
@@ -4120,11 +4120,11 @@
               "impact_pct": 0.14
             }
           ],
-          "final_up_prob": 60.1,
+          "final_up_prob": 59.9,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어",
           "target_base": 24731.0,
           "target_bear": 23240.0,
@@ -4154,11 +4154,11 @@
               "impact_pct": -0.07
             }
           ],
-          "final_up_prob": 77.0,
+          "final_up_prob": 76.9,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 8.7,
+          "news_score": 10.3,
           "news_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어",
           "target_base": 25405.0,
           "target_bear": 22184.0,
@@ -4334,11 +4334,11 @@
               "impact_pct": -0.0
             }
           ],
-          "final_up_prob": 51.1,
+          "final_up_prob": 51.0,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
-          "news_score": 14.3,
+          "news_score": 14.5,
           "news_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스",
           "target_base": 164494.0,
           "target_bear": 162668.0,
@@ -4346,9 +4346,9 @@
         },
         "short": {
           "base_ret_pct": 0.41,
-          "bear_ret_pct": -2.84,
-          "bull_ret_pct": 3.4,
-          "rr_ratio": 1.2,
+          "bear_ret_pct": -2.83,
+          "bull_ret_pct": 3.42,
+          "rr_ratio": 1.21,
           "up_prob": 56.9,
           "cv_hit_rate": 59.1,
           "cv_conf_hit_rate": 61.0,
@@ -4376,15 +4376,15 @@
               "impact_pct": -0.03
             }
           ],
-          "final_up_prob": 53.5,
+          "final_up_prob": 53.4,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
-          "news_score": 14.3,
+          "news_score": 14.5,
           "news_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스",
           "target_base": 165235.0,
-          "target_bear": 159886.0,
-          "target_bull": 170155.0
+          "target_bear": 159903.0,
+          "target_bull": 170188.0
         },
         "mid": {
           "base_ret_pct": 2.66,
@@ -4414,11 +4414,11 @@
               "impact_pct": 0.28
             }
           ],
-          "final_up_prob": 74.1,
+          "final_up_prob": 74.0,
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 14.3,
+          "news_score": 14.5,
           "news_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스",
           "target_base": 168937.0,
           "target_bear": 154670.0,
@@ -4452,7 +4452,7 @@
           "is_high_conf": 1,
           "signal": "강세 확신",
           "divergence": null,
-          "news_score": 14.3,
+          "news_score": 14.5,
           "news_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스",
           "target_base": 168509.0,
           "target_bear": 140205.0,
@@ -4938,9 +4938,9 @@
           "bull_ret_pct": 3.33,
           "rr_ratio": 1.17,
           "up_prob": 49.4,
-          "cv_hit_rate": 54.4,
-          "cv_conf_hit_rate": 56.4,
-          "cv_conf_count": 163,
+          "cv_hit_rate": 54.1,
+          "cv_conf_hit_rate": 57.3,
+          "cv_conf_count": 164,
           "cv_mae_pct": 3.04,
           "drivers": [
             {
@@ -5018,9 +5018,9 @@
           "bull_ret_pct": 12.29,
           "rr_ratio": 1.65,
           "up_prob": 76.5,
-          "cv_hit_rate": 68.6,
-          "cv_conf_hit_rate": 69.7,
-          "cv_conf_count": 409,
+          "cv_hit_rate": 68.8,
+          "cv_conf_hit_rate": 69.4,
+          "cv_conf_count": 408,
           "cv_mae_pct": 9.18,
           "drivers": [
             {
@@ -5232,9 +5232,9 @@
           "bull_ret_pct": 4.98,
           "rr_ratio": 1.18,
           "up_prob": 49.5,
-          "cv_hit_rate": 51.0,
-          "cv_conf_hit_rate": 54.3,
-          "cv_conf_count": 164,
+          "cv_hit_rate": 51.2,
+          "cv_conf_hit_rate": 53.9,
+          "cv_conf_count": 165,
           "cv_mae_pct": 3.67,
           "drivers": [
             {
@@ -5271,13 +5271,13 @@
         "mid": {
           "base_ret_pct": 0.12,
           "bear_ret_pct": -10.18,
-          "bull_ret_pct": 12.19,
+          "bull_ret_pct": 12.2,
           "rr_ratio": 1.2,
           "up_prob": 67.2,
           "cv_hit_rate": 51.4,
           "cv_conf_hit_rate": 54.9,
           "cv_conf_count": 339,
-          "cv_mae_pct": 8.56,
+          "cv_mae_pct": 8.57,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -5304,18 +5304,18 @@
           "news_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq",
           "target_base": 281.59,
           "target_bear": 252.62,
-          "target_bull": 315.53
+          "target_bull": 315.56
         },
         "long": {
           "base_ret_pct": -5.83,
-          "bear_ret_pct": -22.36,
-          "bull_ret_pct": 20.01,
-          "rr_ratio": 0.89,
+          "bear_ret_pct": -22.08,
+          "bull_ret_pct": 19.93,
+          "rr_ratio": 0.9,
           "up_prob": 36.0,
           "cv_hit_rate": 53.1,
           "cv_conf_hit_rate": 56.1,
           "cv_conf_count": 353,
-          "cv_mae_pct": 16.51,
+          "cv_mae_pct": 16.48,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -5337,8 +5337,8 @@
           "news_score": 5.8,
           "news_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq",
           "target_base": 264.85,
-          "target_bear": 218.36,
-          "target_bull": 337.53
+          "target_bear": 219.15,
+          "target_bull": 337.3
         }
       }
     },
@@ -5784,7 +5784,7 @@
           "base_ret_pct": -0.01,
           "bear_ret_pct": -2.16,
           "bull_ret_pct": 1.89,
-          "rr_ratio": 0.87,
+          "rr_ratio": 0.88,
           "up_prob": 42.2,
           "cv_hit_rate": 51.5,
           "cv_conf_hit_rate": 50.9,
@@ -6079,7 +6079,7 @@
           "bear_ret_pct": -2.71,
           "bull_ret_pct": 3.45,
           "rr_ratio": 1.28,
-          "up_prob": 52.8,
+          "up_prob": 52.7,
           "cv_hit_rate": 51.5,
           "cv_conf_hit_rate": 49.4,
           "cv_conf_count": 77,
@@ -6098,7 +6098,7 @@
               "impact_pct": 0.16
             }
           ],
-          "final_up_prob": 50.9,
+          "final_up_prob": 50.8,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
@@ -6663,14 +6663,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.14,
-          "bear_ret_pct": -6.48,
-          "bull_ret_pct": 4.95,
+          "base_ret_pct": -0.15,
+          "bear_ret_pct": -6.5,
+          "bull_ret_pct": 4.93,
           "rr_ratio": 0.76,
           "up_prob": 44.7,
-          "cv_hit_rate": 48.7,
-          "cv_conf_hit_rate": 50.0,
-          "cv_conf_count": 124,
+          "cv_hit_rate": 48.3,
+          "cv_conf_hit_rate": 49.6,
+          "cv_conf_count": 117,
           "cv_mae_pct": 2.57,
           "drivers": [
             {
@@ -6692,9 +6692,9 @@
           "divergence": null,
           "news_score": 5.8,
           "news_headline": "",
-          "target_base": 110.88,
-          "target_bear": 103.84,
-          "target_bull": 116.54
+          "target_base": 110.87,
+          "target_bear": 103.82,
+          "target_bull": 116.51
         },
         "short": {
           "base_ret_pct": 0.08,
@@ -6959,12 +6959,12 @@
         "day1": {
           "base_ret_pct": 0.05,
           "bear_ret_pct": -2.21,
-          "bull_ret_pct": 1.8,
+          "bull_ret_pct": 1.79,
           "rr_ratio": 0.81,
           "up_prob": 50.1,
-          "cv_hit_rate": 54.0,
-          "cv_conf_hit_rate": 41.4,
-          "cv_conf_count": 29,
+          "cv_hit_rate": 53.8,
+          "cv_conf_hit_rate": 42.9,
+          "cv_conf_count": 28,
           "cv_mae_pct": 1.8,
           "drivers": [
             {
@@ -6988,17 +6988,17 @@
           "news_headline": "",
           "target_base": 152.61,
           "target_bear": 149.16,
-          "target_bull": 155.28
+          "target_bull": 155.26
         },
         "short": {
           "base_ret_pct": -0.5,
           "bear_ret_pct": -6.19,
-          "bull_ret_pct": 3.9,
+          "bull_ret_pct": 3.89,
           "rr_ratio": 0.63,
           "up_prob": 48.5,
-          "cv_hit_rate": 53.9,
-          "cv_conf_hit_rate": 55.2,
-          "cv_conf_count": 154,
+          "cv_hit_rate": 54.1,
+          "cv_conf_hit_rate": 55.4,
+          "cv_conf_count": 157,
           "cv_mae_pct": 4.41,
           "drivers": [
             {
@@ -7030,7 +7030,7 @@
           "news_headline": "",
           "target_base": 151.77,
           "target_bear": 143.09,
-          "target_bull": 158.48
+          "target_bull": 158.46
         },
         "mid": {
           "base_ret_pct": -1.73,
@@ -7843,10 +7843,10 @@
           "bear_ret_pct": -3.2,
           "bull_ret_pct": 3.09,
           "rr_ratio": 0.97,
-          "up_prob": 47.6,
-          "cv_hit_rate": 50.9,
-          "cv_conf_hit_rate": 54.7,
-          "cv_conf_count": 139,
+          "up_prob": 47.1,
+          "cv_hit_rate": 51.1,
+          "cv_conf_hit_rate": 55.1,
+          "cv_conf_count": 138,
           "cv_mae_pct": 1.57,
           "drivers": [
             {
@@ -7862,7 +7862,7 @@
               "impact_pct": 0.04
             }
           ],
-          "final_up_prob": 45.7,
+          "final_up_prob": 45.2,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -8138,9 +8138,9 @@
           "bull_ret_pct": 3.6,
           "rr_ratio": 0.79,
           "up_prob": 45.4,
-          "cv_hit_rate": 51.5,
-          "cv_conf_hit_rate": 51.3,
-          "cv_conf_count": 150,
+          "cv_hit_rate": 51.7,
+          "cv_conf_hit_rate": 50.3,
+          "cv_conf_count": 147,
           "cv_mae_pct": 2.09,
           "drivers": [
             {
@@ -9309,9 +9309,9 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.06,
-          "bear_ret_pct": -6.15,
-          "bull_ret_pct": 7.77,
+          "base_ret_pct": -0.08,
+          "bear_ret_pct": -6.17,
+          "bull_ret_pct": 7.75,
           "rr_ratio": 1.26,
           "up_prob": 45.6,
           "cv_hit_rate": 47.5,
@@ -9337,21 +9337,21 @@
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 3.5,
-          "news_headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
-          "target_base": 679.62,
-          "target_bear": 638.21,
-          "target_bull": 732.87
+          "news_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance",
+          "target_base": 679.49,
+          "target_bear": 638.07,
+          "target_bull": 732.73
         },
         "short": {
-          "base_ret_pct": 2.22,
-          "bear_ret_pct": -11.78,
-          "bull_ret_pct": 24.3,
-          "rr_ratio": 2.06,
-          "up_prob": 56.8,
+          "base_ret_pct": 2.2,
+          "bear_ret_pct": -11.65,
+          "bull_ret_pct": 24.28,
+          "rr_ratio": 2.08,
+          "up_prob": 54.3,
           "cv_hit_rate": 43.9,
-          "cv_conf_hit_rate": 42.8,
-          "cv_conf_count": 297,
-          "cv_mae_pct": 8.53,
+          "cv_conf_hit_rate": 42.6,
+          "cv_conf_count": 296,
+          "cv_mae_pct": 8.52,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -9374,15 +9374,15 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 56.0,
+          "final_up_prob": 53.5,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 3.5,
-          "news_headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
-          "target_base": 695.13,
-          "target_bear": 599.92,
-          "target_bull": 845.28
+          "news_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance",
+          "target_base": 694.99,
+          "target_bear": 600.81,
+          "target_bull": 845.14
         },
         "mid": {
           "base_ret_pct": 7.6,
@@ -9417,7 +9417,7 @@
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 3.5,
-          "news_headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
+          "news_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance",
           "target_base": 731.71,
           "target_bear": 577.62,
           "target_bull": 1146.33
@@ -9451,7 +9451,7 @@
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 3.5,
-          "news_headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
+          "news_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance",
           "target_base": 620.12,
           "target_bear": 607.88,
           "target_bull": 1238.4
@@ -9685,8 +9685,8 @@
           "rr_ratio": 1.4,
           "up_prob": 57.5,
           "cv_hit_rate": 43.7,
-          "cv_conf_hit_rate": 34.0,
-          "cv_conf_count": 259,
+          "cv_conf_hit_rate": 33.8,
+          "cv_conf_count": 260,
           "cv_mae_pct": 17.03,
           "drivers": [
             {
@@ -10013,7 +10013,7 @@
         "long": {
           "base_ret_pct": 2.92,
           "bear_ret_pct": -28.71,
-          "bull_ret_pct": 25.13,
+          "bull_ret_pct": 25.12,
           "rr_ratio": 0.88,
           "up_prob": 61.4,
           "cv_hit_rate": 66.1,
@@ -10042,7 +10042,7 @@
           "news_headline": "",
           "target_base": 162.9,
           "target_bear": 112.84,
-          "target_bull": 198.06
+          "target_bull": 198.04
         }
       }
     },
@@ -10817,7 +10817,7 @@
           "bear_ret_pct": -7.23,
           "bull_ret_pct": 9.44,
           "rr_ratio": 1.3,
-          "up_prob": 47.3,
+          "up_prob": 47.7,
           "cv_hit_rate": 52.2,
           "cv_conf_hit_rate": 53.2,
           "cv_conf_count": 190,
@@ -10844,7 +10844,7 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 44.5,
+          "final_up_prob": 44.9,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -10856,14 +10856,14 @@
         },
         "mid": {
           "base_ret_pct": 2.72,
-          "bear_ret_pct": -17.1,
+          "bear_ret_pct": -16.97,
           "bull_ret_pct": 26.27,
-          "rr_ratio": 1.54,
+          "rr_ratio": 1.55,
           "up_prob": 56.3,
           "cv_hit_rate": 46.0,
           "cv_conf_hit_rate": 45.6,
           "cv_conf_count": 390,
-          "cv_mae_pct": 10.21,
+          "cv_mae_pct": 10.2,
           "drivers": [
             {
               "name": "단기 수급·캔들",
@@ -10889,7 +10889,7 @@
           "news_score": 11.5,
           "news_headline": "",
           "target_base": 291.33,
-          "target_bear": 235.12,
+          "target_bear": 235.49,
           "target_bull": 358.13
         },
         "long": {
@@ -11369,9 +11369,9 @@
         "day1": {
           "base_ret_pct": 0.13,
           "bear_ret_pct": -3.8,
-          "bull_ret_pct": 3.74,
+          "bull_ret_pct": 3.75,
           "rr_ratio": 0.98,
-          "up_prob": 49.4,
+          "up_prob": 49.6,
           "cv_hit_rate": 49.2,
           "cv_conf_hit_rate": 51.6,
           "cv_conf_count": 64,
@@ -11390,7 +11390,7 @@
               "impact_pct": 0.03
             }
           ],
-          "final_up_prob": 45.7,
+          "final_up_prob": 45.9,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -11398,7 +11398,7 @@
           "news_headline": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP",
           "target_base": 262.12,
           "target_bear": 251.83,
-          "target_bull": 271.57
+          "target_bull": 271.6
         },
         "short": {
           "base_ret_pct": -0.64,
@@ -11955,14 +11955,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": 0.07,
-          "bear_ret_pct": -5.88,
-          "bull_ret_pct": 6.66,
-          "rr_ratio": 1.13,
+          "base_ret_pct": 0.06,
+          "bear_ret_pct": -5.9,
+          "bull_ret_pct": 6.64,
+          "rr_ratio": 1.12,
           "up_prob": 50.7,
-          "cv_hit_rate": 49.1,
-          "cv_conf_hit_rate": 53.3,
-          "cv_conf_count": 75,
+          "cv_hit_rate": 48.7,
+          "cv_conf_hit_rate": 50.7,
+          "cv_conf_count": 73,
           "cv_mae_pct": 3.14,
           "drivers": [
             {
@@ -11984,19 +11984,19 @@
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "",
-          "target_base": 346.29,
-          "target_bear": 325.7,
-          "target_bull": 369.1
+          "target_base": 346.26,
+          "target_bear": 325.63,
+          "target_bull": 369.03
         },
         "short": {
           "base_ret_pct": 2.08,
           "bear_ret_pct": -11.88,
           "bull_ret_pct": 19.17,
           "rr_ratio": 1.61,
-          "up_prob": 60.1,
+          "up_prob": 59.9,
           "cv_hit_rate": 49.5,
-          "cv_conf_hit_rate": 49.7,
-          "cv_conf_count": 318,
+          "cv_conf_hit_rate": 48.9,
+          "cv_conf_count": 313,
           "cv_mae_pct": 7.6,
           "drivers": [
             {
@@ -12020,7 +12020,7 @@
               "impact_pct": 0.17
             }
           ],
-          "final_up_prob": 57.3,
+          "final_up_prob": 57.1,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
@@ -12031,15 +12031,15 @@
           "target_bull": 412.39
         },
         "mid": {
-          "base_ret_pct": -0.59,
-          "bear_ret_pct": -35.84,
-          "bull_ret_pct": 42.58,
-          "rr_ratio": 1.19,
+          "base_ret_pct": -0.45,
+          "bear_ret_pct": -35.67,
+          "bull_ret_pct": 42.9,
+          "rr_ratio": 1.2,
           "up_prob": 53.1,
           "cv_hit_rate": 48.0,
           "cv_conf_hit_rate": 48.0,
           "cv_conf_count": 373,
-          "cv_mae_pct": 19.24,
+          "cv_mae_pct": 19.26,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -12064,9 +12064,9 @@
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "",
-          "target_base": 344.01,
-          "target_bear": 222.03,
-          "target_bull": 493.4
+          "target_base": 344.49,
+          "target_bear": 222.61,
+          "target_bull": 494.51
         },
         "long": {
           "base_ret_pct": -11.17,
@@ -12249,12 +12249,12 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.03,
-          "bear_ret_pct": -6.21,
-          "bull_ret_pct": 6.43,
-          "rr_ratio": 1.03,
-          "up_prob": 47.1,
-          "cv_hit_rate": 45.8,
+          "base_ret_pct": 0.03,
+          "bear_ret_pct": -6.16,
+          "bull_ret_pct": 6.54,
+          "rr_ratio": 1.06,
+          "up_prob": 47.2,
+          "cv_hit_rate": 46.2,
           "cv_conf_hit_rate": 35.7,
           "cv_conf_count": 14,
           "cv_mae_pct": 2.9,
@@ -12272,25 +12272,25 @@
               "impact_pct": 0.0
             }
           ],
-          "final_up_prob": 43.4,
+          "final_up_prob": 43.5,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "",
-          "target_base": 599.75,
-          "target_bear": 562.67,
-          "target_bull": 638.51
+          "target_base": 600.11,
+          "target_bear": 562.97,
+          "target_bull": 639.17
         },
         "short": {
-          "base_ret_pct": 2.12,
-          "bear_ret_pct": -16.52,
-          "bull_ret_pct": 19.16,
-          "rr_ratio": 1.16,
-          "up_prob": 53.1,
-          "cv_hit_rate": 51.6,
-          "cv_conf_hit_rate": 52.7,
-          "cv_conf_count": 349,
+          "base_ret_pct": 2.43,
+          "bear_ret_pct": -16.21,
+          "bull_ret_pct": 19.47,
+          "rr_ratio": 1.2,
+          "up_prob": 53.0,
+          "cv_hit_rate": 51.8,
+          "cv_conf_hit_rate": 52.0,
+          "cv_conf_count": 344,
           "cv_mae_pct": 7.56,
           "drivers": [
             {
@@ -12314,15 +12314,15 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 50.3,
+          "final_up_prob": 50.2,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "",
-          "target_base": 612.65,
-          "target_bear": 500.82,
-          "target_bull": 714.88
+          "target_base": 614.51,
+          "target_bear": 502.68,
+          "target_bull": 716.74
         },
         "mid": {
           "base_ret_pct": 1.23,
@@ -12548,9 +12548,9 @@
           "bull_ret_pct": 3.62,
           "rr_ratio": 1.37,
           "up_prob": 50.0,
-          "cv_hit_rate": 53.8,
-          "cv_conf_hit_rate": 54.9,
-          "cv_conf_count": 51,
+          "cv_hit_rate": 54.0,
+          "cv_conf_hit_rate": 53.8,
+          "cv_conf_count": 52,
           "cv_mae_pct": 2.08,
           "drivers": [
             {
@@ -12876,9 +12876,9 @@
           "bull_ret_pct": 11.35,
           "rr_ratio": 1.03,
           "up_prob": 42.9,
-          "cv_hit_rate": 49.0,
-          "cv_conf_hit_rate": 52.9,
-          "cv_conf_count": 227,
+          "cv_hit_rate": 49.1,
+          "cv_conf_hit_rate": 52.7,
+          "cv_conf_count": 226,
           "cv_mae_pct": 5.89,
           "drivers": [
             {
@@ -13209,7 +13209,7 @@
         "mid": {
           "base_ret_pct": -3.45,
           "bear_ret_pct": -19.16,
-          "bull_ret_pct": 27.52,
+          "bull_ret_pct": 27.53,
           "rr_ratio": 1.44,
           "up_prob": 32.4,
           "cv_hit_rate": 52.2,
@@ -13242,7 +13242,7 @@
           "news_headline": "",
           "target_base": 166.35,
           "target_bear": 139.28,
-          "target_bull": 219.7
+          "target_bull": 219.72
         },
         "long": {
           "base_ret_pct": -20.64,
@@ -13540,14 +13540,14 @@
         },
         "long": {
           "base_ret_pct": -8.21,
-          "bear_ret_pct": -26.81,
-          "bull_ret_pct": 38.74,
-          "rr_ratio": 1.45,
+          "bear_ret_pct": -26.6,
+          "bull_ret_pct": 38.39,
+          "rr_ratio": 1.44,
           "up_prob": 28.5,
           "cv_hit_rate": 63.5,
-          "cv_conf_hit_rate": 65.8,
-          "cv_conf_count": 339,
-          "cv_mae_pct": 19.0,
+          "cv_conf_hit_rate": 65.2,
+          "cv_conf_count": 345,
+          "cv_mae_pct": 19.04,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -13569,8 +13569,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 123.22,
-          "target_bear": 98.25,
-          "target_bull": 186.24
+          "target_bear": 98.53,
+          "target_bull": 185.77
         }
       }
     },
@@ -16076,9 +16076,9 @@
           "bull_ret_pct": 4.4,
           "rr_ratio": 0.97,
           "up_prob": 48.2,
-          "cv_hit_rate": 52.6,
-          "cv_conf_hit_rate": 53.0,
-          "cv_conf_count": 100,
+          "cv_hit_rate": 52.1,
+          "cv_conf_hit_rate": 52.8,
+          "cv_conf_count": 106,
           "cv_mae_pct": 3.08,
           "drivers": [
             {
@@ -16370,9 +16370,9 @@
           "bull_ret_pct": 3.2,
           "rr_ratio": 1.12,
           "up_prob": 59.4,
-          "cv_hit_rate": 50.0,
-          "cv_conf_hit_rate": 59.8,
-          "cv_conf_count": 169,
+          "cv_hit_rate": 49.8,
+          "cv_conf_hit_rate": 59.5,
+          "cv_conf_count": 168,
           "cv_mae_pct": 1.78,
           "drivers": [
             {
@@ -16954,7 +16954,7 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.51,
-          "bear_ret_pct": -3.11,
+          "bear_ret_pct": -3.12,
           "bull_ret_pct": 3.86,
           "rr_ratio": 1.24,
           "up_prob": 52.9,
@@ -16983,7 +16983,7 @@
           "news_score": 1.2,
           "news_headline": "",
           "target_base": 139.39,
-          "target_bear": 134.37,
+          "target_bear": 134.35,
           "target_bull": 144.03
         },
         "short": {
@@ -16991,10 +16991,10 @@
           "bear_ret_pct": -8.88,
           "bull_ret_pct": 6.33,
           "rr_ratio": 0.71,
-          "up_prob": 51.0,
-          "cv_hit_rate": 49.7,
-          "cv_conf_hit_rate": 51.1,
-          "cv_conf_count": 350,
+          "up_prob": 51.7,
+          "cv_hit_rate": 49.9,
+          "cv_conf_hit_rate": 50.9,
+          "cv_conf_count": 344,
           "cv_mae_pct": 5.9,
           "drivers": [
             {
@@ -17018,7 +17018,7 @@
               "impact_pct": 0.02
             }
           ],
-          "final_up_prob": 50.7,
+          "final_up_prob": 51.4,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
@@ -17251,10 +17251,10 @@
           "bear_ret_pct": -4.69,
           "bull_ret_pct": 6.26,
           "rr_ratio": 1.33,
-          "up_prob": 52.9,
-          "cv_hit_rate": 50.6,
-          "cv_conf_hit_rate": 53.6,
-          "cv_conf_count": 28,
+          "up_prob": 53.0,
+          "cv_hit_rate": 50.9,
+          "cv_conf_hit_rate": 46.2,
+          "cv_conf_count": 26,
           "cv_mae_pct": 2.86,
           "drivers": [
             {
@@ -17270,7 +17270,7 @@
               "impact_pct": -0.01
             }
           ],
-          "final_up_prob": 52.5,
+          "final_up_prob": 52.6,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
@@ -17281,14 +17281,14 @@
           "target_bull": 379.99
         },
         "short": {
-          "base_ret_pct": 1.08,
-          "bear_ret_pct": -12.27,
-          "bull_ret_pct": 14.46,
-          "rr_ratio": 1.18,
-          "up_prob": 55.3,
-          "cv_hit_rate": 53.1,
-          "cv_conf_hit_rate": 54.1,
-          "cv_conf_count": 314,
+          "base_ret_pct": 1.01,
+          "bear_ret_pct": -12.34,
+          "bull_ret_pct": 14.39,
+          "rr_ratio": 1.17,
+          "up_prob": 55.2,
+          "cv_hit_rate": 53.5,
+          "cv_conf_hit_rate": 53.7,
+          "cv_conf_count": 315,
           "cv_mae_pct": 6.67,
           "drivers": [
             {
@@ -17312,15 +17312,15 @@
               "impact_pct": -0.11
             }
           ],
-          "final_up_prob": 55.0,
+          "final_up_prob": 54.9,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 1.2,
           "news_headline": "",
-          "target_base": 361.46,
-          "target_bear": 313.72,
-          "target_bull": 409.31
+          "target_base": 361.21,
+          "target_bear": 313.47,
+          "target_bull": 409.06
         },
         "mid": {
           "base_ret_pct": -1.94,
@@ -17546,9 +17546,9 @@
           "bull_ret_pct": 4.49,
           "rr_ratio": 1.1,
           "up_prob": 50.5,
-          "cv_hit_rate": 52.3,
-          "cv_conf_hit_rate": 56.9,
-          "cv_conf_count": 102,
+          "cv_hit_rate": 52.6,
+          "cv_conf_hit_rate": 56.7,
+          "cv_conf_count": 104,
           "cv_mae_pct": 2.36,
           "drivers": [
             {
@@ -17575,14 +17575,14 @@
           "target_bull": 50.88
         },
         "short": {
-          "base_ret_pct": 0.39,
-          "bear_ret_pct": -10.66,
-          "bull_ret_pct": 11.72,
-          "rr_ratio": 1.1,
-          "up_prob": 51.1,
-          "cv_hit_rate": 58.6,
-          "cv_conf_hit_rate": 59.4,
-          "cv_conf_count": 293,
+          "base_ret_pct": 0.33,
+          "bear_ret_pct": -10.72,
+          "bull_ret_pct": 11.65,
+          "rr_ratio": 1.09,
+          "up_prob": 51.2,
+          "cv_hit_rate": 59.0,
+          "cv_conf_hit_rate": 59.9,
+          "cv_conf_count": 287,
           "cv_mae_pct": 5.56,
           "drivers": [
             {
@@ -17606,15 +17606,15 @@
               "impact_pct": -0.08
             }
           ],
-          "final_up_prob": 50.8,
+          "final_up_prob": 50.9,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 1.2,
           "news_headline": "",
-          "target_base": 48.88,
-          "target_bear": 43.5,
-          "target_bull": 54.4
+          "target_base": 48.85,
+          "target_bear": 43.47,
+          "target_bull": 54.36
         },
         "mid": {
           "base_ret_pct": 0.47,
@@ -18718,9 +18718,9 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.25,
-          "bear_ret_pct": -3.83,
-          "bull_ret_pct": 5.66,
-          "rr_ratio": 1.48,
+          "bear_ret_pct": -3.85,
+          "bull_ret_pct": 5.67,
+          "rr_ratio": 1.47,
           "up_prob": 51.5,
           "cv_hit_rate": 59.0,
           "cv_conf_hit_rate": 66.4,
@@ -18747,18 +18747,18 @@
           "news_score": 11.5,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
           "target_base": 176540.0,
-          "target_bear": 169355.0,
-          "target_bull": 186067.0
+          "target_bear": 169320.0,
+          "target_bull": 186085.0
         },
         "short": {
           "base_ret_pct": -0.17,
-          "bear_ret_pct": -7.85,
-          "bull_ret_pct": 14.28,
-          "rr_ratio": 1.82,
-          "up_prob": 44.3,
-          "cv_hit_rate": 48.1,
-          "cv_conf_hit_rate": 47.4,
-          "cv_conf_count": 285,
+          "bear_ret_pct": -7.78,
+          "bull_ret_pct": 14.27,
+          "rr_ratio": 1.83,
+          "up_prob": 44.7,
+          "cv_hit_rate": 47.6,
+          "cv_conf_hit_rate": 47.2,
+          "cv_conf_count": 286,
           "cv_mae_pct": 5.72,
           "drivers": [
             {
@@ -18782,26 +18782,26 @@
               "impact_pct": -0.03
             }
           ],
-          "final_up_prob": 41.5,
+          "final_up_prob": 41.9,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
           "target_base": 175801.0,
-          "target_bear": 162276.0,
-          "target_bull": 201247.0
+          "target_bear": 162399.0,
+          "target_bull": 201229.0
         },
         "mid": {
           "base_ret_pct": -6.63,
-          "bear_ret_pct": -16.19,
-          "bull_ret_pct": 28.01,
-          "rr_ratio": 1.73,
+          "bear_ret_pct": -16.13,
+          "bull_ret_pct": 28.06,
+          "rr_ratio": 1.74,
           "up_prob": 20.6,
           "cv_hit_rate": 50.2,
           "cv_conf_hit_rate": 49.5,
           "cv_conf_count": 370,
-          "cv_mae_pct": 12.5,
+          "cv_mae_pct": 12.49,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -18827,8 +18827,8 @@
           "news_score": 11.5,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
           "target_base": 164425.0,
-          "target_bear": 147589.0,
-          "target_bull": 225426.0
+          "target_bear": 147695.0,
+          "target_bull": 225514.0
         },
         "long": {
           "base_ret_pct": -7.81,
@@ -19011,12 +19011,12 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": 0.35,
-          "bear_ret_pct": -4.11,
-          "bull_ret_pct": 5.55,
-          "rr_ratio": 1.35,
-          "up_prob": 48.5,
-          "cv_hit_rate": 63.3,
+          "base_ret_pct": 0.33,
+          "bear_ret_pct": -4.12,
+          "bull_ret_pct": 5.53,
+          "rr_ratio": 1.34,
+          "up_prob": 48.6,
+          "cv_hit_rate": 63.1,
           "cv_conf_hit_rate": 67.5,
           "cv_conf_count": 308,
           "cv_mae_pct": 3.14,
@@ -19034,25 +19034,25 @@
               "impact_pct": -0.01
             }
           ],
-          "final_up_prob": 44.8,
+          "final_up_prob": 44.9,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
-          "target_base": 1127934.0,
-          "target_bear": 1077804.0,
-          "target_bull": 1186382.0
+          "target_base": 1127709.0,
+          "target_bear": 1077691.0,
+          "target_bull": 1186157.0
         },
         "short": {
           "base_ret_pct": 0.56,
-          "bear_ret_pct": -10.3,
+          "bear_ret_pct": -10.38,
           "bull_ret_pct": 15.68,
-          "rr_ratio": 1.52,
-          "up_prob": 53.5,
-          "cv_hit_rate": 49.3,
-          "cv_conf_hit_rate": 50.8,
-          "cv_conf_count": 317,
+          "rr_ratio": 1.51,
+          "up_prob": 53.2,
+          "cv_hit_rate": 49.9,
+          "cv_conf_hit_rate": 50.6,
+          "cv_conf_count": 320,
           "cv_mae_pct": 8.09,
           "drivers": [
             {
@@ -19076,14 +19076,14 @@
               "impact_pct": -0.06
             }
           ],
-          "final_up_prob": 50.7,
+          "final_up_prob": 50.4,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 11.5,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
           "target_base": 1130294.0,
-          "target_bear": 1008228.0,
+          "target_bear": 1007329.0,
           "target_bull": 1300243.0
         },
         "mid": {
@@ -19603,10 +19603,10 @@
           "bear_ret_pct": -2.23,
           "bull_ret_pct": 2.64,
           "rr_ratio": 1.18,
-          "up_prob": 49.7,
-          "cv_hit_rate": 56.7,
-          "cv_conf_hit_rate": 57.5,
-          "cv_conf_count": 228,
+          "up_prob": 49.5,
+          "cv_hit_rate": 56.9,
+          "cv_conf_hit_rate": 57.4,
+          "cv_conf_count": 230,
           "cv_mae_pct": 2.07,
           "drivers": [
             {
@@ -19622,7 +19622,7 @@
               "impact_pct": 0.0
             }
           ],
-          "final_up_prob": 41.7,
+          "final_up_prob": 41.5,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
@@ -19633,14 +19633,14 @@
           "target_bull": 159195.0
         },
         "short": {
-          "base_ret_pct": -0.86,
-          "bear_ret_pct": -6.08,
-          "bull_ret_pct": 4.83,
-          "rr_ratio": 0.79,
-          "up_prob": 40.0,
-          "cv_hit_rate": 54.4,
-          "cv_conf_hit_rate": 63.3,
-          "cv_conf_count": 218,
+          "base_ret_pct": -0.9,
+          "bear_ret_pct": -6.12,
+          "bull_ret_pct": 4.79,
+          "rr_ratio": 0.78,
+          "up_prob": 40.1,
+          "cv_hit_rate": 55.2,
+          "cv_conf_hit_rate": 63.9,
+          "cv_conf_count": 216,
           "cv_mae_pct": 4.66,
           "drivers": [
             {
@@ -19664,15 +19664,15 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 32.0,
+          "final_up_prob": 32.1,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 46.0,
           "news_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠",
-          "target_base": 153766.0,
-          "target_bear": 145670.0,
-          "target_bull": 162591.0
+          "target_base": 153704.0,
+          "target_bear": 145608.0,
+          "target_bull": 162529.0
         },
         "mid": {
           "base_ret_pct": 0.65,
@@ -19680,9 +19680,9 @@
           "bull_ret_pct": 16.88,
           "rr_ratio": 1.5,
           "up_prob": 49.5,
-          "cv_hit_rate": 55.5,
-          "cv_conf_hit_rate": 57.2,
-          "cv_conf_count": 369,
+          "cv_hit_rate": 55.3,
+          "cv_conf_hit_rate": 57.0,
+          "cv_conf_count": 370,
           "cv_mae_pct": 10.17,
           "drivers": [
             {
@@ -19897,7 +19897,7 @@
           "bear_ret_pct": -2.94,
           "bull_ret_pct": 2.69,
           "rr_ratio": 0.92,
-          "up_prob": 41.4,
+          "up_prob": 41.5,
           "cv_hit_rate": 58.1,
           "cv_conf_hit_rate": 60.1,
           "cv_conf_count": 276,
@@ -19916,7 +19916,7 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 39.5,
+          "final_up_prob": 39.6,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
@@ -19928,14 +19928,14 @@
         },
         "short": {
           "base_ret_pct": -1.53,
-          "bear_ret_pct": -8.07,
+          "bear_ret_pct": -8.04,
           "bull_ret_pct": 4.91,
           "rr_ratio": 0.61,
-          "up_prob": 26.3,
-          "cv_hit_rate": 58.3,
-          "cv_conf_hit_rate": 59.0,
-          "cv_conf_count": 278,
-          "cv_mae_pct": 4.9,
+          "up_prob": 26.7,
+          "cv_hit_rate": 57.7,
+          "cv_conf_hit_rate": 58.6,
+          "cv_conf_count": 273,
+          "cv_mae_pct": 4.89,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -19958,20 +19958,20 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 24.9,
+          "final_up_prob": 25.3,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 5.8,
           "news_headline": "",
           "target_base": 31117.0,
-          "target_bear": 29050.0,
+          "target_bear": 29059.0,
           "target_bull": 33152.0
         },
         "mid": {
-          "base_ret_pct": -1.88,
-          "bear_ret_pct": -16.54,
-          "bull_ret_pct": 11.94,
+          "base_ret_pct": -1.87,
+          "bear_ret_pct": -16.53,
+          "bull_ret_pct": 11.95,
           "rr_ratio": 0.72,
           "up_prob": 38.3,
           "cv_hit_rate": 50.2,
@@ -20002,9 +20002,9 @@
           "divergence": null,
           "news_score": 5.8,
           "news_headline": "",
-          "target_base": 31006.0,
-          "target_bear": 26373.0,
-          "target_bull": 35373.0
+          "target_base": 31009.0,
+          "target_bear": 26377.0,
+          "target_bull": 35376.0
         },
         "long": {
           "base_ret_pct": 22.24,
@@ -20189,11 +20189,11 @@
         "day1": {
           "base_ret_pct": -0.08,
           "bear_ret_pct": -4.89,
-          "bull_ret_pct": 6.7,
+          "bull_ret_pct": 6.67,
           "rr_ratio": 1.37,
           "up_prob": 45.2,
-          "cv_hit_rate": 59.8,
-          "cv_conf_hit_rate": 64.5,
+          "cv_hit_rate": 59.6,
+          "cv_conf_hit_rate": 64.9,
           "cv_conf_count": 299,
           "cv_mae_pct": 2.91,
           "drivers": [
@@ -20218,17 +20218,17 @@
           "news_headline": "",
           "target_base": 887290.0,
           "target_bear": 844577.0,
-          "target_bull": 947496.0
+          "target_bull": 947230.0
         },
         "short": {
-          "base_ret_pct": 1.32,
-          "bear_ret_pct": -8.96,
-          "bull_ret_pct": 19.71,
-          "rr_ratio": 2.2,
-          "up_prob": 55.3,
+          "base_ret_pct": 1.09,
+          "bear_ret_pct": -9.19,
+          "bull_ret_pct": 19.48,
+          "rr_ratio": 2.12,
+          "up_prob": 53.5,
           "cv_hit_rate": 48.0,
-          "cv_conf_hit_rate": 49.7,
-          "cv_conf_count": 290,
+          "cv_conf_hit_rate": 49.5,
+          "cv_conf_count": 289,
           "cv_mae_pct": 7.37,
           "drivers": [
             {
@@ -20252,15 +20252,15 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 55.3,
+          "final_up_prob": 53.5,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 899722.0,
-          "target_bear": 808435.0,
-          "target_bull": 1063025.0
+          "target_base": 897679.0,
+          "target_bear": 806393.0,
+          "target_bull": 1060982.0
         },
         "mid": {
           "base_ret_pct": -1.55,
@@ -20268,9 +20268,9 @@
           "bull_ret_pct": 43.37,
           "rr_ratio": 1.59,
           "up_prob": 55.0,
-          "cv_hit_rate": 53.3,
-          "cv_conf_hit_rate": 52.3,
-          "cv_conf_count": 415,
+          "cv_hit_rate": 53.1,
+          "cv_conf_hit_rate": 52.2,
+          "cv_conf_count": 416,
           "cv_mae_pct": 17.6,
           "drivers": [
             {
@@ -20485,7 +20485,7 @@
           "bear_ret_pct": -4.58,
           "bull_ret_pct": 5.78,
           "rr_ratio": 1.26,
-          "up_prob": 48.9,
+          "up_prob": 48.8,
           "cv_hit_rate": 56.5,
           "cv_conf_hit_rate": 62.0,
           "cv_conf_count": 237,
@@ -20504,7 +20504,7 @@
               "impact_pct": 0.05
             }
           ],
-          "final_up_prob": 48.9,
+          "final_up_prob": 48.8,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
@@ -20516,7 +20516,7 @@
         },
         "short": {
           "base_ret_pct": -0.51,
-          "bear_ret_pct": -12.83,
+          "bear_ret_pct": -12.76,
           "bull_ret_pct": 13.8,
           "rr_ratio": 1.08,
           "up_prob": 49.2,
@@ -20553,7 +20553,7 @@
           "news_score": 0.0,
           "news_headline": "애플·메타 웃고 엔비디아·테슬라 울고",
           "target_base": 353687.0,
-          "target_bear": 309889.0,
+          "target_bear": 310138.0,
           "target_bull": 404559.0
         },
         "mid": {
@@ -20779,9 +20779,9 @@
           "bear_ret_pct": -5.24,
           "bull_ret_pct": 6.72,
           "rr_ratio": 1.28,
-          "up_prob": 50.2,
-          "cv_hit_rate": 58.3,
-          "cv_conf_hit_rate": 65.1,
+          "up_prob": 50.3,
+          "cv_hit_rate": 58.1,
+          "cv_conf_hit_rate": 64.6,
           "cv_conf_count": 195,
           "cv_mae_pct": 3.8,
           "drivers": [
@@ -20798,22 +20798,22 @@
               "impact_pct": 0.03
             }
           ],
-          "final_up_prob": 50.2,
+          "final_up_prob": 50.3,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "[세상을 바꾼 기업들 ②] 엔비디아, 게임용 반도체 기업은 어떻게 AI 시대의 지배자가 되었나? - 강릉뉴스",
+          "news_headline": "애플·메타 웃고 엔비디아·테슬라 울고",
           "target_base": 674817.0,
           "target_bear": 637735.0,
           "target_bull": 718226.0
         },
         "short": {
           "base_ret_pct": 0.6,
-          "bear_ret_pct": -10.71,
-          "bull_ret_pct": 16.07,
+          "bear_ret_pct": -10.74,
+          "bull_ret_pct": 16.06,
           "rr_ratio": 1.5,
-          "up_prob": 46.1,
+          "up_prob": 46.2,
           "cv_hit_rate": 48.3,
           "cv_conf_hit_rate": 51.4,
           "cv_conf_count": 179,
@@ -20840,25 +20840,25 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 46.1,
+          "final_up_prob": 46.2,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "[세상을 바꾼 기업들 ②] 엔비디아, 게임용 반도체 기업은 어떻게 AI 시대의 지배자가 되었나? - 강릉뉴스",
+          "news_headline": "애플·메타 웃고 엔비디아·테슬라 울고",
           "target_base": 677038.0,
-          "target_bear": 600922.0,
-          "target_bull": 781151.0
+          "target_bear": 600720.0,
+          "target_bull": 781084.0
         },
         "mid": {
           "base_ret_pct": 7.38,
-          "bear_ret_pct": -17.01,
-          "bull_ret_pct": 46.98,
-          "rr_ratio": 2.76,
+          "bear_ret_pct": -17.48,
+          "bull_ret_pct": 47.31,
+          "rr_ratio": 2.71,
           "up_prob": 73.5,
-          "cv_hit_rate": 45.1,
-          "cv_conf_hit_rate": 49.3,
-          "cv_conf_count": 278,
+          "cv_hit_rate": 45.7,
+          "cv_conf_hit_rate": 48.9,
+          "cv_conf_count": 274,
           "cv_mae_pct": 19.14,
           "drivers": [
             {
@@ -20883,10 +20883,10 @@
           "signal": "강세 확신",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "[세상을 바꾼 기업들 ②] 엔비디아, 게임용 반도체 기업은 어떻게 AI 시대의 지배자가 되었나? - 강릉뉴스",
+          "news_headline": "애플·메타 웃고 엔비디아·테슬라 울고",
           "target_base": 722667.0,
-          "target_bear": 558523.0,
-          "target_bull": 989175.0
+          "target_bear": 555360.0,
+          "target_bull": 991396.0
         },
         "long": {
           "base_ret_pct": -9.16,
@@ -20917,7 +20917,7 @@
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "[세상을 바꾼 기업들 ②] 엔비디아, 게임용 반도체 기업은 어떻게 AI 시대의 지배자가 되었나? - 강릉뉴스",
+          "news_headline": "애플·메타 웃고 엔비디아·테슬라 울고",
           "target_base": 611353.0,
           "target_bear": 514172.0,
           "target_bull": 927259.0
@@ -21069,14 +21069,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.7,
+          "base_ret_pct": -0.69,
           "bear_ret_pct": -5.14,
           "bull_ret_pct": 2.39,
-          "rr_ratio": 0.46,
+          "rr_ratio": 0.47,
           "up_prob": 35.2,
-          "cv_hit_rate": 63.5,
-          "cv_conf_hit_rate": 68.3,
-          "cv_conf_count": 221,
+          "cv_hit_rate": 63.3,
+          "cv_conf_hit_rate": 67.9,
+          "cv_conf_count": 224,
           "cv_mae_pct": 3.36,
           "drivers": [
             {
@@ -21098,20 +21098,20 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 160866.0,
+          "target_base": 160882.0,
           "target_bear": 153673.0,
           "target_bull": 165872.0
         },
         "short": {
-          "base_ret_pct": 0.04,
-          "bear_ret_pct": -11.1,
+          "base_ret_pct": -0.0,
+          "bear_ret_pct": -11.25,
           "bull_ret_pct": 8.57,
-          "rr_ratio": 0.77,
-          "up_prob": 48.8,
+          "rr_ratio": 0.76,
+          "up_prob": 49.2,
           "cv_hit_rate": 49.1,
-          "cv_conf_hit_rate": 49.8,
-          "cv_conf_count": 271,
-          "cv_mae_pct": 8.61,
+          "cv_conf_hit_rate": 48.9,
+          "cv_conf_count": 272,
+          "cv_mae_pct": 8.62,
           "drivers": [
             {
               "name": "단기 수급·캔들",
@@ -21134,26 +21134,26 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 48.8,
+          "final_up_prob": 49.2,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 162065.0,
-          "target_bear": 144018.0,
+          "target_base": 162000.0,
+          "target_bear": 143775.0,
           "target_bull": 175883.0
         },
         "mid": {
           "base_ret_pct": -0.34,
-          "bear_ret_pct": -27.87,
+          "bear_ret_pct": -27.91,
           "bull_ret_pct": 27.57,
           "rr_ratio": 0.99,
           "up_prob": 49.8,
           "cv_hit_rate": 50.0,
           "cv_conf_hit_rate": 47.4,
           "cv_conf_count": 371,
-          "cv_mae_pct": 19.96,
+          "cv_mae_pct": 19.99,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -21179,7 +21179,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 161449.0,
-          "target_bear": 116851.0,
+          "target_bear": 116786.0,
           "target_bull": 206663.0
         },
         "long": {
@@ -21363,14 +21363,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.17,
-          "bear_ret_pct": -4.65,
-          "bull_ret_pct": 4.24,
-          "rr_ratio": 0.91,
+          "base_ret_pct": -0.14,
+          "bear_ret_pct": -4.62,
+          "bull_ret_pct": 4.28,
+          "rr_ratio": 0.93,
           "up_prob": 43.2,
-          "cv_hit_rate": 58.4,
-          "cv_conf_hit_rate": 63.9,
-          "cv_conf_count": 249,
+          "cv_hit_rate": 58.3,
+          "cv_conf_hit_rate": 63.3,
+          "cv_conf_count": 248,
           "cv_mae_pct": 3.87,
           "drivers": [
             {
@@ -21392,9 +21392,9 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 73275.0,
-          "target_bear": 69987.0,
-          "target_bull": 76512.0
+          "target_base": 73297.0,
+          "target_bear": 70009.0,
+          "target_bull": 76542.0
         },
         "short": {
           "base_ret_pct": 0.59,
@@ -21658,13 +21658,13 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.21,
-          "bear_ret_pct": -4.55,
+          "bear_ret_pct": -4.56,
           "bull_ret_pct": 5.84,
           "rr_ratio": 1.28,
-          "up_prob": 42.1,
-          "cv_hit_rate": 58.1,
-          "cv_conf_hit_rate": 63.7,
-          "cv_conf_count": 245,
+          "up_prob": 42.0,
+          "cv_hit_rate": 57.7,
+          "cv_conf_hit_rate": 63.5,
+          "cv_conf_count": 249,
           "cv_mae_pct": 3.53,
           "drivers": [
             {
@@ -21680,14 +21680,14 @@
               "impact_pct": 0.1
             }
           ],
-          "final_up_prob": 42.1,
-          "is_high_conf": 0,
-          "signal": "약세 주의",
+          "final_up_prob": 42.0,
+          "is_high_conf": 1,
+          "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 77963.0,
-          "target_bear": 74260.0,
+          "target_bear": 74252.0,
           "target_bull": 82344.0
         },
         "short": {
@@ -21696,9 +21696,9 @@
           "bull_ret_pct": 14.51,
           "rr_ratio": 1.45,
           "up_prob": 43.1,
-          "cv_hit_rate": 50.1,
-          "cv_conf_hit_rate": 50.5,
-          "cv_conf_count": 289,
+          "cv_hit_rate": 49.9,
+          "cv_conf_hit_rate": 50.7,
+          "cv_conf_count": 290,
           "cv_mae_pct": 8.32,
           "drivers": [
             {
@@ -21734,13 +21734,13 @@
         },
         "mid": {
           "base_ret_pct": 4.84,
-          "bear_ret_pct": -13.49,
+          "bear_ret_pct": -13.44,
           "bull_ret_pct": 49.15,
-          "rr_ratio": 3.64,
+          "rr_ratio": 3.66,
           "up_prob": 59.2,
-          "cv_hit_rate": 32.6,
-          "cv_conf_hit_rate": 26.0,
-          "cv_conf_count": 288,
+          "cv_hit_rate": 32.0,
+          "cv_conf_hit_rate": 25.8,
+          "cv_conf_count": 287,
           "cv_mae_pct": 20.27,
           "drivers": [
             {
@@ -21767,7 +21767,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 81566.0,
-          "target_bear": 67305.0,
+          "target_bear": 67344.0,
           "target_bull": 116039.0
         },
         "long": {
@@ -21952,14 +21952,14 @@
       "horizons": {
         "day1": {
           "base_ret_pct": -0.42,
-          "bear_ret_pct": -4.86,
-          "bull_ret_pct": 3.3,
+          "bear_ret_pct": -4.88,
+          "bull_ret_pct": 3.29,
           "rr_ratio": 0.68,
           "up_prob": 37.0,
           "cv_hit_rate": 61.0,
-          "cv_conf_hit_rate": 67.0,
-          "cv_conf_count": 227,
-          "cv_mae_pct": 2.69,
+          "cv_conf_hit_rate": 66.7,
+          "cv_conf_count": 225,
+          "cv_mae_pct": 2.68,
           "drivers": [
             {
               "name": "단기 수급·캔들",
@@ -21981,8 +21981,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 53375.0,
-          "target_bear": 50995.0,
-          "target_bull": 55369.0
+          "target_bear": 50984.0,
+          "target_bull": 55363.0
         },
         "short": {
           "base_ret_pct": -0.03,
@@ -21990,9 +21990,9 @@
           "bull_ret_pct": 9.55,
           "rr_ratio": 1.04,
           "up_prob": 44.4,
-          "cv_hit_rate": 50.3,
-          "cv_conf_hit_rate": 53.8,
-          "cv_conf_count": 145,
+          "cv_hit_rate": 51.7,
+          "cv_conf_hit_rate": 54.7,
+          "cv_conf_count": 148,
           "cv_mae_pct": 6.18,
           "drivers": [
             {
@@ -22032,9 +22032,9 @@
           "bull_ret_pct": 25.29,
           "rr_ratio": 1.42,
           "up_prob": 66.1,
-          "cv_hit_rate": 47.7,
-          "cv_conf_hit_rate": 46.5,
-          "cv_conf_count": 271,
+          "cv_hit_rate": 46.7,
+          "cv_conf_hit_rate": 47.1,
+          "cv_conf_count": 274,
           "cv_mae_pct": 14.63,
           "drivers": [
             {
@@ -22245,12 +22245,12 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.14,
-          "bear_ret_pct": -4.88,
-          "bull_ret_pct": 4.71,
-          "rr_ratio": 0.96,
-          "up_prob": 44.5,
-          "cv_hit_rate": 58.3,
+          "base_ret_pct": -0.12,
+          "bear_ret_pct": -4.86,
+          "bull_ret_pct": 4.73,
+          "rr_ratio": 0.97,
+          "up_prob": 44.4,
+          "cv_hit_rate": 58.4,
           "cv_conf_hit_rate": 63.6,
           "cv_conf_count": 258,
           "cv_mae_pct": 3.45,
@@ -22268,26 +22268,26 @@
               "impact_pct": 0.01
             }
           ],
-          "final_up_prob": 44.5,
+          "final_up_prob": 44.4,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 294088.0,
-          "target_bear": 280128.0,
-          "target_bull": 308371.0
+          "target_base": 294147.0,
+          "target_bear": 280187.0,
+          "target_bull": 308430.0
         },
         "short": {
-          "base_ret_pct": -0.82,
-          "bear_ret_pct": -10.35,
-          "bull_ret_pct": 11.38,
+          "base_ret_pct": -0.87,
+          "bear_ret_pct": -10.3,
+          "bull_ret_pct": 11.3,
           "rr_ratio": 1.1,
           "up_prob": 44.3,
-          "cv_hit_rate": 59.6,
-          "cv_conf_hit_rate": 59.0,
-          "cv_conf_count": 244,
-          "cv_mae_pct": 7.74,
+          "cv_hit_rate": 59.8,
+          "cv_conf_hit_rate": 59.1,
+          "cv_conf_count": 242,
+          "cv_mae_pct": 7.73,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -22316,20 +22316,20 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 292085.0,
-          "target_bear": 264019.0,
-          "target_bull": 328014.0
+          "target_base": 291938.0,
+          "target_bear": 264166.0,
+          "target_bull": 327778.0
         },
         "mid": {
           "base_ret_pct": 0.66,
-          "bear_ret_pct": -17.6,
-          "bull_ret_pct": 25.48,
-          "rr_ratio": 1.45,
+          "bear_ret_pct": -17.61,
+          "bull_ret_pct": 25.21,
+          "rr_ratio": 1.43,
           "up_prob": 53.0,
           "cv_hit_rate": 54.5,
           "cv_conf_hit_rate": 57.0,
           "cv_conf_count": 351,
-          "cv_mae_pct": 15.26,
+          "cv_mae_pct": 15.28,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -22355,8 +22355,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 296444.0,
-          "target_bear": 242668.0,
-          "target_bull": 369539.0
+          "target_bear": 242639.0,
+          "target_bull": 368743.0
         },
         "long": {
           "base_ret_pct": -1.95,
@@ -22540,8 +22540,8 @@
       "horizons": {
         "day1": {
           "base_ret_pct": -0.12,
-          "bear_ret_pct": -4.59,
-          "bull_ret_pct": 3.56,
+          "bear_ret_pct": -4.58,
+          "bull_ret_pct": 3.57,
           "rr_ratio": 0.78,
           "up_prob": 40.9,
           "cv_hit_rate": 57.7,
@@ -22569,18 +22569,18 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 31912.0,
-          "target_bear": 30483.0,
-          "target_bull": 33087.0
+          "target_bear": 30487.0,
+          "target_bull": 33091.0
         },
         "short": {
           "base_ret_pct": -0.39,
-          "bear_ret_pct": -12.28,
-          "bull_ret_pct": 10.06,
-          "rr_ratio": 0.82,
+          "bear_ret_pct": -12.38,
+          "bull_ret_pct": 10.07,
+          "rr_ratio": 0.81,
           "up_prob": 42.8,
           "cv_hit_rate": 54.4,
-          "cv_conf_hit_rate": 52.0,
-          "cv_conf_count": 277,
+          "cv_conf_hit_rate": 51.9,
+          "cv_conf_count": 285,
           "cv_mae_pct": 9.15,
           "drivers": [
             {
@@ -22611,8 +22611,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 31825.0,
-          "target_bear": 28027.0,
-          "target_bull": 35164.0
+          "target_bear": 27995.0,
+          "target_bull": 35167.0
         },
         "mid": {
           "base_ret_pct": 3.57,
@@ -22867,11 +22867,11 @@
           "target_bull": 43026.0
         },
         "short": {
-          "base_ret_pct": 0.59,
-          "bear_ret_pct": -7.82,
-          "bull_ret_pct": 10.65,
-          "rr_ratio": 1.36,
-          "up_prob": 48.9,
+          "base_ret_pct": 0.73,
+          "bear_ret_pct": -7.68,
+          "bull_ret_pct": 10.78,
+          "rr_ratio": 1.4,
+          "up_prob": 48.8,
           "cv_hit_rate": 52.2,
           "cv_conf_hit_rate": 53.5,
           "cv_conf_count": 243,
@@ -22898,22 +22898,22 @@
               "impact_pct": -0.06
             }
           ],
-          "final_up_prob": 48.9,
+          "final_up_prob": 48.8,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 41946.0,
-          "target_bear": 38439.0,
-          "target_bull": 46141.0
+          "target_base": 42004.0,
+          "target_bear": 38497.0,
+          "target_bull": 46195.0
         },
         "mid": {
-          "base_ret_pct": 8.45,
-          "bear_ret_pct": -10.81,
-          "bull_ret_pct": 30.0,
-          "rr_ratio": 2.77,
-          "up_prob": 52.0,
+          "base_ret_pct": 8.32,
+          "bear_ret_pct": -10.93,
+          "bull_ret_pct": 29.88,
+          "rr_ratio": 2.73,
+          "up_prob": 52.2,
           "cv_hit_rate": 55.8,
           "cv_conf_hit_rate": 54.8,
           "cv_conf_count": 294,
@@ -22936,15 +22936,15 @@
               "impact_pct": -0.78
             }
           ],
-          "final_up_prob": 52.0,
+          "final_up_prob": 52.2,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 45224.0,
-          "target_bear": 37192.0,
-          "target_bull": 54210.0
+          "target_base": 45169.0,
+          "target_bear": 37142.0,
+          "target_bull": 54160.0
         },
         "long": {
           "base_ret_pct": -3.51,
@@ -23127,14 +23127,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.69,
-          "bear_ret_pct": -6.54,
-          "bull_ret_pct": 5.26,
-          "rr_ratio": 0.8,
-          "up_prob": 34.8,
-          "cv_hit_rate": 61.6,
-          "cv_conf_hit_rate": 63.1,
-          "cv_conf_count": 290,
+          "base_ret_pct": -0.7,
+          "bear_ret_pct": -6.47,
+          "bull_ret_pct": 5.22,
+          "rr_ratio": 0.81,
+          "up_prob": 34.7,
+          "cv_hit_rate": 61.4,
+          "cv_conf_hit_rate": 62.6,
+          "cv_conf_count": 294,
           "cv_mae_pct": 3.59,
           "drivers": [
             {
@@ -23150,25 +23150,25 @@
               "impact_pct": 0.06
             }
           ],
-          "final_up_prob": 34.8,
+          "final_up_prob": 34.7,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 141020.0,
-          "target_bear": 132713.0,
-          "target_bull": 149469.0
+          "target_base": 141006.0,
+          "target_bear": 132813.0,
+          "target_bull": 149412.0
         },
         "short": {
           "base_ret_pct": -0.52,
           "bear_ret_pct": -12.38,
           "bull_ret_pct": 20.31,
           "rr_ratio": 1.64,
-          "up_prob": 41.6,
+          "up_prob": 41.2,
           "cv_hit_rate": 50.3,
-          "cv_conf_hit_rate": 48.6,
-          "cv_conf_count": 288,
+          "cv_conf_hit_rate": 49.1,
+          "cv_conf_count": 285,
           "cv_mae_pct": 9.07,
           "drivers": [
             {
@@ -23192,7 +23192,7 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 41.6,
+          "final_up_prob": 41.2,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
@@ -23204,14 +23204,14 @@
         },
         "mid": {
           "base_ret_pct": 0.12,
-          "bear_ret_pct": -20.58,
-          "bull_ret_pct": 51.76,
-          "rr_ratio": 2.51,
-          "up_prob": 51.3,
-          "cv_hit_rate": 50.0,
-          "cv_conf_hit_rate": 46.6,
-          "cv_conf_count": 247,
-          "cv_mae_pct": 17.74,
+          "bear_ret_pct": -20.79,
+          "bull_ret_pct": 51.34,
+          "rr_ratio": 2.47,
+          "up_prob": 50.9,
+          "cv_hit_rate": 50.4,
+          "cv_conf_hit_rate": 46.7,
+          "cv_conf_count": 246,
+          "cv_mae_pct": 17.77,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -23230,26 +23230,26 @@
               "impact_pct": 0.68
             }
           ],
-          "final_up_prob": 51.3,
+          "final_up_prob": 50.9,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 142170.0,
-          "target_bear": 112776.0,
-          "target_bull": 215499.0
+          "target_bear": 112478.0,
+          "target_bull": 214903.0
         },
         "long": {
-          "base_ret_pct": 4.36,
-          "bear_ret_pct": -30.83,
-          "bull_ret_pct": 52.53,
-          "rr_ratio": 1.7,
+          "base_ret_pct": 4.42,
+          "bear_ret_pct": -30.73,
+          "bull_ret_pct": 52.59,
+          "rr_ratio": 1.71,
           "up_prob": 71.1,
-          "cv_hit_rate": 50.0,
-          "cv_conf_hit_rate": 52.9,
-          "cv_conf_count": 274,
-          "cv_mae_pct": 24.2,
+          "cv_hit_rate": 49.3,
+          "cv_conf_hit_rate": 51.5,
+          "cv_conf_count": 262,
+          "cv_mae_pct": 24.15,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -23270,9 +23270,9 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 148191.0,
-          "target_bear": 98221.0,
-          "target_bull": 216593.0
+          "target_base": 148276.0,
+          "target_bear": 98363.0,
+          "target_bull": 216678.0
         }
       }
     },
@@ -23426,9 +23426,9 @@
           "bull_ret_pct": 4.85,
           "rr_ratio": 0.88,
           "up_prob": 41.4,
-          "cv_hit_rate": 56.7,
-          "cv_conf_hit_rate": 60.8,
-          "cv_conf_count": 293,
+          "cv_hit_rate": 57.5,
+          "cv_conf_hit_rate": 61.0,
+          "cv_conf_count": 292,
           "cv_mae_pct": 3.48,
           "drivers": [
             {
@@ -23455,14 +23455,14 @@
           "target_bull": 72766.0
         },
         "short": {
-          "base_ret_pct": 0.6,
-          "bear_ret_pct": -11.62,
-          "bull_ret_pct": 12.93,
-          "rr_ratio": 1.11,
-          "up_prob": 47.2,
+          "base_ret_pct": 0.52,
+          "bear_ret_pct": -11.71,
+          "bull_ret_pct": 12.85,
+          "rr_ratio": 1.1,
+          "up_prob": 46.4,
           "cv_hit_rate": 51.1,
-          "cv_conf_hit_rate": 49.8,
-          "cv_conf_count": 279,
+          "cv_conf_hit_rate": 50.2,
+          "cv_conf_count": 281,
           "cv_mae_pct": 7.9,
           "drivers": [
             {
@@ -23486,26 +23486,26 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 47.2,
+          "final_up_prob": 46.4,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
-          "target_base": 69816.0,
-          "target_bear": 61336.0,
-          "target_bull": 78373.0
+          "target_base": 69761.0,
+          "target_bear": 61273.0,
+          "target_bull": 78318.0
         },
         "mid": {
           "base_ret_pct": -3.67,
-          "bear_ret_pct": -29.03,
-          "bull_ret_pct": 37.0,
+          "bear_ret_pct": -29.01,
+          "bull_ret_pct": 36.96,
           "rr_ratio": 1.27,
           "up_prob": 43.1,
           "cv_hit_rate": 45.1,
           "cv_conf_hit_rate": 42.5,
           "cv_conf_count": 318,
-          "cv_mae_pct": 18.39,
+          "cv_mae_pct": 18.41,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -23531,8 +23531,8 @@
           "news_score": 0.0,
           "news_headline": "[증시 PICK] AI 거품론에도 2190조원 투자 전망…삼성전자·SK하이닉스, 주주환원 284조원 시대 열까 - 데일리25",
           "target_base": 66853.0,
-          "target_bear": 49253.0,
-          "target_bull": 95078.0
+          "target_bear": 49267.0,
+          "target_bull": 95050.0
         },
         "long": {
           "base_ret_pct": -22.4,
@@ -23719,10 +23719,10 @@
           "bear_ret_pct": -4.94,
           "bull_ret_pct": 5.42,
           "rr_ratio": 1.1,
-          "up_prob": 45.6,
-          "cv_hit_rate": 60.8,
-          "cv_conf_hit_rate": 63.5,
-          "cv_conf_count": 304,
+          "up_prob": 45.4,
+          "cv_hit_rate": 60.6,
+          "cv_conf_hit_rate": 63.8,
+          "cv_conf_count": 301,
           "cv_mae_pct": 3.4,
           "drivers": [
             {
@@ -23738,7 +23738,7 @@
               "impact_pct": -0.01
             }
           ],
-          "final_up_prob": 45.6,
+          "final_up_prob": 45.4,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -23749,15 +23749,15 @@
           "target_bull": 72318.0
         },
         "short": {
-          "base_ret_pct": 1.06,
-          "bear_ret_pct": -9.85,
-          "bull_ret_pct": 15.03,
-          "rr_ratio": 1.53,
+          "base_ret_pct": 1.14,
+          "bear_ret_pct": -9.77,
+          "bull_ret_pct": 15.27,
+          "rr_ratio": 1.56,
           "up_prob": 58.2,
           "cv_hit_rate": 52.4,
           "cv_conf_hit_rate": 54.1,
           "cv_conf_count": 222,
-          "cv_mae_pct": 8.34,
+          "cv_mae_pct": 8.33,
           "drivers": [
             {
               "name": "단기 수급·캔들",
@@ -23786,9 +23786,9 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 69327.0,
-          "target_bear": 61843.0,
-          "target_bull": 78911.0
+          "target_base": 69382.0,
+          "target_bear": 61898.0,
+          "target_bull": 79075.0
         },
         "mid": {
           "base_ret_pct": 0.21,
@@ -23796,10 +23796,10 @@
           "bull_ret_pct": 32.65,
           "rr_ratio": 1.47,
           "up_prob": 50.0,
-          "cv_hit_rate": 45.1,
-          "cv_conf_hit_rate": 40.8,
-          "cv_conf_count": 299,
-          "cv_mae_pct": 17.48,
+          "cv_hit_rate": 44.9,
+          "cv_conf_hit_rate": 41.8,
+          "cv_conf_count": 304,
+          "cv_mae_pct": 17.49,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -24009,14 +24009,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": 0.05,
-          "bear_ret_pct": -5.74,
-          "bull_ret_pct": 5.72,
-          "rr_ratio": 1.0,
-          "up_prob": 42.4,
-          "cv_hit_rate": 57.9,
-          "cv_conf_hit_rate": 58.4,
-          "cv_conf_count": 255,
+          "base_ret_pct": 0.08,
+          "bear_ret_pct": -5.71,
+          "bull_ret_pct": 5.75,
+          "rr_ratio": 1.01,
+          "up_prob": 42.2,
+          "cv_hit_rate": 58.1,
+          "cv_conf_hit_rate": 57.8,
+          "cv_conf_count": 258,
           "cv_mae_pct": 3.94,
           "drivers": [
             {
@@ -24032,25 +24032,25 @@
               "impact_pct": -0.01
             }
           ],
-          "final_up_prob": 42.4,
+          "final_up_prob": 42.2,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 152376.0,
-          "target_bear": 143558.0,
-          "target_bull": 161012.0
+          "target_base": 152422.0,
+          "target_bear": 143604.0,
+          "target_bull": 161057.0
         },
         "short": {
-          "base_ret_pct": 2.39,
-          "bear_ret_pct": -10.13,
-          "bull_ret_pct": 16.61,
-          "rr_ratio": 1.64,
-          "up_prob": 55.0,
-          "cv_hit_rate": 49.1,
-          "cv_conf_hit_rate": 51.5,
-          "cv_conf_count": 163,
+          "base_ret_pct": 2.11,
+          "bear_ret_pct": -10.42,
+          "bull_ret_pct": 16.34,
+          "rr_ratio": 1.57,
+          "up_prob": 54.8,
+          "cv_hit_rate": 49.7,
+          "cv_conf_hit_rate": 50.9,
+          "cv_conf_count": 169,
           "cv_mae_pct": 9.04,
           "drivers": [
             {
@@ -24074,21 +24074,21 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 55.0,
+          "final_up_prob": 54.8,
           "is_high_conf": 0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 155940.0,
-          "target_bear": 136872.0,
-          "target_bull": 177597.0
+          "target_base": 155514.0,
+          "target_bear": 136430.0,
+          "target_bull": 177186.0
         },
         "mid": {
-          "base_ret_pct": 3.75,
-          "bear_ret_pct": -22.59,
-          "bull_ret_pct": 41.64,
-          "rr_ratio": 1.84,
+          "base_ret_pct": 3.58,
+          "bear_ret_pct": -22.77,
+          "bull_ret_pct": 41.47,
+          "rr_ratio": 1.82,
           "up_prob": 50.3,
           "cv_hit_rate": 46.7,
           "cv_conf_hit_rate": 48.6,
@@ -24118,9 +24118,9 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 158011.0,
-          "target_bear": 117895.0,
-          "target_bull": 215718.0
+          "target_base": 157752.0,
+          "target_bear": 117621.0,
+          "target_bull": 215459.0
         },
         "long": {
           "base_ret_pct": -1.46,
@@ -24305,7 +24305,7 @@
         "day1": {
           "base_ret_pct": -0.05,
           "bear_ret_pct": -4.25,
-          "bull_ret_pct": 4.53,
+          "bull_ret_pct": 4.55,
           "rr_ratio": 1.07,
           "up_prob": 41.2,
           "cv_hit_rate": 57.5,
@@ -24334,18 +24334,18 @@
           "news_headline": "",
           "target_base": 170015.0,
           "target_bear": 162871.0,
-          "target_bull": 177806.0
+          "target_bull": 177840.0
         },
         "short": {
           "base_ret_pct": -0.19,
-          "bear_ret_pct": -11.07,
+          "bear_ret_pct": -10.99,
           "bull_ret_pct": 8.53,
-          "rr_ratio": 0.77,
-          "up_prob": 47.6,
-          "cv_hit_rate": 45.2,
-          "cv_conf_hit_rate": 49.8,
-          "cv_conf_count": 243,
-          "cv_mae_pct": 5.82,
+          "rr_ratio": 0.78,
+          "up_prob": 47.4,
+          "cv_hit_rate": 45.0,
+          "cv_conf_hit_rate": 50.6,
+          "cv_conf_count": 241,
+          "cv_mae_pct": 5.83,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -24368,26 +24368,26 @@
               "impact_pct": -0.03
             }
           ],
-          "final_up_prob": 47.6,
+          "final_up_prob": 47.4,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 169777.0,
-          "target_bear": 151270.0,
+          "target_bear": 151406.0,
           "target_bull": 184610.0
         },
         "mid": {
-          "base_ret_pct": 1.91,
-          "bear_ret_pct": -20.94,
-          "bull_ret_pct": 20.51,
-          "rr_ratio": 0.98,
-          "up_prob": 51.0,
-          "cv_hit_rate": 46.7,
-          "cv_conf_hit_rate": 47.2,
+          "base_ret_pct": 1.98,
+          "bear_ret_pct": -20.9,
+          "bull_ret_pct": 21.03,
+          "rr_ratio": 1.01,
+          "up_prob": 49.0,
+          "cv_hit_rate": 47.5,
+          "cv_conf_hit_rate": 48.0,
           "cv_conf_count": 379,
-          "cv_mae_pct": 12.02,
+          "cv_mae_pct": 12.05,
           "drivers": [
             {
               "name": "중장기 추세",
@@ -24406,15 +24406,15 @@
               "impact_pct": -0.23
             }
           ],
-          "final_up_prob": 51.0,
+          "final_up_prob": 49.0,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 173349.0,
-          "target_bear": 134481.0,
-          "target_bull": 204988.0
+          "target_base": 173468.0,
+          "target_bear": 134549.0,
+          "target_bull": 205872.0
         },
         "long": {
           "base_ret_pct": -3.42,
@@ -24602,9 +24602,9 @@
           "bull_ret_pct": 3.96,
           "rr_ratio": 1.06,
           "up_prob": 41.6,
-          "cv_hit_rate": 57.3,
-          "cv_conf_hit_rate": 60.2,
-          "cv_conf_count": 279,
+          "cv_hit_rate": 57.5,
+          "cv_conf_hit_rate": 60.3,
+          "cv_conf_count": 277,
           "cv_mae_pct": 2.88,
           "drivers": [
             {
@@ -24632,14 +24632,14 @@
         },
         "short": {
           "base_ret_pct": -0.7,
-          "bear_ret_pct": -9.5,
-          "bull_ret_pct": 10.18,
-          "rr_ratio": 1.07,
-          "up_prob": 43.1,
+          "bear_ret_pct": -9.52,
+          "bull_ret_pct": 9.97,
+          "rr_ratio": 1.05,
+          "up_prob": 43.6,
           "cv_hit_rate": 52.6,
-          "cv_conf_hit_rate": 56.9,
-          "cv_conf_count": 255,
-          "cv_mae_pct": 6.87,
+          "cv_conf_hit_rate": 56.8,
+          "cv_conf_count": 259,
+          "cv_mae_pct": 6.86,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -24662,15 +24662,15 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 43.1,
+          "final_up_prob": 43.6,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 234348.0,
-          "target_bear": 213580.0,
-          "target_bull": 260025.0
+          "target_bear": 213533.0,
+          "target_bull": 259529.0
         },
         "mid": {
           "base_ret_pct": 0.55,
@@ -24678,9 +24678,9 @@
           "bull_ret_pct": 24.71,
           "rr_ratio": 1.67,
           "up_prob": 50.1,
-          "cv_hit_rate": 53.7,
-          "cv_conf_hit_rate": 55.1,
-          "cv_conf_count": 336,
+          "cv_hit_rate": 52.7,
+          "cv_conf_hit_rate": 53.5,
+          "cv_conf_count": 333,
           "cv_mae_pct": 13.75,
           "drivers": [
             {
@@ -24893,12 +24893,12 @@
         "day1": {
           "base_ret_pct": 0.07,
           "bear_ret_pct": -3.79,
-          "bull_ret_pct": 3.89,
-          "rr_ratio": 1.03,
-          "up_prob": 41.5,
-          "cv_hit_rate": 60.2,
-          "cv_conf_hit_rate": 62.2,
-          "cv_conf_count": 267,
+          "bull_ret_pct": 3.88,
+          "rr_ratio": 1.02,
+          "up_prob": 42.2,
+          "cv_hit_rate": 60.0,
+          "cv_conf_hit_rate": 62.0,
+          "cv_conf_count": 266,
           "cv_mae_pct": 2.96,
           "drivers": [
             {
@@ -24914,25 +24914,25 @@
               "impact_pct": 0.04
             }
           ],
-          "final_up_prob": 41.5,
-          "is_high_conf": 1,
-          "signal": "하락 경계",
+          "final_up_prob": 42.2,
+          "is_high_conf": 0,
+          "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 33173.0,
           "target_bear": 31894.0,
-          "target_bull": 34440.0
+          "target_bull": 34436.0
         },
         "short": {
           "base_ret_pct": 0.15,
           "bear_ret_pct": -8.27,
           "bull_ret_pct": 9.79,
           "rr_ratio": 1.18,
-          "up_prob": 42.9,
-          "cv_hit_rate": 53.0,
-          "cv_conf_hit_rate": 49.4,
-          "cv_conf_count": 164,
+          "up_prob": 42.5,
+          "cv_hit_rate": 52.6,
+          "cv_conf_hit_rate": 50.0,
+          "cv_conf_count": 160,
           "cv_mae_pct": 6.66,
           "drivers": [
             {
@@ -24956,7 +24956,7 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 42.9,
+          "final_up_prob": 42.5,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -25190,9 +25190,9 @@
           "bull_ret_pct": 4.91,
           "rr_ratio": 1.01,
           "up_prob": 37.8,
-          "cv_hit_rate": 58.8,
-          "cv_conf_hit_rate": 64.0,
-          "cv_conf_count": 289,
+          "cv_hit_rate": 58.6,
+          "cv_conf_hit_rate": 64.5,
+          "cv_conf_count": 287,
           "cv_mae_pct": 3.06,
           "drivers": [
             {
@@ -25223,7 +25223,7 @@
           "bear_ret_pct": -8.85,
           "bull_ret_pct": 13.0,
           "rr_ratio": 1.47,
-          "up_prob": 47.2,
+          "up_prob": 47.3,
           "cv_hit_rate": 49.5,
           "cv_conf_hit_rate": 54.9,
           "cv_conf_count": 193,
@@ -25250,7 +25250,7 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 47.2,
+          "final_up_prob": 47.3,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
@@ -25479,14 +25479,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.14,
-          "bear_ret_pct": -3.49,
-          "bull_ret_pct": 3.35,
+          "base_ret_pct": -0.13,
+          "bear_ret_pct": -3.48,
+          "bull_ret_pct": 3.36,
           "rr_ratio": 0.96,
-          "up_prob": 38.4,
-          "cv_hit_rate": 60.0,
-          "cv_conf_hit_rate": 63.1,
-          "cv_conf_count": 312,
+          "up_prob": 38.3,
+          "cv_hit_rate": 60.2,
+          "cv_conf_hit_rate": 62.9,
+          "cv_conf_count": 313,
           "cv_mae_pct": 3.23,
           "drivers": [
             {
@@ -25502,26 +25502,26 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 38.4,
+          "final_up_prob": 38.3,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 43040.0,
-          "target_bear": 41596.0,
-          "target_bull": 44544.0
+          "target_base": 43044.0,
+          "target_bear": 41600.0,
+          "target_bull": 44548.0
         },
         "short": {
-          "base_ret_pct": 0.65,
-          "bear_ret_pct": -6.9,
-          "bull_ret_pct": 10.21,
+          "base_ret_pct": 0.66,
+          "bear_ret_pct": -6.94,
+          "bull_ret_pct": 10.28,
           "rr_ratio": 1.48,
-          "up_prob": 40.8,
-          "cv_hit_rate": 53.0,
-          "cv_conf_hit_rate": 53.4,
-          "cv_conf_count": 268,
-          "cv_mae_pct": 7.64,
+          "up_prob": 40.7,
+          "cv_hit_rate": 52.4,
+          "cv_conf_hit_rate": 52.9,
+          "cv_conf_count": 259,
+          "cv_mae_pct": 7.65,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -25544,15 +25544,15 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 40.8,
+          "final_up_prob": 40.7,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 43380.0,
-          "target_bear": 40126.0,
-          "target_bull": 47501.0
+          "target_base": 43384.0,
+          "target_bear": 40109.0,
+          "target_bull": 47531.0
         },
         "mid": {
           "base_ret_pct": -2.13,
@@ -25773,12 +25773,12 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": -0.62,
-          "bear_ret_pct": -4.65,
-          "bull_ret_pct": 3.04,
-          "rr_ratio": 0.65,
-          "up_prob": 37.8,
-          "cv_hit_rate": 60.2,
+          "base_ret_pct": -0.61,
+          "bear_ret_pct": -4.62,
+          "bull_ret_pct": 3.06,
+          "rr_ratio": 0.66,
+          "up_prob": 37.6,
+          "cv_hit_rate": 60.0,
           "cv_conf_hit_rate": 62.9,
           "cv_conf_count": 251,
           "cv_mae_pct": 3.21,
@@ -25796,20 +25796,20 @@
               "impact_pct": -0.17
             }
           ],
-          "final_up_prob": 37.8,
+          "final_up_prob": 37.6,
           "is_high_conf": 1,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 34286.0,
-          "target_bear": 32896.0,
-          "target_bull": 35549.0
+          "target_base": 34290.0,
+          "target_bear": 32906.0,
+          "target_bull": 35556.0
         },
         "short": {
           "base_ret_pct": -1.1,
-          "bear_ret_pct": -11.22,
-          "bull_ret_pct": 8.1,
+          "bear_ret_pct": -11.37,
+          "bull_ret_pct": 8.14,
           "rr_ratio": 0.72,
           "up_prob": 36.4,
           "cv_hit_rate": 50.5,
@@ -25845,8 +25845,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 34120.0,
-          "target_bear": 30629.0,
-          "target_bull": 37294.0
+          "target_bear": 30577.0,
+          "target_bull": 37308.0
         },
         "mid": {
           "base_ret_pct": 2.51,
@@ -26361,14 +26361,14 @@
       },
       "horizons": {
         "day1": {
-          "base_ret_pct": 0.14,
-          "bear_ret_pct": -7.2,
-          "bull_ret_pct": 5.61,
+          "base_ret_pct": 0.16,
+          "bear_ret_pct": -7.18,
+          "bull_ret_pct": 5.62,
           "rr_ratio": 0.78,
-          "up_prob": 46.4,
-          "cv_hit_rate": 59.4,
-          "cv_conf_hit_rate": 65.3,
-          "cv_conf_count": 202,
+          "up_prob": 46.3,
+          "cv_hit_rate": 59.0,
+          "cv_conf_hit_rate": 65.8,
+          "cv_conf_count": 196,
           "cv_mae_pct": 3.02,
           "drivers": [
             {
@@ -26384,22 +26384,22 @@
               "impact_pct": 0.0
             }
           ],
-          "final_up_prob": 43.4,
+          "final_up_prob": 43.3,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 9.2,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
-          "target_base": 575805.0,
-          "target_bear": 533600.0,
-          "target_bull": 607258.0
+          "target_base": 575920.0,
+          "target_bear": 533715.0,
+          "target_bull": 607315.0
         },
         "short": {
           "base_ret_pct": 0.29,
           "bear_ret_pct": -18.71,
           "bull_ret_pct": 12.27,
           "rr_ratio": 0.66,
-          "up_prob": 50.7,
+          "up_prob": 50.4,
           "cv_hit_rate": 53.8,
           "cv_conf_hit_rate": 54.7,
           "cv_conf_count": 353,
@@ -26426,7 +26426,7 @@
               "impact_pct": -0.04
             }
           ],
-          "final_up_prob": 48.5,
+          "final_up_prob": 48.2,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
@@ -26656,10 +26656,10 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.57,
-          "bear_ret_pct": -4.63,
+          "bear_ret_pct": -4.6,
           "bull_ret_pct": 5.49,
           "rr_ratio": 1.19,
-          "up_prob": 54.7,
+          "up_prob": 54.8,
           "cv_hit_rate": 58.4,
           "cv_conf_hit_rate": 65.9,
           "cv_conf_count": 179,
@@ -26678,26 +26678,26 @@
               "impact_pct": 0.14
             }
           ],
-          "final_up_prob": 51.7,
+          "final_up_prob": 51.8,
           "is_high_conf": 0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 9.2,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 2243717.0,
-          "target_bear": 2127705.0,
+          "target_bear": 2128374.0,
           "target_bull": 2353482.0
         },
         "short": {
-          "base_ret_pct": 0.73,
-          "bear_ret_pct": -12.07,
-          "bull_ret_pct": 13.83,
-          "rr_ratio": 1.15,
+          "base_ret_pct": 0.89,
+          "bear_ret_pct": -11.88,
+          "bull_ret_pct": 13.84,
+          "rr_ratio": 1.17,
           "up_prob": 52.4,
-          "cv_hit_rate": 57.3,
-          "cv_conf_hit_rate": 58.5,
+          "cv_hit_rate": 57.1,
+          "cv_conf_hit_rate": 59.1,
           "cv_conf_count": 313,
-          "cv_mae_pct": 7.65,
+          "cv_mae_pct": 7.64,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -26726,20 +26726,20 @@
           "divergence": null,
           "news_score": 9.2,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
-          "target_base": 2247286.0,
-          "target_bear": 1961718.0,
-          "target_bull": 2539547.0
+          "target_base": 2250856.0,
+          "target_bear": 1965957.0,
+          "target_bull": 2539770.0
         },
         "mid": {
           "base_ret_pct": -0.42,
-          "bear_ret_pct": -35.03,
+          "bear_ret_pct": -34.88,
           "bull_ret_pct": 29.6,
-          "rr_ratio": 0.84,
+          "rr_ratio": 0.85,
           "up_prob": 39.5,
           "cv_hit_rate": 57.2,
           "cv_conf_hit_rate": 55.5,
           "cv_conf_count": 375,
-          "cv_mae_pct": 18.72,
+          "cv_mae_pct": 18.73,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -26765,7 +26765,7 @@
           "news_score": 9.2,
           "news_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/",
           "target_base": 2221630.0,
-          "target_bear": 1449481.0,
+          "target_bear": 1452827.0,
           "target_bull": 2891376.0
         },
         "long": {
@@ -26950,13 +26950,13 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.57,
-          "bear_ret_pct": -4.86,
+          "bear_ret_pct": -4.87,
           "bull_ret_pct": 6.44,
-          "rr_ratio": 1.33,
+          "rr_ratio": 1.32,
           "up_prob": 49.5,
-          "cv_hit_rate": 59.4,
-          "cv_conf_hit_rate": 70.3,
-          "cv_conf_count": 138,
+          "cv_hit_rate": 59.8,
+          "cv_conf_hit_rate": 70.5,
+          "cv_conf_count": 139,
           "cv_mae_pct": 3.48,
           "drivers": [
             {
@@ -26979,7 +26979,7 @@
           "news_score": 1.2,
           "news_headline": "",
           "target_base": 157493.0,
-          "target_bear": 148989.0,
+          "target_bear": 148974.0,
           "target_bull": 166685.0
         },
         "short": {
@@ -27064,9 +27064,9 @@
         },
         "long": {
           "base_ret_pct": -5.14,
-          "bear_ret_pct": -17.75,
-          "bull_ret_pct": 65.78,
-          "rr_ratio": 3.71,
+          "bear_ret_pct": -17.78,
+          "bull_ret_pct": 65.71,
+          "rr_ratio": 3.7,
           "up_prob": 33.2,
           "cv_hit_rate": 47.9,
           "cv_conf_hit_rate": 48.1,
@@ -27093,8 +27093,8 @@
           "news_score": 1.2,
           "news_headline": "",
           "target_base": 148551.0,
-          "target_bear": 128804.0,
-          "target_bull": 259611.0
+          "target_bear": 128757.0,
+          "target_bull": 259502.0
         }
       }
     },
@@ -27244,13 +27244,13 @@
       "horizons": {
         "day1": {
           "base_ret_pct": 0.24,
-          "bear_ret_pct": -3.82,
+          "bear_ret_pct": -3.83,
           "bull_ret_pct": 4.13,
           "rr_ratio": 1.08,
           "up_prob": 47.2,
           "cv_hit_rate": 57.7,
-          "cv_conf_hit_rate": 64.8,
-          "cv_conf_count": 176,
+          "cv_conf_hit_rate": 66.3,
+          "cv_conf_count": 172,
           "cv_mae_pct": 3.3,
           "drivers": [
             {
@@ -27273,18 +27273,18 @@
           "news_score": 1.2,
           "news_headline": "",
           "target_base": 64855.0,
-          "target_bear": 62228.0,
+          "target_bear": 62222.0,
           "target_bull": 67372.0
         },
         "short": {
-          "base_ret_pct": 0.71,
-          "bear_ret_pct": -10.01,
-          "bull_ret_pct": 11.59,
+          "base_ret_pct": 0.66,
+          "bear_ret_pct": -10.06,
+          "bull_ret_pct": 11.65,
           "rr_ratio": 1.16,
-          "up_prob": 46.1,
-          "cv_hit_rate": 54.8,
-          "cv_conf_hit_rate": 56.6,
-          "cv_conf_count": 235,
+          "up_prob": 47.0,
+          "cv_hit_rate": 55.2,
+          "cv_conf_hit_rate": 56.0,
+          "cv_conf_count": 234,
           "cv_mae_pct": 8.27,
           "drivers": [
             {
@@ -27308,26 +27308,26 @@
               "impact_pct": -0.06
             }
           ],
-          "final_up_prob": 45.8,
+          "final_up_prob": 46.7,
           "is_high_conf": 0,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 1.2,
           "news_headline": "",
-          "target_base": 65159.0,
-          "target_bear": 58224.0,
-          "target_bull": 72199.0
+          "target_base": 65127.0,
+          "target_bear": 58191.0,
+          "target_bull": 72238.0
         },
         "mid": {
-          "base_ret_pct": 5.97,
-          "bear_ret_pct": -19.4,
-          "bull_ret_pct": 25.76,
-          "rr_ratio": 1.33,
+          "base_ret_pct": 6.35,
+          "bear_ret_pct": -18.76,
+          "bull_ret_pct": 26.36,
+          "rr_ratio": 1.41,
           "up_prob": 61.9,
-          "cv_hit_rate": 61.3,
-          "cv_conf_hit_rate": 62.9,
-          "cv_conf_count": 372,
-          "cv_mae_pct": 17.14,
+          "cv_hit_rate": 61.1,
+          "cv_conf_hit_rate": 62.6,
+          "cv_conf_count": 374,
+          "cv_mae_pct": 17.13,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -27352,9 +27352,9 @@
           "divergence": null,
           "news_score": 1.2,
           "news_headline": "",
-          "target_base": 68563.0,
-          "target_bear": 52148.0,
-          "target_bull": 81367.0
+          "target_base": 68808.0,
+          "target_bear": 52562.0,
+          "target_bull": 81755.0
         },
         "long": {
           "base_ret_pct": -5.3,
@@ -27543,8 +27543,8 @@
           "rr_ratio": 0.79,
           "up_prob": 45.3,
           "cv_hit_rate": 54.2,
-          "cv_conf_hit_rate": 61.1,
-          "cv_conf_count": 167,
+          "cv_conf_hit_rate": 60.6,
+          "cv_conf_count": 170,
           "cv_mae_pct": 2.95,
           "drivers": [
             {

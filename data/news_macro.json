@@ -43,8 +43,8 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-02 01:59 KST",
-    "analyzed_count": 225,
+    "updated_at_kst": "2027-01-02 02:03 KST",
+    "analyzed_count": 226,
     "overall": {
       "score": 100,
       "level": "위험",
@@ -53,7 +53,7 @@
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
       "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
-      "최근 96시간 기사 225건 중 주요 악재 71건, 호재 4건이 감지되었습니다. 핵심 헤드라인: \"Trump raises Canada car tariffs: Why it’s a major escalation of trade war - Al Jazeera\""
+      "최근 96시간 기사 226건 중 주요 악재 72건, 호재 4건이 감지되었습니다. 핵심 헤드라인: \"트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera\""
     ],
     "categories": {
       "macro": {
@@ -66,7 +66,7 @@
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 3
+        "score": 6
       }
     },
     "ticker_news": {
@@ -82,18 +82,13 @@
       },
       "NVDA": {
         "score": 7.0,
-        "count": 29,
+        "count": 27,
         "top_headline": "Elon Musk Just Delivered Fantastic News for Nvidia Stock Investors"
       },
       "MU": {
         "score": -8.0,
         "count": 16,
-        "top_headline": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance"
-      },
-      "000150.KS": {
-        "score": 0.0,
-        "count": 3,
-        "top_headline": "[세상을 바꾼 기업들 ②] 엔비디아, 게임용 반도체 기업은 어떻게 AI 시대의 지배자가 되었나? - 강릉뉴스"
+        "top_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance"
       },
       "SMCI": {
         "score": 0.0,
@@ -141,8 +136,8 @@
         "top_headline": "$6K/month teaching Microsoft Excel"
       },
       "SPY": {
-        "score": 0.0,
-        "count": 3,
+        "score": 1.4,
+        "count": 4,
         "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down"
       },
       "AAPL": {
@@ -167,7 +162,7 @@
       },
       "035420.KS": {
         "score": 40.2,
-        "count": 4,
+        "count": 5,
         "top_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠"
       },
       "AMD": {
@@ -202,7 +197,7 @@
       },
       "ADI": {
         "score": 77.9,
-        "count": 8,
+        "count": 7,
         "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "META": {
@@ -211,6 +206,11 @@
         "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
       },
       "011070.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
+      },
+      "000150.KS": {
         "score": 0.0,
         "count": 2,
         "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
@@ -236,7 +236,7 @@
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "360750.KS": {
-        "score": 0.0,
+        "score": 1.4,
         "count": 3,
         "top_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어"
       },
@@ -263,14 +263,14 @@
     },
     "group_news": {
       "반도체 코어": 76.9,
-      "장비·소부장": 0.0,
       "AI인프라·전력": 8.0,
+      "장비·소부장": 0.0,
       "빅테크·AI": 38.7,
-      "지수·ETF": 57.9
+      "지수·ETF": 59.3
     },
     "top_risks": [
       {
-        "title_ko": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war - Al Jazeera",
+        "title_ko": "트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera",
         "title_orig": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war - Al Jazeera",
         "source": "Al Jazeera",
         "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdXNuT2lhTHBnVXZJb3M2LVFTT0w0a05OV2RrZEMzaDcweENoaHJtb0dYOWdQazI1dEVzT0E1enRLbFRDMllacjhEbmZNb0xrb3FxVHhaNUJ6TlYtNjZ5VlJLMUsydlpFMm1kUDQ3eEc1bHBnb1IxQ0lYZGZzOEJtSzZoUDhkdW1rQ1hFS1g4bHJxRTUzZUNRelpYUXRXODdET2FjWGN1XzdxOGlDdHdsdtIBtgFBVV95cUxOcnowRHY0NGxGcWpWMXh4Y1RiaEdUbkY4azZxaVpTVlI2blRqVTRmTzAtRDZlVGFPSTdsS09FbVBHNlYzV2pWekpCQjRWcTJtYmVKUWRhY3FBYUR1aktGSzZDVnlWdHkzejM4Nmo1SWJTTmxrTl9JVEFaRFFkYVdPZEdyZGF4NEpZM2lfVEhWNXNYemExNGNJakJfaVN0Z0JKOE5TR0xEaC1md0taS25lS0VsbllTZw?oc=5",
@@ -280,7 +280,7 @@
         "symbols": []
       },
       {
-        "title_ko": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
+        "title_ko": "미국, 캐나다 자동차에 대한 관세 인상으로 무역전쟁 격화 - 로이터 통신",
         "title_orig": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
         "source": "Reuters",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
@@ -290,6 +290,16 @@
         "symbols": [
           "ADI"
         ]
+      },
+      {
+        "title_ko": "인플레이션으로 인해 미국 금리 인상 베팅이 증가함에 따라 주식 폭락, 달러 급등 - AFP.com",
+        "title_orig": "Stocks slump, dollar jumps as inflation boosts US rate hike bets - AFP.com",
+        "source": "AFP.com",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB5UG5aVlJLMmEtNGRNSXFKSVh2R29ZQkxtUGpnM2hhczFFdklNdmRKTVl4SzRHb0lPaDhYMUF2ZXRadGYxYk9aZ0xpbw?oc=5",
+        "published_kst": "01/01 19:32",
+        "risk_score": 33.0,
+        "category": "거시·금리",
+        "symbols": []
       },
       {
         "title_ko": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
@@ -336,7 +346,7 @@
         ]
       },
       {
-        "title_ko": "Fed Minutes Leave Door Open to a 'Big Step' Rate Hike; January Hike Odds at 85% - BigGo Finance",
+        "title_ko": "Fed 회의록은 '큰 단계' 금리 인상 가능성을 열어 놓았습니다. 1월 인상 확률 85% - BigGo Finance",
         "title_orig": "Fed Minutes Leave Door Open to a 'Big Step' Rate Hike; January Hike Odds at 85% - BigGo Finance",
         "source": "BigGo Finance",
         "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oUXp2V1RHcmFBT2VwMFVYVjRZQTVqaEJFVXJhTUZnOUoxdUU2dDBMTzBmVTg3eExZWF9CUVpJNG1jaXhOSElDSzJkeVlvazNVcU1qTWxRY25YS2VvNHlwZWRmb2F6RmU3MW9uMENsSlFEZU1QTlE?oc=5",
@@ -346,7 +356,7 @@
         "symbols": []
       },
       {
-        "title_ko": "Fed Minutes Reveal 3 Possible Rate Hikes in 2027 as Bitcoin Tops $51K - TradingView",
+        "title_ko": "Fed Minutes에서 비트코인이 $51K를 돌파하면서 2027년에 3가지 금리 인상 가능성이 있음을 밝힙니다 - TradingView",
         "title_orig": "Fed Minutes Reveal 3 Possible Rate Hikes in 2027 as Bitcoin Tops $51K - TradingView",
         "source": "TradingView",
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTFB5dGpoc0dPQ3dnMTRCclRQbnc5aXhQeGpCSDZPNGdWc1VyU0RtNkNnOXowTEZGYUtidlRyZTM1S0lOdWI2ZVVIWjdmMng0WWE5QVJ3X2hWT1FQa2VVOWlJU0J6Q0RjYzdXdFoyMWpwdzl4UktqMTktMWhRNWVNcnNobkhyd3ZYM1N2QkVfWDA1RGtfUXoya1hSakVzS0lyTXY2YzNTUmpFUm80SUNrZHpUbEhyaU1qQV85MjNVOFVkYTlMY0l3?oc=5",
@@ -358,7 +368,7 @@
         ]
       },
       {
-        "title_ko": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move - Los Angeles Times",
+        "title_ko": "트럼프, 보호무역주의 움직임으로 캐나다산 자동차 관세 25%에서 35%로 인상 - 로스앤젤레스 타임스",
         "title_orig": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move - Los Angeles Times",
         "source": "Los Angeles Times",
         "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSWh3d1RuWW9YZ1FPNGVCMjBTaHkzcUpWclJoWktNcVpFbWNUSEUxRVBJelg2U1RnYUlBUzNJaVZEbmRxaWdCTHVMQ05Xc2hiaEsxdXdKdHFCT3EzdHgzRE9UaXNvUEZSUkpCWUppVE01dzJwN2dvcTJ4aU8yblFFRWw1dUpVT0ZUb3VSdEdZUFBTaXRPZkJHS0RxWE5CMXlVckJWaU9jUS0wdlhZRkEtVWk2NWg0bTFlbXd2UW82dW1LelJZajVEOU5OdldiSzRueFlN?oc=5",
@@ -366,21 +376,11 @@
         "risk_score": 16.0,
         "category": "관세·규제",
         "symbols": []
-      },
-      {
-        "title_ko": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff - 24/7 Wall St.",
-        "title_orig": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff - 24/7 Wall St.",
-        "source": "24/7 Wall St.",
-        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSTdXaVFuN1NmZ212YzdCU0NzQ09DcDQ5dlZFUnA0WTlnZWxSUTFRUElYcjFWUWIyVTgwRzlvY3NFTXFUMnF5YmR3M3dMTWY2VzlBSUdDejNfRW5CU0tjNVY5RW90VzQxM1J0MDc2Y2VXQTNfNnVPX043Wk0zc2hBQTV3UlpUbjVaaDVLaVE3VGJ5eEYwUVEyMk1VYVpPVXhpLUJ4dlF2ejRFdWVh?oc=5",
-        "published_kst": "01/01 22:52",
-        "risk_score": 16.0,
-        "category": "관세·규제",
-        "symbols": []
       }
     ],
     "top_positives": [
       {
-        "title_ko": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
+        "title_ko": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance",
         "title_orig": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027 - Yahoo Finance",
         "source": "Yahoo Finance",
         "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOb0hIcHhFd0dmYnFGOURnQndPN200YTc2c0ZrVFVSUXp2aW16N056WHpvQURwRE4yMUp6MDNRZnFpWXlCcGZtVTlKdW94TFEwd21MU3FCSEpBSDFTSWVWeThWaENIZHZiMFI1aEpGRUF4dVc0X2RRbjZVU3FIUUxNclRIeHMzWVlmeUJWSXQtdG9EYUxL?oc=5",
@@ -392,7 +392,7 @@
         ]
       },
       {
-        "title_ko": "Microsoft: The AI Payoff Is Starting To Show (Rating Upgrade) - Seeking Alpha",
+        "title_ko": "Microsoft: AI 성과가 나타나기 시작했습니다(등급 업그레이드) - 알파 추구",
         "title_orig": "Microsoft: The AI Payoff Is Starting To Show (Rating Upgrade) - Seeking Alpha",
         "source": "Seeking Alpha",
         "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5",
@@ -414,7 +414,7 @@
         "symbols": []
       },
       {
-        "title_ko": "Electronics Exports Surge, AI Chip Push: The Week in AI & Cloud - Mexico Business News",
+        "title_ko": "전자제품 수출 급증, AI 칩 추진: AI 및 클라우드의 한 주 - 멕시코 비즈니스 뉴스",
         "title_orig": "Electronics Exports Surge, AI Chip Push: The Week in AI & Cloud - Mexico Business News",
         "source": "Mexico Business News",
         "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPa1FIb29MRElFZE9ZQkFQLXZyTU50OC1MN0xLTmxwTGJtTk4wNEVWaFFxOHpubVpFYmVObmtkYWhQNjkzMkgwRGk4OVhzWEVIdmFOXzRRTVFnMXV5NjdRNXhCWlZfTzY1NGJtSXpoSjRnc21rTS1xNG5ObUY2Ym1qMXVmb29SRG1XMmJqQWVzSERJM2ltblpkYjZFbVhEVVE?oc=5",
