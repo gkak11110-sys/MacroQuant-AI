@@ -31,7 +31,6 @@ LEDGER_JSON = os.path.join(DATA_DIR, "prediction_log.json")
 CONF_HI = 0.58
 CONF_LO = 0.42
 
-# 예측 근거(요인 기여도) 그룹 정의
 DRIVER_GROUPS = {
     "미장 선행(1D)": ["sox_ret_1d", "nvda_ret_1d", "ixic_ret_1d", "us_sox_gap_1d"],
     "단기 수급·캔들": ["ret_1d", "ret_3d", "ma5_gap", "intraday_ret", "hl_pos", "rsi_14", "bb_pos", "vol_z20", "vol_20d"],
@@ -45,7 +44,6 @@ DRIVER_GROUPS = {
     ],
 }
 
-# 구간별 전용 피처 세트 (노이즈·과적합 차단)
 HORIZON_FEATURES = {
     "day1": [
         "ret_1d", "ret_3d", "ma5_gap", "intraday_ret", "hl_pos",
@@ -73,7 +71,6 @@ HORIZON_FEATURES = {
     ],
 }
 
-# 구간별 정규화 & 회귀/분류 앙상블 설정
 HORIZON_MODEL_CFG = {
     "day1": {"n_est": 35, "max_depth": 2, "num_leaves": 4, "min_child": 28, "reg_lambda": 5.0, "ridge_alpha": 40.0, "clf_C": 0.15, "gbm_w": 0.40},
     "short": {"n_est": 45, "max_depth": 3, "num_leaves": 6, "min_child": 22, "reg_lambda": 3.0, "ridge_alpha": 25.0, "clf_C": 0.25, "gbm_w": 0.50},
@@ -222,6 +219,40 @@ def build_features(df: pd.DataFrame, macro_feat_df: pd.DataFrame, market: str) -
     return f.replace([np.inf, -np.inf], np.nan)
 
 
+def extract_technicals(df: pd.DataFrame, feat_df: pd.DataFrame, cur_price: float, digits: int) -> dict:
+    close = df["Close"]
+    high = df["High"]
+    low = df["Low"]
+    vol = df["Volume"].replace(0, np.nan)
+
+    ma20 = float(close.rolling(20).mean().iloc[-1]) if len(close) >= 20 and pd.notna(close.rolling(20).mean().iloc[-1]) else cur_price
+    sup20 = float(low.tail(20).min()) if low.tail(20).notna().any() else float(close.tail(20).min())
+    res20 = float(high.tail(20).max()) if high.tail(20).notna().any() else float(close.tail(20).max())
+
+    rsi_series = compute_rsi(close, 14)
+    rsi14 = float(rsi_series.iloc[-1]) if len(rsi_series) and pd.notna(rsi_series.iloc[-1]) else 50.0
+
+    vol_mean20 = vol.rolling(20).mean().iloc[-1] if len(vol) >= 20 else np.nan
+    last_vol = vol.iloc[-1] if len(vol) else np.nan
+    vol_ratio20 = float(last_vol / vol_mean20) if (pd.notna(last_vol) and pd.notna(vol_mean20) and vol_mean20 > 0) else 1.0
+
+    bb_raw = feat_df["bb_pos"].iloc[-1] if "bb_pos" in feat_df else np.nan
+    bb_pos = float(bb_raw) if pd.notna(bb_raw) else 0.0
+
+    gap_raw = feat_df["us_sox_gap_1d"].iloc[-1] if "us_sox_gap_1d" in feat_df else np.nan
+    us_sox_gap_pct = float(gap_raw * 100.0) if pd.notna(gap_raw) else 0.0
+
+    return {
+        "ma20": round(ma20, digits),
+        "sup20": round(sup20, digits),
+        "res20": round(res20, digits),
+        "rsi14": round(max(0.0, min(100.0, rsi14)), 1),
+        "vol_ratio20": round(max(0.0, min(20.0, vol_ratio20)), 2),
+        "bb_pos": round(max(-2.5, min(2.5, bb_pos)), 2),
+        "us_sox_gap_1d": round(us_sox_gap_pct, 2),
+    }
+
+
 def make_lgbm_reg(cfg: dict, n_est_override: int | None = None):
     return lgb.LGBMRegressor(
         n_estimators=n_est_override or cfg["n_est"],
@@ -287,7 +318,6 @@ def fit_and_predict_horizon(
 
     X_latest = feat_df.iloc[[-1]][selected_cols]
 
-    # Purged Walk-Forward 검증 (회귀: 오차/밴드 산출, 분류: 방향/확신 구간 채점)
     oos_reg_preds, oos_reg_trues = [], []
     oos_cls_probs, oos_cls_trues = [], []
 
@@ -310,7 +340,6 @@ def fit_and_predict_horizon(
         y_tr_cls = y_dir_full.iloc[:tr_end].values
         y_te_cls = y_dir_full.iloc[te_start:te_end].values
 
-        # 1) 회귀 앙상블 (수익률 크기 & 비관/낙관 잔차)
         ridge = Pipeline([("sc", StandardScaler()), ("m", Ridge(alpha=cfg["ridge_alpha"]))])
         ridge.fit(X_tr, y_tr_reg)
         gbm_reg = make_lgbm_reg(cfg, cv_n_est).fit(X_tr, y_tr_reg)
@@ -318,7 +347,6 @@ def fit_and_predict_horizon(
         oos_reg_preds.extend(pred_reg.tolist())
         oos_reg_trues.extend(y_te_reg.tolist())
 
-        # 2) 방향 전용 분류 앙상블 (상승 확률)
         if len(np.unique(y_tr_cls)) < 2:
             prob_cls = np.full(len(X_te), 0.70 if y_tr_cls[0] == 1 else 0.30)
         else:
@@ -344,13 +372,11 @@ def fit_and_predict_horizon(
 
     hit_rate = float(np.mean((oos_cls_probs >= 0.5) == (oos_cls_trues == 1)) * 100.0) if total_cnt > 5 else 52.0
 
-    # 확신 구간(58% 이상 또는 42% 이하) 별도 채점
     conf_mask = (oos_cls_probs >= CONF_HI) | (oos_cls_probs <= CONF_LO)
     conf_cnt = int(np.sum(conf_mask))
     conf_hits = int(np.sum((oos_cls_probs[conf_mask] >= 0.5) == (oos_cls_trues[conf_mask] == 1))) if conf_cnt > 0 else 0
     conf_hit_rate = round((conf_hits / conf_cnt) * 100.0, 1) if conf_cnt >= 5 else None
 
-    # 최종 전체 학습
     imp_final = SimpleImputer(strategy="median", keep_empty_features=True)
     X_all_imp = imp_final.fit_transform(X_train_full)
     X_lat_imp = imp_final.transform(X_latest)
@@ -359,12 +385,10 @@ def fit_and_predict_horizon(
     X_all_sc = scaler.fit_transform(X_all_imp)
     X_lat_sc = scaler.transform(X_lat_imp)
 
-    # 최종 회귀 모델 (목표가 및 밴드)
     ridge_final = Ridge(alpha=cfg["ridge_alpha"]).fit(X_all_sc, y_reg_full.values)
     gbm_reg_final = make_lgbm_reg(cfg).fit(X_all_imp, y_reg_full.values)
     pred_ret = float(gbm_w * gbm_reg_final.predict(X_lat_imp)[0] + lin_w * ridge_final.predict(X_lat_sc)[0])
 
-    # 최종 방향 분류 모델 (상승 확률)
     if len(np.unique(y_dir_full.values)) < 2:
         raw_prob = 0.70 if y_dir_full.values[0] == 1 else 0.30
     else:
@@ -392,7 +416,11 @@ def fit_and_predict_horizon(
     bear_ret = min(pred_ret - min_gap, pred_ret + q_low)
     bull_ret = max(pred_ret + min_gap, pred_ret + q_high)
 
-    # 구간 전용 피처 그룹별 기여도 분해
+    # 손익비 (Reward/Risk Ratio = 낙관 상승폭 / 비관 하락폭)
+    upside_pct = max(0.0, bull_ret * 100.0)
+    downside_pct = max(0.3 if h_days == 1 else 0.5, -bear_ret * 100.0)
+    rr_ratio = round(min(9.9, upside_pct / downside_pct), 2)
+
     contrib = ridge_final.coef_ * X_lat_sc[0]
     col_map = dict(zip(selected_cols, contrib))
     drivers = []
@@ -408,6 +436,7 @@ def fit_and_predict_horizon(
         "base_ret_pct": round(pred_ret * 100.0, 2),
         "bear_ret_pct": round(bear_ret * 100.0, 2),
         "bull_ret_pct": round(bull_ret * 100.0, 2),
+        "rr_ratio": rr_ratio,
         "up_prob": round(up_prob, 1),
         "cv_hit_rate": round(hit_rate, 1),
         "cv_conf_hit_rate": conf_hit_rate,
@@ -519,16 +548,17 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
                     "start_price": s["price"],
                     "pred_ret_pct": h_data["base_ret_pct"],
                     "pred_up_prob": h_data["final_up_prob"],
+                    "rr_ratio": h_data["rr_ratio"],
                     "high_conf": bool(h_data["is_high_conf"]),
                     "graded": False,
                 }
                 records.append(new_rec)
                 rec_index[key] = new_rec
             elif not existing.get("graded"):
-                # 같은 날 미채점 건은 최신 모델 값으로 갱신
                 existing["start_price"] = s["price"]
                 existing["pred_ret_pct"] = h_data["base_ret_pct"]
                 existing["pred_up_prob"] = h_data["final_up_prob"]
+                existing["rr_ratio"] = h_data["rr_ratio"]
                 existing["high_conf"] = bool(h_data["is_high_conf"])
                 existing["name"] = s["name"]
                 existing["market"] = s["market"]
@@ -616,6 +646,7 @@ def main():
             "price": round(cur_price, digits),
             "chg_1d": round(chg_1d, 2),
             "last_date": close.index[-1].strftime("%Y-%m-%d"),
+            "technicals": extract_technicals(df, feat_df, cur_price, digits),
             "history": {
                 "dates": [d.strftime("%y-%m-%d") for d in hist_close.index],
                 "closes": [round(float(v), digits) for v in hist_close.values],
@@ -637,7 +668,6 @@ def main():
         sum_total_cnt = sum(x.get("_cv_total_count", 0) for x in h_items)
         cv_conf_summary[h_key] = round((sum_conf_hits / sum_conf_cnt) * 100.0, 1) if sum_conf_cnt > 0 else None
         cv_conf_cov[h_key] = round((sum_conf_cnt / sum_total_cnt) * 100.0, 1) if sum_total_cnt > 0 else 0.0
-        # 내부 집계용 임시 키 제거 (JSON 경량화)
         for x in h_items:
             x.pop("_cv_conf_hits", None)
             x.pop("_cv_total_count", None)
