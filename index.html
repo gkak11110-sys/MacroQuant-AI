@@ -1,1 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MacroQuant AI v2 — 글로벌 거시·반도체 멀티시나리오 예측</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #111827; --card2: #1e293b; --border: #1f2937;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.45; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 16px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; color: #fff; }
+    .grid-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 960px) { .grid-top { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .panel h2 { margin: 0 0 12px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .macro-grid { grid-template-columns: repeat(2, 1fr); } }
+    .m-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; }
+    .m-name { font-size: 0.76rem; color: var(--muted); }
+    .m-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .brief-list { margin: 0; padding-left: 18px; font-size: 0.88rem; color: #e2e8f0; display: grid; gap: 6px; }
+    .news-scroll { margin-top: 12px; max-height: 220px; overflow-y: auto; display: grid; gap: 7px; }
+    .news-row { display: block; text-decoration: none; background: #0f172a; border-left: 3px solid var(--red); padding: 8px 10px; border-radius: 7px; color: var(--text); font-size: 0.84rem; }
+    .news-row.pos { border-left-color: var(--green); }
+    .news-row:hover { background: var(--card2); }
+    .news-meta { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 12px; }
+    .btn { background: var(--card); border: 1px solid #334155; color: #cbd5e1; padding: 8px 13px; border-radius: 9px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
+    .btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    select, input[type="search"] { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 11px; border-radius: 9px; font-size: 0.84rem; }
+    .scorebar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); }
+    .scorechip { background: var(--card); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 920px; }
+    th { text-align: left; padding: 11px 12px; color: var(--muted); font-size: 0.76rem; border-bottom: 1px solid var(--border); background: #0f172a; }
+    td { padding: 11px 12px; border-bottom: 1px solid #1e293b; vertical-align: middle; }
+    tr.stock-row { cursor: pointer; transition: background 0.12s; }
+    tr.stock-row:hover { background: #1e293b; }
+    .up { color: #4ade80; font-weight: 700; }
+    .dn { color: #f87171; font-weight: 700; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 0.73rem; background: #1e293b; color: #cbd5e1; }
+    .tag.warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .prob-bar { width: 84px; height: 6px; background: #334155; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .prob-fill { height: 100%; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; place-items: center; padding: 16px; z-index: 50; }
+    .modal-bg.open { display: grid; }
+    .modal { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 760px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .h-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 680px) { .h-grid { grid-template-columns: 1fr; } }
+    .h-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>MacroQuant AI v2 <span style="font-size:0.85rem; color:var(--accent); font-weight:500;">Multi-Horizon Hybrid</span></h1>
+      <div class="sub" id="updated-meta">데이터를 불러오는 중...</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="pill" id="macro-badge" style="background:#334155;">거시 국면 로딩 중</span>
+      <span class="pill" id="news-badge" style="background:#334155;">뉴스 리스크 로딩 중</span>
+    </div>
+  </header>
 
+  <section class="grid-top">
+    <div class="panel">
+      <h2>글로벌 거시경제 레짐 스냅샷 <span style="font-size:0.75rem; color:var(--muted);">yfinance + FRED</span></h2>
+      <div class="macro-grid" id="macro-grid"></div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--accent); margin-bottom:6px;">오늘의 3줄 핵심 브리핑</div>
+        <ul class="brief-list" id="briefing-list"></ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>실시간 뉴스 리스크 레이더 (자동 번역)
+        <span style="display:flex; gap:6px;">
+          <button class="btn active" id="tab-risk" style="padding:4px 9px; font-size:0.75rem;">악재·경계</button>
+          <button class="btn" id="tab-pos" style="padding:4px 9px; font-size:0.75rem;">호재·모멘텀</button>
+        </span>
+      </h2>
+      <div id="cat-gauges" style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.78rem;"></div>
+      <div class="news-scroll" id="news-list"></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn active" data-h="short">단기 (5거래일)</button>
+    <button class="btn" data-h="mid">중기 (20거래일)</button>
+    <button class="btn" data-h="long">장기 (60거래일)</button>
+
+    <select id="f-market">
+      <option value="ALL">전체 시장</option>
+      <option value="KR">한국 (KR)</option>
+      <option value="US">미국 (US)</option>
+    </select>
+    <select id="f-group">
+      <option value="ALL">전체 섹터</option>
+      <option value="지수·ETF">지수·ETF</option>
+      <option value="빅테크·AI">빅테크·AI</option>
+      <option value="반도체 코어">반도체 코어</option>
+      <option value="장비·소부장">장비·소부장 협력사</option>
+      <option value="AI인프라·전력">AI인프라·전력</option>
+    </select>
+    <select id="f-signal">
+      <option value="ALL">전체 신호</option>
+      <option value="UP">상승 우위 (55%+)</option>
+      <option value="DIV">신호 충돌 경고만</option>
+      <option value="DN">하락 경계 (45%-)</option>
+    </select>
+    <input type="search" id="f-search" placeholder="종목명·티커 검색 (예: 삼성, NVDA, 변압기)" style="flex:1; min-width:200px;" />
+  </div>
+
+  <div class="scorebar" id="scorebar"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>종목 (클릭 시 3시나리오 상세)</th>
+          <th>현재가 (1D)</th>
+          <th>상승 확률 · 신호</th>
+          <th>기준 예측 (수익률)</th>
+          <th>시나리오 밴드 (비관 ~ 낙관)</th>
+          <th>핵심 예측 근거</th>
+          <th>검증 적중률</th>
+        </tr>
+      </thead>
+      <tbody id="stock-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmtPrice = (val, mkt) => val == null ? "-" : (mkt === "KR" ? `${Math.round(val).toLocaleString()}원` : `$${Number(val).toFixed(2)}`);
+const fmtPct = v => v == null ? "-" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
+
+let STATE = { horizon: "short", newsTab: "risk", nm: null, dash: null };
+
+async function init() {
+  try {
+    const [r1, r2] = await Promise.all([
+      fetch(`./data/news_macro.json?t=${Date.now()}`),
+      fetch(`./data/dashboard.json?t=${Date.now()}`)
+    ]);
+    if (r1.ok) STATE.nm = await r1.json();
+    if (r2.ok) STATE.dash = await r2.json();
+    renderMacroNews();
+    renderTable();
+  } catch (e) {
+    document.getElementById("updated-meta").textContent = "데이터 미생성: GitHub Actions에서 Daily Macro & Multi-Horizon Quant Engine을 1회 실행해 주세요.";
+  }
+}
+
+function renderMacroNews() {
+  if (!STATE.nm) return;
+  const { macro, news } = STATE.nm;
+  const mBadge = document.getElementById("macro-badge");
+  mBadge.style.background = macro.regime_color;
+  mBadge.textContent = `거시: ${macro.regime_label} (${macro.regime_score}점)`;
+
+  const nBadge = document.getElementById("news-badge");
+  nBadge.style.background = news.overall.color;
+  nBadge.textContent = `뉴스 위험: ${news.overall.level} (${news.overall.score}점)`;
+
+  document.getElementById("macro-grid").innerHTML = Object.values(macro.indicators).map(ind => `
+    <div class="m-card">
+      <div class="m-name">${esc(ind.name)}</div>
+      <div class="m-val">${ind.val ?? "-"}${esc(ind.unit)}</div>
+    </div>`).join("");
+
+  document.getElementById("briefing-list").innerHTML = (news.briefing || []).map(b => `<li>${esc(b)}</li>`).join("");
+
+  document.getElementById("cat-gauges").innerHTML = Object.values(news.categories || {}).map(c =>
+    `<span class="tag">${esc(c.name)} <strong style="color:${c.score>=60?'#f87171':c.score>=38?'#fbbf24':'#4ade80'}">${c.score}점</strong></span>`
+  ).join("");
+
+  const list = STATE.newsTab === "risk" ? (news.top_risks || []) : (news.top_positives || []);
+  document.getElementById("news-list").innerHTML = list.length ? list.map(a => `
+    <a class="news-row ${STATE.newsTab==='pos'?'pos':''}" href="${esc(a.link)}" target="_blank" rel="noopener">
+      <div style="font-weight:600;">${esc(a.title_ko)}</div>
+      <div class="news-meta">${esc(a.category)} · ${esc(a.source)} · ${esc(a.published_kst)}</div>
+    </a>`).join("") : `<div style="color:var(--muted); font-size:0.84rem;">해당 뉴스가 없습니다.</div>`;
+}
+
+function renderTable() {
+  if (!STATE.dash) return;
+  const d = STATE.dash;
+  const h = STATE.horizon;
+  document.getElementById("updated-meta").textContent =
+    `모델 업데이트: ${d.updated_at_kst} · 총 ${d.stock_count}종목 · 뉴스 업데이트: ${STATE.nm?.news?.updated_at_kst || "-"}`;
+
+  const live = d.live_ledger?.[h] || {};
+  document.getElementById("scorebar").innerHTML = `
+    <span class="scorechip">Walk-Forward 검증 평균 적중률: <strong style="color:var(--accent)">${d.cv_avg_hit_rate?.[h] ?? "-"}%</strong></span>
+    <span class="scorechip">실전 누적 채점(${live.graded_count || 0}건): <strong style="color:var(--green)">${live.live_hit_rate != null ? live.live_hit_rate + "%" : "데이터 축적 중"}</strong></span>
+    <span class="scorechip">※ 투자 참고용 퀀트 확률 모델 (확정 수익 보장 아님)</span>`;
+
+  const mkt = document.getElementById("f-market").value;
+  const grp = document.getElementById("f-group").value;
+  const sig = document.getElementById("f-signal").value;
+  const q = document.getElementById("f-search").value.trim().toLowerCase();
+
+  let rows = (d.stocks || []).filter(s => s.horizons && s.horizons[h]);
+  if (mkt !== "ALL") rows = rows.filter(s => s.market === mkt);
+  if (grp !== "ALL") rows = rows.filter(s => s.group === grp);
+  if (sig === "UP") rows = rows.filter(s => s.horizons[h].final_up_prob >= 55);
+  if (sig === "DN") rows = rows.filter(s => s.horizons[h].final_up_prob <= 45);
+  if (sig === "DIV") rows = rows.filter(s => Boolean(s.horizons[h].divergence));
+  if (q) rows = rows.filter(s => s.name.toLowerCase().includes(q) || s.symbol.toLowerCase().includes(q) || s.group.toLowerCase().includes(q));
+
+  rows.sort((a, b) => b.horizons[h].final_up_prob - a.horizons[h].final_up_prob);
+
+  document.getElementById("stock-tbody").innerHTML = rows.map(s => {
+    const hd = s.horizons[h];
+    const pColor = hd.final_up_prob >= 55 ? "#22c55e" : hd.final_up_prob <= 45 ? "#ef4444" : "#eab308";
+    const topDrv = (hd.drivers || []).slice(0, 2).map(dr =>
+      `<span class="tag">${esc(dr.name)} ${dr.impact_pct >= 0 ? "+" : ""}${dr.impact_pct}%</span>`
+    ).join(" ");
+    return `
+      <tr class="stock-row" data-sym="${esc(s.symbol)}">
+        <td>
+          <div style="font-weight:700;">${esc(s.name)}</div>
+          <div style="font-size:0.74rem; color:var(--muted);">${esc(s.symbol)} · ${esc(s.group)}</div>
+          ${hd.divergence ? `<div style="margin-top:4px;"><span class="tag warn">${esc(hd.divergence)}</span></div>` : ""}
+        </td>
+        <td>
+          <div style="font-weight:600;">${fmtPrice(s.price, s.market)}</div>
+          <div class="${s.chg_1d >= 0 ? 'up' : 'dn'}" style="font-size:0.76rem;">${fmtPct(s.chg_1d)}</div>
+        </td>
+        <td>
+          <div style="font-weight:700; color:${pColor};">${hd.final_up_prob}% · ${esc(hd.signal)}</div>
+          <div class="prob-bar"><div class="prob-fill" style="width:${hd.final_up_prob}%; background:${pColor};"></div></div>
+        </td>
+        <td>
+          <div style="font-weight:700;">${fmtPrice(hd.target_base, s.market)}</div>
+          <div class="${hd.base_ret_pct >= 0 ? 'up' : 'dn'}" style="font-size:0.78rem;">${fmtPct(hd.base_ret_pct)}</div>
+        </td>
+        <td style="font-size:0.79rem;">
+          <span class="dn">${fmtPrice(hd.target_bear, s.market)} (${fmtPct(hd.bear_ret_pct)})</span><br/>
+          <span class="up">${fmtPrice(hd.target_bull, s.market)} (${fmtPct(hd.bull_ret_pct)})</span>
+        </td>
+        <td>${topDrv}</td>
+        <td>
+          <strong>${hd.cv_hit_rate}%</strong>
+          <div style="font-size:0.73rem; color:var(--muted);">MAE ±${hd.cv_mae_pct}%</div>
+        </td>
+      </tr>`;
+  }).join("");
+}
+
+function openDetail(sym) {
+  const s = (STATE.dash?.stocks || []).find(x => x.symbol === sym);
+  if (!s) return;
+  const labels = { short: "단기 (5거래일)", mid: "중기 (20거래일)", long: "장기 (60거래일)" };
+  const cards = ["short", "mid", "long"].map(k => {
+    const hd = s.horizons[k];
+    if (!hd) return "";
+    return `
+      <div class="h-card">
+        <div style="font-size:0.8rem; color:var(--accent); font-weight:700;">${labels[k]}</div>
+        <div style="font-size:1.15rem; font-weight:700; margin:6px 0;">${fmtPrice(hd.target_base, s.market)} <span class="${hd.base_ret_pct>=0?'up':'dn'}" style="font-size:0.88rem;">(${fmtPct(hd.base_ret_pct)})</span></div>
+        <div style="font-size:0.8rem; color:var(--muted);">상승 확률: <strong style="color:#fff;">${hd.final_up_prob}%</strong> (${esc(hd.signal)})</div>
+        <div style="font-size:0.78rem; margin-top:6px;">
+          비관(15%): <span class="dn">${fmtPrice(hd.target_bear, s.market)} (${fmtPct(hd.bear_ret_pct)})</span><br/>
+          낙관(85%): <span class="up">${fmtPrice(hd.target_bull, s.market)} (${fmtPct(hd.bull_ret_pct)})</span>
+        </div>
+        <div style="margin-top:8px; font-size:0.75rem; color:var(--muted);">검증 적중률 ${hd.cv_hit_rate}% · 평균오차 ±${hd.cv_mae_pct}%</div>
+      </div>`;
+  }).join("");
+
+  const sShort = s.horizons.short || {};
+  document.getElementById("modal-content").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:start;">
+      <div>
+        <h2 style="margin:0;">${esc(s.name)} <span style="font-size:0.85rem; color:var(--muted);">${esc(s.symbol)}</span></h2>
+        <div class="sub">${esc(s.market)} · ${esc(s.group)} · 기준가 ${fmtPrice(s.price, s.market)} (${s.last_date})</div>
+      </div>
+      <button class="btn" onclick="document.getElementById('modal-bg').classList.remove('open')">닫기</button>
+    </div>
+    <div class="h-grid">${cards}</div>
+    ${sShort.divergence ? `<div style="margin:8px 0; padding:10px; border-radius:8px; background:rgba(245,158,11,0.15); color:#fbbf24; font-size:0.85rem;">⚠ ${esc(sShort.divergence)}</div>` : ""}
+    ${sShort.news_headline ? `<div style="margin-top:10px; font-size:0.83rem; color:#cbd5e1;"><strong>최근 연관 뉴스:</strong> ${esc(sShort.news_headline)}</div>` : ""}
+  `;
+  document.getElementById("modal-bg").classList.add("open");
+}
+
+document.querySelectorAll("[data-h]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-h]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  STATE.horizon = btn.dataset.h;
+  renderTable();
+}));
+document.getElementById("tab-risk").addEventListener("click", () => {
+  STATE.newsTab = "risk";
+  document.getElementById("tab-risk").classList.add("active");
+  document.getElementById("tab-pos").classList.remove("active");
+  renderMacroNews();
+});
+document.getElementById("tab-pos").addEventListener("click", () => {
+  STATE.newsTab = "pos";
+  document.getElementById("tab-pos").classList.add("active");
+  document.getElementById("tab-risk").classList.remove("active");
+  renderMacroNews();
+});
+["f-market", "f-group", "f-signal", "f-search"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderTable)
+);
+document.getElementById("stock-tbody").addEventListener("click", e => {
+  const row = e.target.closest("tr.stock-row");
+  if (row) openDetail(row.dataset.sym);
+});
+document.getElementById("modal-bg").addEventListener("click", e => {
+  if (e.target.id === "modal-bg") e.target.classList.remove("open");
+});
+
+init();
+</script>
+</body>
+</html>
