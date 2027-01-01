@@ -2,8 +2,10 @@ import json
 import math
 import os
 import re
+import signal
 import time
 from datetime import datetime, timedelta, timezone
+from io import StringIO
 from urllib.parse import quote
 
 import feedparser
@@ -18,12 +20,14 @@ from config import DATA_DIR, FRED_SERIES, KST, MACRO_TICKERS, UNIVERSE
 os.makedirs(DATA_DIR, exist_ok=True)
 MACRO_CSV_PATH = os.path.join(DATA_DIR, "macro_history.csv")
 NEWS_MACRO_JSON = os.path.join(DATA_DIR, "news_macro.json")
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
 
 RSS_QUERIES = [
     {"query": "반도체 관세 OR 수출규제 OR 삼성전자 OR SK하이닉스 OR HBM", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
     {"query": "연준 금리 OR 미국 증시 OR 환율 OR AI 규제 OR 전력기기", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
     {"query": "NVIDIA OR TSMC OR ASML OR semiconductor tariff OR chip export control", "lang": "en", "gl": "US", "ceid": "US:en"},
     {"query": "Federal Reserve rate OR US inflation OR recession OR AI data center power", "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"query": "Microsoft OR Apple OR Broadcom OR Micron OR AMD stock earnings", "lang": "en", "gl": "US", "ceid": "US:en"},
 ]
 
 RISK_LEXICON = {
@@ -90,6 +94,34 @@ GLOSSARY = {
 }
 
 
+class StepTimeoutError(Exception):
+    pass
+
+
+def run_with_timeout(seconds: int, fn, *args, **kwargs):
+    if not hasattr(signal, "SIGALRM"):
+        return fn(*args, **kwargs)
+
+    def _handler(signum, frame):
+        raise StepTimeoutError(f"{seconds}초 타임아웃 초과")
+
+    old_handler = signal.signal(signal.SIGALRM, _handler)
+    signal.alarm(seconds)
+    try:
+        return fn(*args, **kwargs)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old_handler)
+
+
+def safe_float(val, default: float) -> float:
+    try:
+        f = float(val)
+        return default if (math.isnan(f) or math.isinf(f)) else f
+    except Exception:
+        return default
+
+
 def sanitize(obj):
     if isinstance(obj, dict):
         return {k: sanitize(v) for k, v in obj.items()}
@@ -105,27 +137,35 @@ def sanitize(obj):
 def fetch_fred_series(series_id: str, lag_days: int, yoy: bool) -> pd.Series | None:
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
     try:
-        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+        r = requests.get(url, timeout=10, headers=HEADERS)
         r.raise_for_status()
-        from io import StringIO
         df = pd.read_csv(StringIO(r.text))
         dt = pd.to_datetime(df.iloc[:, 0], errors="coerce")
         vals = pd.to_numeric(df.iloc[:, 1], errors="coerce")
         s = pd.Series(vals.values, index=dt).dropna().sort_index()
         if yoy:
-            s = s.pct_change(12) * 100.0
-            s = s.dropna()
-        # 발표 시차만큼 미래 방향으로 시프트 -> 과거 학습 시 미래참조 편향 차단
+            s = (s.pct_change(12) * 100.0).dropna()
         s.index = s.index + pd.Timedelta(days=lag_days)
         return s
     except Exception as e:
-        print(f"[WARN] FRED {series_id} 수집 실패: {e}")
+        print(f"[WARN] FRED {series_id} 스킵: {e}", flush=True)
         return None
 
 
 def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
+    print("[1/3] 글로벌 거시지표 수집 시작...", flush=True)
     tickers = list(MACRO_TICKERS.values())
-    raw = yf.download(tickers, period="6y", auto_adjust=True, progress=False, group_by="ticker", threads=True)
+    raw = run_with_timeout(
+        45,
+        yf.download,
+        tickers,
+        period="6y",
+        auto_adjust=True,
+        progress=False,
+        group_by="ticker",
+        threads=False,
+        timeout=15,
+    )
 
     series_map = {}
     for key, sym in MACRO_TICKERS.items():
@@ -135,40 +175,42 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
             close.index = pd.to_datetime(close.index).tz_localize(None)
             series_map[key] = close
         except Exception as e:
-            print(f"[WARN] 거시 티커 {sym} 추출 실패: {e}")
+            print(f"[WARN] 거시 티커 {sym} 추출 실패: {e}", flush=True)
 
     macro_df = pd.DataFrame(series_map).sort_index().ffill()
+    if macro_df.empty:
+        raise RuntimeError("거시지표 수집 결과가 비어 있습니다.")
 
-    # FRED 지표 결합
     fred_latest = {}
     for key, meta in FRED_SERIES.items():
         s = fetch_fred_series(meta["id"], meta["lag_days"], meta["yoy"])
         if s is not None and not s.empty:
             fred_latest[key] = round(float(s.iloc[-1]), 2)
-            aligned = s.reindex(macro_df.index, method="ffill")
-            macro_df[key] = aligned
+            macro_df[key] = s.reindex(macro_df.index, method="ffill")
         else:
             macro_df[key] = np.nan
 
     macro_df.to_csv(MACRO_CSV_PATH)
+    print(f"[1/3] 거시지표 저장 완료 ({len(macro_df)}행)", flush=True)
 
-    # 현재 거시 레짐 점수 계산 (0=극단적 위험회피, 50=중립, 100=강한 위험선호)
     latest = macro_df.iloc[-1]
     prev20 = macro_df.iloc[-21] if len(macro_df) > 21 else macro_df.iloc[0]
 
-    vix = float(latest.get("vix", 18.0))
-    tnx = float(latest.get("tnx", 4.2))
-    tnx_chg = tnx - float(prev20.get("tnx", tnx))
-    krw = float(latest.get("krw", 1380.0))
-    krw_chg = (krw / float(prev20.get("krw", krw)) - 1.0) * 100.0
-    sox_chg = (float(latest.get("sox", 1.0)) / float(prev20.get("sox", 1.0)) - 1.0) * 100.0
-    spy_chg = (float(latest.get("spy", 1.0)) / float(prev20.get("spy", 1.0)) - 1.0) * 100.0
-    t10y2y = fred_latest.get("t10y2y", 0.2)
-    cpi_yoy = fred_latest.get("cpi_yoy", 2.8)
-    hy = fred_latest.get("hy_spread", 3.5)
+    vix = safe_float(latest.get("vix"), 18.0)
+    prev_vix = safe_float(prev20.get("vix"), vix)
+    tnx = safe_float(latest.get("tnx"), 4.2)
+    tnx_chg = tnx - safe_float(prev20.get("tnx"), tnx)
+    krw = safe_float(latest.get("krw"), 1380.0)
+    krw_chg = (krw / safe_float(prev20.get("krw"), krw) - 1.0) * 100.0
+    sox_now = safe_float(latest.get("sox"), 5000.0)
+    sox_chg = (sox_now / safe_float(prev20.get("sox"), sox_now) - 1.0) * 100.0
+    spy_now = safe_float(latest.get("spy"), 5500.0)
+    spy_chg = (spy_now / safe_float(prev20.get("spy"), spy_now) - 1.0) * 100.0
+    t10y2y = safe_float(fred_latest.get("t10y2y"), 0.2)
+    cpi_yoy = safe_float(fred_latest.get("cpi_yoy"), 2.8)
+    hy = safe_float(fred_latest.get("hy_spread"), 3.5)
 
     regime_score = 55.0
-    # 1) 변동성·신용
     if vix >= 28:
         regime_score -= 22
     elif vix >= 21:
@@ -179,8 +221,6 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
         regime_score -= 15
     elif hy <= 3.5:
         regime_score += 5
-
-    # 2) 금리·물가·환율
     if tnx_chg >= 0.35:
         regime_score -= 12
     elif tnx_chg <= -0.25:
@@ -196,7 +236,6 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
     elif krw_chg <= -1.5:
         regime_score += 5
 
-    # 3) 반도체·증시 모멘텀
     regime_score += max(-15, min(15, sox_chg * 1.1))
     regime_score += max(-10, min(10, spy_chg * 1.2))
     regime_score = int(max(5, min(95, round(regime_score))))
@@ -216,11 +255,11 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
         "regime_color": regime_color,
         "indicators": {
             "US10Y": {"val": round(tnx, 2), "chg20": round(tnx_chg, 2), "unit": "%", "name": "미 국채 10년"},
-            "VIX": {"val": round(vix, 2), "chg20": round(vix - float(prev20.get("vix", vix)), 2), "unit": "", "name": "공포지수 VIX"},
+            "VIX": {"val": round(vix, 2), "chg20": round(vix - prev_vix, 2), "unit": "", "name": "공포지수 VIX"},
             "USDKRW": {"val": round(krw, 1), "chg20": round(krw_chg, 2), "unit": "원", "name": "원/달러 환율"},
-            "SOX": {"val": round(float(latest.get("sox", 0)), 1), "chg20": round(sox_chg, 2), "unit": "%", "name": "필라델피아 반도체"},
-            "T10Y2Y": {"val": t10y2y, "chg20": 0.0, "unit": "%p", "name": "장단기 금리차"},
-            "CPI": {"val": cpi_yoy, "chg20": 0.0, "unit": "%", "name": "미국 CPI(YoY)"},
+            "SOX": {"val": round(sox_now, 1), "chg20": round(sox_chg, 2), "unit": "%", "name": "필라델피아 반도체"},
+            "T10Y2Y": {"val": round(t10y2y, 2), "chg20": 0.0, "unit": "%p", "name": "장단기 금리차"},
+            "CPI": {"val": round(cpi_yoy, 2), "chg20": 0.0, "unit": "%", "name": "미국 CPI(YoY)"},
         },
     }
     return macro_df, macro_snapshot
@@ -236,6 +275,7 @@ def norm_key(title: str) -> str:
 
 
 def collect_news() -> list[dict]:
+    print("[2/3] 한·영 RSS 뉴스 수집 시작...", flush=True)
     items = []
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=48)
@@ -246,7 +286,9 @@ def collect_news() -> list[dict]:
             f"&hl={cfg['lang']}&gl={cfg['gl']}&ceid={cfg['ceid']}"
         )
         try:
-            feed = feedparser.parse(url)
+            resp = requests.get(url, timeout=10, headers=HEADERS)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
             for entry in feed.entries[:25]:
                 pub = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc) if getattr(entry, "published_parsed", None) else now
                 if pub < cutoff:
@@ -260,28 +302,7 @@ def collect_news() -> list[dict]:
                     "pub_utc": pub,
                 })
         except Exception as e:
-            print(f"[WARN] RSS 실패: {e}")
-
-    # 핵심 미국 티커 뉴스 보강
-    for sym in ["NVDA", "TSM", "ASML", "MU", "MSFT", "AVGO", "AMD"]:
-        try:
-            for entry in (yf.Ticker(sym).news or [])[:5]:
-                c = entry.get("content") if isinstance(entry.get("content"), dict) else entry
-                title = clean_text(c.get("title", ""))
-                if not title:
-                    continue
-                pub = now
-                if c.get("pubDate"):
-                    try:
-                        pub = datetime.fromisoformat(c["pubDate"].replace("Z", "+00:00"))
-                    except ValueError:
-                        pass
-                if pub < cutoff:
-                    continue
-                link = (c.get("canonicalUrl") or {}).get("url", "") if isinstance(c.get("canonicalUrl"), dict) else c.get("link", "")
-                items.append({"title": title, "link": link, "source": "Yahoo Finance", "lang": "en", "pub_utc": pub})
-        except Exception:
-            pass
+            print(f"[WARN] RSS 스킵 ({cfg['lang']}): {e}", flush=True)
 
     items.sort(key=lambda x: x["pub_utc"], reverse=True)
     seen, unique = set(), []
@@ -290,6 +311,7 @@ def collect_news() -> list[dict]:
         if k and k not in seen:
             seen.add(k)
             unique.append(it)
+    print(f"[2/3] 중복 제거 후 뉴스 {len(unique)}건 확보", flush=True)
     return unique
 
 
@@ -301,7 +323,7 @@ def batch_translate(titles: list[str]) -> list[str]:
     for i in range(0, len(titles), 10):
         batch = titles[i:i + 10]
         try:
-            res = tr.translate("\n".join(batch))
+            res = run_with_timeout(15, tr.translate, "\n".join(batch))
             lines = [x.strip() for x in res.split("\n")]
             if len(lines) == len(batch):
                 for line in lines:
@@ -309,17 +331,9 @@ def batch_translate(titles: list[str]) -> list[str]:
                         line = line.replace(w, f)
                     out.append(line)
                 continue
-        except Exception:
-            pass
-        for t in batch:
-            try:
-                time.sleep(0.2)
-                s = tr.translate(t)
-                for w, f in GLOSSARY.items():
-                    s = s.replace(w, f)
-                out.append(s)
-            except Exception:
-                out.append(t)
+        except Exception as e:
+            print(f"[WARN] 배치 번역 타임아웃/실패 -> 원문 폴백: {e}", flush=True)
+        out.extend(batch)
     return out
 
 
@@ -332,7 +346,6 @@ def analyze_news(macro_snapshot: dict) -> dict:
         txt = art["title"].lower()
         lang = art["lang"]
         age_h = (now - art["pub_utc"]).total_seconds() / 3600.0
-        # 시간 감쇄: 6시간 이내 100%, 24시간 65%, 48시간 35%
         decay = 1.0 if age_h <= 6 else (0.65 if age_h <= 24 else 0.35)
 
         cat_scores = {"macro": 0.0, "policy": 0.0, "semi_ai": 0.0}
@@ -380,12 +393,10 @@ def analyze_news(macro_snapshot: dict) -> dict:
     top_risks = sorted([a for a in analyzed if a["risk_score"] > 2], key=lambda x: x["risk_score"], reverse=True)[:10]
     top_pos = sorted([a for a in analyzed if a["risk_score"] < -2], key=lambda x: x["risk_score"])[:6]
 
-    # 선별된 영문 기사만 배치 번역
     en_sel = [a for a in (top_risks + top_pos) if a["lang"] == "en"]
     for art, ko in zip(en_sel, batch_translate([a["title"] for a in en_sel])):
         art["title_ko"] = ko
 
-    # 종목별 / 섹터별 뉴스 점수 집계 (2단계 하이브리드 결합용)
     ticker_news, group_news = {}, {}
     for a in analyzed:
         for s in a["symbols"]:
@@ -397,7 +408,6 @@ def analyze_news(macro_snapshot: dict) -> dict:
         for g in a["groups"]:
             group_news[g] = group_news.get(g, 0.0) + a["risk_score"]
 
-    # 가독성 최우선 3줄 한국어 브리핑 자동 생성
     top_cat = max(cat_gauges.values(), key=lambda x: x["score"])
     briefing = [
         f"글로벌 거시 환경은 '{macro_snapshot['regime_label']}'({macro_snapshot['regime_score']}점) 국면이며, 미 10년물 {macro_snapshot['indicators']['US10Y']['val']}% · VIX {macro_snapshot['indicators']['VIX']['val']} · 원/달러 {macro_snapshot['indicators']['USDKRW']['val']}원 흐름입니다.",
@@ -432,12 +442,13 @@ def analyze_news(macro_snapshot: dict) -> dict:
 
 
 def run_macro_news():
+    t0 = time.time()
     _, macro_snap = build_macro_dataset()
     news_data = analyze_news(macro_snap)
     payload = sanitize({"macro": macro_snap, "news": news_data})
     with open(NEWS_MACRO_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"[OK] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) 갱신 완료")
+    print(f"[3/3] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) 완료 ({time.time() - t0:.1f}초)", flush=True)
 
 
 if __name__ == "__main__":
