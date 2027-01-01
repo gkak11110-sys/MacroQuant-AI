@@ -146,3 +146,4 @@ UNIVERSE = [
     {"symbol": "010120.KS", "name": "LS ELECTRIC (배전반)", "market": "KR", "group": "AI인프라·전력", "aliases": ["ls electric", "ls일렉트릭", "배전"]},
     {"symbol": "103590.KS", "name": "일진전기 (전선·변압기)", "market": "KR", "group": "AI인프라·전력", "aliases": ["일진전기", "전선", "변압기"]},
     {"symbol": "033100.KQ", "name": "제룡전기 (변압기)", "market": "KR", "group": "AI인프라·전력", "aliases": ["제룡전기", "변압기"]},
+]
