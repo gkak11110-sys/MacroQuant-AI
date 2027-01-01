@@ -43,7 +43,7 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 23:21 KST",
+    "updated_at_kst": "2027-01-01 23:32 KST",
     "analyzed_count": 229,
     "overall": {
       "score": 100,
@@ -53,7 +53,7 @@
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
       "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
-      "최근 96시간 기사 229건 중 주요 악재 78건, 호재 5건이 감지되었습니다. 핵심 헤드라인: \"US raises tariff on Canadian autos, intensifying trade war - Reuters\""
+      "최근 96시간 기사 229건 중 주요 악재 77건, 호재 5건이 감지되었습니다. 핵심 헤드라인: \"US raises tariff on Canadian autos, intensifying trade war - Reuters\""
     ],
     "categories": {
       "macro": {
@@ -66,14 +66,14 @@
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 16
+        "score": 26
       }
     },
     "ticker_news": {
       "NVDA": {
         "score": 7.0,
-        "count": 24,
-        "top_headline": "Predictions 2027: Nvidia Scandal Could Spark a Third Trump Impeachment - The Information"
+        "count": 26,
+        "top_headline": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock - 24/7 Wall St."
       },
       "MSFT": {
         "score": -12.0,
@@ -81,8 +81,8 @@
         "top_headline": "Snowflake vs. Microsoft: 45% Data Growth vs. a $457B CapEx Hangover—The “Safe” Giant Might Crack First"
       },
       "035420.KS": {
-        "score": 40.0,
-        "count": 3,
+        "score": 48.0,
+        "count": 4,
         "top_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠"
       },
       "TSM": {
@@ -91,9 +91,24 @@
         "top_headline": "Trump Warns the Chip Law Could Make a Chinese Invasion of Taiwan “Inevitable.” TSMC Holders Can’t Shrug That Off"
       },
       "MU": {
-        "score": 18.5,
-        "count": 16,
+        "score": 21.7,
+        "count": 17,
         "top_headline": "$100,000 In Micron Became $811,000. Hold A Third Year?"
+      },
+      "QQQ": {
+        "score": 15.6,
+        "count": 13,
+        "top_headline": "Does a stock chart show everything Apple holders earned for NASDAQ:AAPL by chanceuponatrade - TradingView"
+      },
+      "AAPL": {
+        "score": 10.5,
+        "count": 8,
+        "top_headline": "Does a stock chart show everything Apple holders earned for NASDAQ:AAPL by chanceuponatrade - TradingView"
+      },
+      "ADI": {
+        "score": 131.9,
+        "count": 11,
+        "top_headline": "Does a stock chart show everything Apple holders earned for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "AMD": {
         "score": -7.0,
@@ -108,22 +123,27 @@
       "TSLA": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year - Yahoo Finance"
+        "top_headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year"
+      },
+      "069500.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "[증시분석] 2027년 증시 개막…코스피 9,000 시대 열릴까, 다시 4,000대로 밀릴까 - 강릉뉴스"
       },
       "CRM": {
         "score": 0.0,
         "count": 1,
         "top_headline": "Salesforce's Sales Sped Up While Its Stock Sank"
       },
-      "AAPL": {
-        "score": 10.5,
-        "count": 7,
-        "top_headline": "Meet the Unstoppable Vanguard ETF With 44.8% of Its Portfolio Parked in Apple, Nvidia, and Microsoft - The Globe and Mail"
+      "ARM": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "After Elon Musk-owned SpaceX’s Starmind, US regulator clears Nvidia-backed Starcloud to put 88,000 AI data centre satellites in orbit but scientists warn that replacing 17,600 units each year may … - The Times of India"
       },
-      "QQQ": {
-        "score": 15.6,
-        "count": 12,
-        "top_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq"
+      "399720.KQ": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "After Elon Musk-owned SpaceX’s Starmind, US regulator clears Nvidia-backed Starcloud to put 88,000 AI data centre satellites in orbit but scientists warn that replacing 17,600 units each year may … - The Times of India"
       },
       "GOOGL": {
         "score": 0.0,
@@ -143,11 +163,6 @@
       "SPY": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
-      },
-      "ADI": {
-        "score": 131.9,
-        "count": 10,
         "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "005930.KS": {
@@ -205,11 +220,6 @@
         "count": 2,
         "top_headline": "삼성·SK하이닉스 中 공장 장비 반입 美 승인 해 넘겨 - 매일일보"
       },
-      "069500.KS": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "“코스피 1만 시대 꿈꿨는데”…5100선으로 밀린 코스피, 올해는 웃을까"
-      },
       "360750.KS": {
         "score": 0.0,
         "count": 3,
@@ -252,8 +262,8 @@
       }
     },
     "group_news": {
-      "반도체 코어": 150.4,
-      "빅테크·AI": 42.7,
+      "반도체 코어": 153.6,
+      "빅테크·AI": 50.7,
       "지수·ETF": 57.9,
       "장비·소부장": 0.0,
       "AI인프라·전력": 8.0
@@ -282,6 +292,16 @@
         "symbols": [
           "ADI"
         ]
+      },
+      {
+        "title_ko": "Stocks slump, dollar jumps as inflation boosts US rate hike bets - AFP.com",
+        "title_orig": "Stocks slump, dollar jumps as inflation boosts US rate hike bets - AFP.com",
+        "source": "AFP.com",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB5UG5aVlJLMmEtNGRNSXFKSVh2R29ZQkxtUGpnM2hhczFFdklNdmRKTVl4SzRHb0lPaDhYMUF2ZXRadGYxYk9aZ0xpbw?oc=5",
+        "published_kst": "01/01 19:32",
+        "risk_score": 33.0,
+        "category": "거시·금리",
+        "symbols": []
       },
       {
         "title_ko": "뉴욕증시, 연말 마지막 거래일 일제히 하락...이란·관세·금리 ‘삼중고’ - M이코노미뉴스",
@@ -325,16 +345,6 @@
         "published_kst": "01/01 08:42",
         "risk_score": 19.6,
         "category": "관세·규제",
-        "symbols": []
-      },
-      {
-        "title_ko": "Dow down close to 1,600 points after Fed’s interest rate hikes, Wall Street worries about AI trade, data centers - www.thegazette.com",
-        "title_orig": "Dow down close to 1,600 points after Fed’s interest rate hikes, Wall Street worries about AI trade, data centers - www.thegazette.com",
-        "source": "www.thegazette.com",
-        "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPeHZzenE1N08zT0tibzlkRzE0TVd1WWFUMFFSZlhBLVZzdnMweXplUWNTWjhwXzNYNWFjVFB0aW9MVms4TFZMVzdRUVpMbk9XU0VreENKX2hQUVFta3BnemFISlppVlJFQzM1VTIwaGlqTzFtT2lpZ0lEcTRUNUhzdjdKMFZINnc5SDVJczBwYnpHazdaWXNZQl9pcnZHRV9zMnZmNllqREx1TDVWN2N3SzNzU1Z2bkxRck9pbWZvcXhzeTl6aWRyaEtqZmhrMFBMdmI4N3c1ZWthQnBRSEY0RjlObS1EMGpjWXJHTDZfbGUxbFZYSnRFZGhsTUEzMWNQTUdnU2h4VnVFSW8?oc=5",
-        "published_kst": "01/01 10:22",
-        "risk_score": 17.5,
-        "category": "거시·금리",
         "symbols": []
       },
       {
