@@ -14,13 +14,23 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif; line-height: 1.45; }
     .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 16px 60px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
     .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; color: #fff; border: none; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; color: #fff; border: none; }
     .pill-btn { background: #1e293b; border: 1px solid #334155; cursor: pointer; transition: background 0.15s; }
     .pill-btn:hover { background: #334155; }
-    .grid-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 16px; }
+
+    /* 4번: D-Day 지뢰 경보 배너 */
+    .event-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #1e293b; background: #0f172a; font-size: 0.83rem; }
+    .event-banner.critical { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.5); }
+    .event-banner.caution { background: rgba(245, 158, 11, 0.11); border-color: rgba(245, 158, 11, 0.45); }
+    .event-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ev-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 7px; font-size: 0.77rem; font-weight: 600; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .ev-chip.d-hot { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
+    .ev-chip.d-warn { background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+
+    .grid-top { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 14px; }
     @media (max-width: 960px) { .grid-top { grid-template-columns: 1fr; } }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .panel h2 { margin: 0 0 12px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
@@ -35,11 +45,27 @@
     .news-row.pos { border-left-color: var(--green); }
     .news-row:hover { background: var(--card2); }
     .news-meta { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 12px; }
+
+    /* 3번: 섹터 히트맵 & 미장->국장 파급 보드 */
+    .sector-board { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+    .ripple-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 11px; margin-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 0.81rem; }
+    .ripple-side { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .r-pill { background: #0f172a; border: 1px solid #1e293b; padding: 4px 9px; border-radius: 7px; font-size: 0.78rem; }
+    .heatmap-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    @media (max-width: 980px) { .heatmap-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 580px) { .heatmap-grid { grid-template-columns: repeat(2, 1fr); } }
+    .hm-tile { border-radius: 11px; padding: 11px 12px; cursor: pointer; border: 1px solid #1e293b; transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s; text-align: left; color: var(--text); }
+    .hm-tile:hover { transform: translateY(-2px); border-color: #64748b; }
+    .hm-tile.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .hm-title { font-size: 0.79rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .hm-prob { font-size: 1.25rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .hm-sub { font-size: 0.73rem; color: #cbd5e1; display: flex; justify-content: space-between; gap: 4px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 12px; }
     .btn { background: var(--card); border: 1px solid #334155; color: #cbd5e1; padding: 8px 13px; border-radius: 9px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
     .btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
     .btn.fav-active { background: rgba(250, 204, 21, 0.2); border-color: var(--gold); color: var(--gold); }
-    select, input[type="search"] { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 11px; border-radius: 9px; font-size: 0.84rem; }
+    select, input[type="search"], input[type="text"], input[type="date"] { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 11px; border-radius: 9px; font-size: 0.84rem; }
     .scorebar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); align-items: center; }
     .scorechip { background: var(--card); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; }
     .scorechip.clickable { cursor: pointer; border-color: #334155; color: #e2e8f0; transition: background 0.15s, border-color 0.15s; }
@@ -61,6 +87,7 @@
     .dn { color: #f87171; font-weight: 700; }
     .tag { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 0.73rem; background: #1e293b; color: #cbd5e1; }
     .tag.warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .tag.ev-tag { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); font-weight: 700; margin-left: 4px; }
     .tag.conf { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); font-weight: 700; margin-left: 4px; }
     .tag.hit { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); font-weight: 700; }
     .tag.miss { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); font-weight: 700; }
@@ -76,8 +103,9 @@
     .h-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
     .ledger-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
     .rank-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; margin-top: 12px; }
+    .ev-form { display: grid; grid-template-columns: 140px 1fr 110px 130px auto; gap: 8px; margin: 14px 0; align-items: center; }
     @media (max-width: 760px) {
-      .h-grid, .rank-grid { grid-template-columns: 1fr; }
+      .h-grid, .rank-grid, .ev-form { grid-template-columns: 1fr; }
       .ledger-cards { grid-template-columns: repeat(2, 1fr); }
       .chart-canvas-wrap { height: 230px; }
     }
@@ -96,11 +124,17 @@
       <div class="sub" id="updated-meta">데이터를 불러오는 중...</div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button class="pill pill-btn" onclick="openEventModal()">📅 D-Day 관리</button>
       <button class="pill pill-btn" onclick="openLedgerModal()">📊 실전 성적표</button>
       <span class="pill" id="macro-badge" style="background:#334155;">거시 국면 로딩 중</span>
       <span class="pill" id="news-badge" style="background:#334155;">뉴스 리스크 로딩 중</span>
     </div>
   </header>
+
+  <!-- 4번: 거시·실적 D-Day 지뢰 경보 배너 -->
+  <div class="event-banner" id="event-banner">
+    <div class="event-chips"><span>📅 예정된 주요 거시·실적 일정을 확인하는 중...</span></div>
+  </div>
 
   <section class="grid-top">
     <div class="panel">
@@ -122,6 +156,12 @@
       <div id="cat-gauges" style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.78rem;"></div>
       <div class="news-scroll" id="news-list"></div>
     </div>
+  </section>
+
+  <!-- 3번: 섹터 히트맵 & 미장→국장 파급 보드 -->
+  <section class="sector-board" id="sector-board">
+    <div class="ripple-bar" id="ripple-bar"></div>
+    <div class="heatmap-grid" id="heatmap-grid"></div>
   </section>
 
   <div class="controls">
@@ -185,26 +225,57 @@
   <div class="modal wide" id="ledger-modal-content"></div>
 </div>
 
+<!-- 4번: D-Day 일정 관리 팝업 -->
+<div class="modal-bg" id="event-modal-bg">
+  <div class="modal" id="event-modal-content"></div>
+</div>
+
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmtPrice = (val, mkt) => val == null ? "-" : (mkt === "KR" ? `${Math.round(val).toLocaleString()}원` : `$${Number(val).toFixed(2)}`);
 const fmtPct = v => v == null ? "-" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
 
 const FAV_KEY = "macroquant_favs_v2";
+const CUSTOM_EVENTS_KEY = "macroquant_events_v2";
+const SECTOR_ORDER = ["지수·ETF", "빅테크·AI", "반도체 코어", "장비·소부장", "AI인프라·전력"];
 const H_LABELS = { day1: "익일 (1D)", short: "단기 (5D)", mid: "중기 (20D)", long: "장기 (60D)" };
 const H_LONG_LABELS = { day1: "익일 (1거래일)", short: "단기 (5거래일)", mid: "중기 (20거래일)", long: "장기 (60거래일)" };
+
+function getTodayKST() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+  return kst.toISOString().slice(0, 10);
+}
+
+function diffDays(targetDateStr, baseDateStr) {
+  const t = new Date(targetDateStr + "T00:00:00Z");
+  const b = new Date(baseDateStr + "T00:00:00Z");
+  return Math.round((t - b) / 86400000);
+}
+
+function fmtDDay(diff) {
+  if (diff === 0) return "D-Day";
+  return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+}
 
 function loadFavs() {
   try {
     const arr = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
     return new Set(Array.isArray(arr) ? arr : []);
-  } catch {
-    return new Set();
-  }
+  } catch { return new Set(); }
 }
-
 function saveFavs(set) {
   try { localStorage.setItem(FAV_KEY, JSON.stringify([...set])); } catch {}
+}
+
+function loadCustomEvents() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(CUSTOM_EVENTS_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveCustomEvents(arr) {
+  try { localStorage.setItem(CUSTOM_EVENTS_KEY, JSON.stringify(arr)); } catch {}
 }
 
 let STATE = {
@@ -214,6 +285,7 @@ let STATE = {
   dash: null,
   ledger: [],
   favs: loadFavs(),
+  customEvents: loadCustomEvents(),
   favOnly: false,
   modalSym: null,
   chartMode: "short",
@@ -222,6 +294,277 @@ let STATE = {
   ledgerConfOnly: false,
 };
 let DETAIL_CHART = null;
+
+function getMergedEvents() {
+  const today = getTodayKST();
+  const serverEvs = Array.isArray(STATE.nm?.events) ? STATE.nm.events : [];
+  const customEvs = STATE.customEvents.map(ev => ({ ...ev, source: "local" }));
+  const all = [...serverEvs, ...customEvs]
+    .filter(ev => ev && /^\d{4}-\d{2}-\d{2}$/.test(ev.date))
+    .map(ev => ({
+      ...ev,
+      diff: diffDays(ev.date, today),
+      symbols: Array.isArray(ev.symbols) ? ev.symbols : [],
+    }))
+    .filter(ev => ev.diff >= -1 && ev.diff <= 90);
+
+  const seen = new Set();
+  const dedup = [];
+  for (const ev of all) {
+    const key = `${ev.date}|${ev.title}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      dedup.push(ev);
+    }
+  }
+  dedup.sort((a, b) => a.diff - b.diff || a.title.localeCompare(b.title));
+  return dedup;
+}
+
+function getSymbolEventMap() {
+  const map = {};
+  for (const ev of getMergedEvents()) {
+    if (ev.diff < 0 || ev.diff > 7) continue;
+    for (const sym of ev.symbols) {
+      if (!map[sym] || ev.diff < map[sym].diff) map[sym] = ev;
+    }
+  }
+  return map;
+}
+
+function renderEventBanner() {
+  const banner = document.getElementById("event-banner");
+  const events = getMergedEvents();
+  const hot = events.filter(e => e.diff >= 0 && e.diff <= 3);
+  const warn = events.filter(e => e.diff >= 0 && e.diff <= 7);
+  const upcoming = events.filter(e => e.diff >= 0);
+
+  banner.classList.remove("critical", "caution");
+  if (hot.length) banner.classList.add("critical");
+  else if (warn.length) banner.classList.add("caution");
+
+  if (warn.length) {
+    const headline = hot.length
+      ? `⚠ 변동성 지뢰 경보 (${hot.length}건 임박 · 1D 예측 오차 확대 주의)`
+      : `📅 7일 이내 주요 이벤트 (${warn.length}건)`;
+    const chips = warn.slice(0, 5).map(e => `
+      <span class="ev-chip ${e.diff <= 3 ? 'd-hot' : 'd-warn'}">
+        <strong>${fmtDDay(e.diff)}</strong> ${esc(e.title)} <span style="opacity:0.75;">(${e.date.slice(5)})</span>
+      </span>`).join("");
+    banner.innerHTML = `
+      <div class="event-chips">
+        <strong style="color:${hot.length ? '#f87171' : '#fbbf24'};">${headline}</strong>
+        ${chips}
+      </div>
+      <button class="btn" style="padding:4px 10px; font-size:0.76rem;" onclick="openEventModal()">일정 추가·관리</button>`;
+  } else if (upcoming.length) {
+    const nextList = upcoming.slice(0, 3).map(e => `
+      <span class="ev-chip"><strong>${fmtDDay(e.diff)}</strong> ${esc(e.title)} (${e.date.slice(5)})</span>`).join("");
+    banner.innerHTML = `
+      <div class="event-chips">
+        <span style="color:var(--muted);">✅ 7일 이내 대형 이벤트 없음 · 다음 예정:</span>
+        ${nextList}
+      </div>
+      <button class="btn" style="padding:4px 10px; font-size:0.76rem;" onclick="openEventModal()">+ FOMC·CPI 일정 추가</button>`;
+  } else {
+    banner.innerHTML = `
+      <div class="event-chips">
+        <span style="color:var(--muted);">📅 등록된 임박 이벤트 없음 (FOMC · CPI · 삼성 실적 등 주요 일정을 등록하면 D-7부터 경고합니다)</span>
+      </div>
+      <button class="btn" style="padding:4px 10px; font-size:0.76rem;" onclick="openEventModal()">+ 일정 등록</button>`;
+  }
+}
+
+function openEventModal() {
+  renderEventModal();
+  document.getElementById("event-modal-bg").classList.add("open");
+}
+
+function closeEventModal() {
+  document.getElementById("event-modal-bg").classList.remove("open");
+}
+
+function addCustomEvent(e) {
+  e.preventDefault();
+  const dateVal = document.getElementById("ev-date").value.trim();
+  const titleVal = document.getElementById("ev-title").value.trim();
+  const catVal = document.getElementById("ev-cat").value;
+  const symRaw = document.getElementById("ev-syms").value.trim();
+  if (!dateVal || !titleVal) return;
+
+  const syms = symRaw
+    ? symRaw.split(",").map(x => x.trim().toUpperCase()).filter(Boolean)
+    : [];
+
+  STATE.customEvents.push({
+    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    date: dateVal,
+    title: titleVal,
+    category: catVal,
+    impact: "high",
+    symbols: syms,
+  });
+  saveCustomEvents(STATE.customEvents);
+  renderEventBanner();
+  renderTable();
+  renderEventModal();
+}
+
+function deleteCustomEvent(id) {
+  STATE.customEvents = STATE.customEvents.filter(ev => ev.id !== id);
+  saveCustomEvents(STATE.customEvents);
+  renderEventBanner();
+  renderTable();
+  renderEventModal();
+}
+
+function renderEventModal() {
+  const events = getMergedEvents();
+  const today = getTodayKST();
+  document.getElementById("event-modal-content").innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+      <div>
+        <h2 style="margin:0;">📅 거시·실적 D-Day 지뢰 경보 관리</h2>
+        <div class="sub">빅테크 8종목 실적일은 자동 수집되며, FOMC·CPI·국내 실적 일정을 추가하면 D-7부터 경보 배너가 뜹니다.</div>
+      </div>
+      <button class="btn" onclick="closeEventModal()">닫기</button>
+    </div>
+
+    <form class="ev-form" onsubmit="addCustomEvent(event)">
+      <input type="date" id="ev-date" value="${today}" required />
+      <input type="text" id="ev-title" placeholder="일정명 (예: FOMC 금리 결정, 미국 CPI, 삼성전자 잠정실적)" required />
+      <select id="ev-cat">
+        <option value="거시">거시</option>
+        <option value="실적">실적</option>
+        <option value="정책">정책·관세</option>
+      </select>
+      <input type="text" id="ev-syms" placeholder="연관티커 (선택, 예: NVDA)" />
+      <button type="submit" class="btn active">추가</button>
+    </form>
+
+    <div class="table-wrap" style="max-height:360px; overflow:auto;">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>D-Day</th>
+            <th>날짜</th>
+            <th>분류</th>
+            <th>일정명</th>
+            <th>출처 / 관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${events.length ? events.map(ev => `
+            <tr>
+              <td><span class="ev-chip ${ev.diff <= 3 ? 'd-hot' : ev.diff <= 7 ? 'd-warn' : ''}">${fmtDDay(ev.diff)}</span></td>
+              <td style="font-size:0.78rem; color:var(--muted);">${esc(ev.date)}</td>
+              <td><span class="tag">${esc(ev.category || "일정")}</span></td>
+              <td>
+                <strong>${esc(ev.title)}</strong>
+                ${ev.symbols.length ? `<span style="font-size:0.72rem; color:var(--accent); margin-left:6px;">${esc(ev.symbols.join(", "))}</span>` : ""}
+              </td>
+              <td>
+                ${ev.source === "local"
+                  ? `<button class="btn" style="padding:3px 8px; font-size:0.73rem; color:#f87171;" onclick="deleteCustomEvent('${esc(ev.id)}')">삭제</button>`
+                  : `<span class="tag">${ev.source === "auto" ? "자동수집" : "코드고정"}</span>`}
+              </td>
+            </tr>`).join("") : `
+            <tr><td colspan="5" style="text-align:center; padding:22px; color:var(--muted);">등록된 예정 일정이 없습니다. 위 입력 칸에서 FOMC·CPI·실적 일정을 추가해 보세요.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ── 3번: 섹터 히트맵 & 미장→국장 파급 보드 ──
+function toggleSectorFromHeatmap(grp) {
+  const sel = document.getElementById("f-group");
+  sel.value = (sel.value === grp) ? "ALL" : grp;
+  renderTable();
+}
+
+function renderSectorBoard() {
+  if (!STATE.dash?.stocks?.length) return;
+  const stocks = STATE.dash.stocks;
+  const h = STATE.horizon;
+  const activeGrp = document.getElementById("f-group").value;
+  const activeMkt = document.getElementById("f-market").value;
+
+  const bySym = {};
+  for (const s of stocks) bySym[s.symbol] = s;
+
+  // 1) 미장→국장 파급 요약 바
+  const usBench = [
+    { label: "NVDA", s: bySym["NVDA"] },
+    { label: "반도체ETF", s: bySym["SOXX"] || bySym["SMH"] },
+    { label: "QQQ", s: bySym["QQQ"] },
+    { label: "TSM", s: bySym["TSM"] },
+  ].filter(x => x.s);
+
+  const krSemi = stocks.filter(s => s.market === "KR" && (s.group === "반도체 코어" || s.group === "장비·소부장") && s.horizons?.[h]);
+  const krPower = stocks.filter(s => s.market === "KR" && s.group === "AI인프라·전력" && s.horizons?.[h]);
+
+  const avgField = (arr, fn) => arr.length ? arr.reduce((acc, x) => acc + fn(x), 0) / arr.length : null;
+  const krSemiProb = avgField(krSemi, x => x.horizons[h].final_up_prob);
+  const krSemiRet = avgField(krSemi, x => x.horizons[h].base_ret_pct);
+  const krPowerProb = avgField(krPower, x => x.horizons[h].final_up_prob);
+  const krPowerRet = avgField(krPower, x => x.horizons[h].base_ret_pct);
+
+  const usAvgChg = avgField(usBench, x => x.s.chg_1d);
+  let rippleBadge = `<span class="tag">미장 혼조 · 종목별 차별화</span>`;
+  if (usAvgChg != null && krSemiProb != null) {
+    if (usAvgChg >= 1.0 && krSemiProb >= 53) rippleBadge = `<span class="tag hit">미장 강세 → 국장 반도체 동조 우위</span>`;
+    else if (usAvgChg <= -1.0 && krSemiProb <= 47) rippleBadge = `<span class="tag miss">미장 약세 → 국장 하방 압력 경계</span>`;
+    else if (usAvgChg >= 1.0 && krSemiProb < 48) rippleBadge = `<span class="tag warn">미장 강세 vs 국장 단기 차익 경계</span>`;
+    else if (usAvgChg <= -1.0 && krSemiProb > 52) rippleBadge = `<span class="tag warn">미장 조정 vs 국장 반발 매수 우위</span>`;
+  }
+
+  document.getElementById("ripple-bar").innerHTML = `
+    <div class="ripple-side">
+      <strong style="color:var(--accent);">미장 선행(1D)</strong>
+      ${usBench.map(x => `<span class="r-pill">${esc(x.label)} <span class="${x.s.chg_1d >= 0 ? 'up' : 'dn'}">${fmtPct(x.s.chg_1d)}</span></span>`).join("")}
+    </div>
+    <div class="ripple-side">
+      <strong style="color:#cbd5e1;">→ 국장 ${H_LABELS[h]} 파급</strong>
+      ${krSemiProb != null ? `<span class="r-pill">반도체·소부장 <strong style="color:${krSemiProb>=53?'#4ade80':krSemiProb<=47?'#f87171':'#f8fafc'}">${krSemiProb.toFixed(1)}%</strong> <span class="${krSemiRet>=0?'up':'dn'}">(${fmtPct(krSemiRet)})</span></span>` : ""}
+      ${krPowerProb != null ? `<span class="r-pill">전력기기 <strong style="color:${krPowerProb>=53?'#4ade80':krPowerProb<=47?'#f87171':'#f8fafc'}">${krPowerProb.toFixed(1)}%</strong> <span class="${krPowerRet>=0?'up':'dn'}">(${fmtPct(krPowerRet)})</span></span>` : ""}
+      ${rippleBadge}
+    </div>`;
+
+  // 2) 5개 섹터 히트맵 타일
+  const pool = stocks.filter(s => s.horizons?.[h] && (activeMkt === "ALL" || s.market === activeMkt));
+  document.getElementById("heatmap-grid").innerHTML = SECTOR_ORDER.map(grp => {
+    const items = pool.filter(s => s.group === grp);
+    const cnt = items.length;
+    const avgProb = cnt ? items.reduce((a, s) => a + s.horizons[h].final_up_prob, 0) / cnt : null;
+    const avgRet = cnt ? items.reduce((a, s) => a + s.horizons[h].base_ret_pct, 0) / cnt : null;
+    const upCnt = items.filter(s => s.horizons[h].final_up_prob >= 55).length;
+    const confCnt = items.filter(s => s.horizons[h].is_high_conf ?? (s.horizons[h].final_up_prob >= 58 || s.horizons[h].final_up_prob <= 42)).length;
+
+    let bg = "rgba(30, 41, 59, 0.72)";
+    let numColor = "#e2e8f0";
+    if (avgProb != null) {
+      if (avgProb >= 56) { bg = "rgba(34, 197, 94, 0.22)"; numColor = "#4ade80"; }
+      else if (avgProb >= 52) { bg = "rgba(34, 197, 94, 0.11)"; numColor = "#86efac"; }
+      else if (avgProb <= 44) { bg = "rgba(239, 68, 68, 0.22)"; numColor = "#f87171"; }
+      else if (avgProb <= 48) { bg = "rgba(239, 68, 68, 0.11)"; numColor = "#fca5a5"; }
+    }
+
+    const isSelected = activeGrp === grp;
+    return `
+      <button class="hm-tile ${isSelected ? 'selected' : ''}" style="background:${bg};" onclick="toggleSectorFromHeatmap('${esc(grp)}')" title="클릭 시 해당 섹터만 필터링">
+        <div class="hm-title">
+          <span>${esc(grp)}</span>
+          <span style="font-size:0.71rem; color:var(--muted);">${cnt}종목</span>
+        </div>
+        <div class="hm-prob" style="color:${numColor};">${avgProb != null ? avgProb.toFixed(1) + "%" : "-"}</div>
+        <div class="hm-sub">
+          <span class="${(avgRet ?? 0) >= 0 ? 'up' : 'dn'}">평균 ${avgRet != null ? fmtPct(avgRet) : "-"}</span>
+          <span>강세 ${upCnt}/${cnt}${confCnt ? ` · ★${confCnt}` : ""}</span>
+        </div>
+      </button>`;
+  }).join("");
+}
 
 function updateFavButtonUI() {
   const btn = document.getElementById("btn-fav-only");
@@ -236,7 +579,6 @@ function toggleFav(sym, e) {
   saveFavs(STATE.favs);
   updateFavButtonUI();
   renderTable();
-  // 모달이 열려 있고 해당 종목이면 모달 별표도 갱신
   const mStar = document.getElementById("modal-star-btn");
   if (mStar && STATE.modalSym === sym) {
     const on = STATE.favs.has(sym);
@@ -245,7 +587,6 @@ function toggleFav(sym, e) {
   }
 }
 
-// 현재가 시점(수직선) 및 현재가 수준(수평선) 플러그인
 const refLinePlugin = {
   id: "refLinePlugin",
   afterDatasetsDraw(chart) {
@@ -302,12 +643,10 @@ function addBusinessDays(dateStr, count) {
 function destroyChart() {
   if (DETAIL_CHART) { DETAIL_CHART.destroy(); DETAIL_CHART = null; }
 }
-
 function closeModal() {
   destroyChart();
   document.getElementById("modal-bg").classList.remove("open");
 }
-
 function closeLedgerModal() {
   document.getElementById("ledger-modal-bg").classList.remove("open");
 }
@@ -500,6 +839,7 @@ async function init() {
       STATE.horizon = "short";
       document.querySelectorAll("[data-h]").forEach(b => b.classList.toggle("active", b.dataset.h === "short"));
     }
+    renderEventBanner();
     renderMacroNews();
     renderTable();
   } catch (e) {
@@ -540,8 +880,12 @@ function renderMacroNews() {
 
 function renderTable() {
   if (!STATE.dash) return;
+  renderSectorBoard();
+
   const d = STATE.dash;
   const h = STATE.horizon;
+  const symEvMap = getSymbolEventMap();
+
   document.getElementById("updated-meta").textContent =
     `모델 업데이트: ${d.updated_at_kst} · 총 ${d.stock_count}종목 · 뉴스 업데이트: ${STATE.nm?.news?.updated_at_kst || "-"}`;
 
@@ -570,7 +914,6 @@ function renderTable() {
   if (sig === "DIV") rows = rows.filter(s => Boolean(s.horizons[h].divergence));
   if (q) rows = rows.filter(s => s.name.toLowerCase().includes(q) || s.symbol.toLowerCase().includes(q) || s.group.toLowerCase().includes(q));
 
-  // 즐겨찾기 항상 최상단 고정 + 그룹 내 상승확률 내림차순
   rows.sort((a, b) => {
     const fa = STATE.favs.has(a.symbol) ? 1 : 0;
     const fb = STATE.favs.has(b.symbol) ? 1 : 0;
@@ -595,6 +938,7 @@ function renderTable() {
       `<span class="tag">${esc(dr.name)} ${dr.impact_pct >= 0 ? "+" : ""}${dr.impact_pct}%</span>`
     ).join(" ");
     const confTxt = hd.cv_conf_hit_rate != null ? `확신 <strong style="color:var(--gold)">${hd.cv_conf_hit_rate}%</strong> · ` : "";
+    const symEv = symEvMap[s.symbol];
 
     return `
       <tr class="stock-row ${isFav ? 'is-fav' : ''}" data-sym="${esc(s.symbol)}">
@@ -602,7 +946,10 @@ function renderTable() {
           <div class="name-cell">
             <button class="star-btn ${isFav ? 'on' : ''}" title="즐겨찾기 고정" onclick="toggleFav('${esc(s.symbol)}', event)">${isFav ? "★" : "☆"}</button>
             <div>
-              <div style="font-weight:700;">${esc(s.name)}</div>
+              <div style="font-weight:700;">
+                ${esc(s.name)}
+                ${symEv ? `<span class="tag ev-tag" title="${esc(symEv.title)} (${esc(symEv.date)})">⚡${esc(symEv.category || "일정")} ${fmtDDay(symEv.diff)}</span>` : ""}
+              </div>
               <div style="font-size:0.74rem; color:var(--muted);">${esc(s.symbol)} · ${esc(s.group)}</div>
               ${hd.divergence ? `<div style="margin-top:4px;"><span class="tag warn">${esc(hd.divergence)}</span></div>` : ""}
             </div>
@@ -647,9 +994,11 @@ function openDetail(sym) {
   const s = (STATE.dash?.stocks || []).find(x => x.symbol === sym);
   if (!s) return;
   closeLedgerModal();
+  closeEventModal();
   STATE.modalSym = sym;
   STATE.chartMode = (STATE.horizon === "mid" || STATE.horizon === "long") ? "full" : "short";
   const isFav = STATE.favs.has(sym);
+  const symEv = getSymbolEventMap()[sym];
 
   const cards = ["day1", "short", "mid", "long"].map(k => {
     const hd = s.horizons[k];
@@ -687,6 +1036,8 @@ function openDetail(sym) {
       <button class="btn" onclick="closeModal()">닫기</button>
     </div>
 
+    ${symEv ? `<div style="margin:10px 0 0; padding:9px 12px; border-radius:8px; background:rgba(239,68,68,0.16); border:1px solid rgba(239,68,68,0.45); color:#fca5a5; font-size:0.83rem;">⚡ <strong>${fmtDDay(symEv.diff)} 이벤트 경보:</strong> ${esc(symEv.title)} (${esc(symEv.date)}) — 발표 전후 갭 변동성 확대 주의</div>` : ""}
+
     <div class="chart-box">
       <div class="chart-head">
         <span style="font-size:0.84rem; font-weight:700; color:#e2e8f0;">실제 주가 &amp; 예측 시나리오 차트</span>
@@ -708,22 +1059,16 @@ function openDetail(sym) {
   renderStockChart(s, STATE.chartMode);
 }
 
-// ── 4번: 실전 성적표 팝업 ──
+// ── 실전 성적표 팝업 ──
 function getStockMetaMap() {
   const m = {};
   for (const s of (STATE.dash?.stocks || [])) m[s.symbol] = s;
   return m;
 }
-
 function openLedgerModal() {
-  const gradedAny = STATE.ledger.some(r => r.graded);
-  if (!gradedAny && STATE.ledgerTab === "recent") {
-    STATE.ledgerTab = "recent";
-  }
   renderLedgerModal();
   document.getElementById("ledger-modal-bg").classList.add("open");
 }
-
 function setLedgerTab(tab) { STATE.ledgerTab = tab; renderLedgerModal(); }
 function setLedgerH(h) { STATE.ledgerH = h; renderLedgerModal(); }
 function toggleLedgerConf(checked) { STATE.ledgerConfOnly = checked; renderLedgerModal(); }
@@ -770,7 +1115,6 @@ function renderLedgerModal() {
   });
 
   let bodyHtml = "";
-
   if (STATE.ledgerTab === "recent") {
     if (!graded.length) {
       bodyHtml = `
@@ -976,8 +1320,11 @@ document.getElementById("modal-bg").addEventListener("click", e => {
 document.getElementById("ledger-modal-bg").addEventListener("click", e => {
   if (e.target.id === "ledger-modal-bg") closeLedgerModal();
 });
+document.getElementById("event-modal-bg").addEventListener("click", e => {
+  if (e.target.id === "event-modal-bg") closeEventModal();
+});
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeModal(); closeLedgerModal(); }
+  if (e.key === "Escape") { closeModal(); closeLedgerModal(); closeEventModal(); }
 });
 
 init();
