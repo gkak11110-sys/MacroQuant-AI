@@ -560,9 +560,9 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
                 existing["pred_up_prob"] = h_data["final_up_prob"]
                 existing["rr_ratio"] = h_data["rr_ratio"]
                 existing["high_conf"] = bool(h_data["is_high_conf"])
-                existing["name"] = s["name"]
-                existing["market"] = s["market"]
-                existing["group"] = s["group"]
+                existing.setdefault("name", s["name"])
+                existing.setdefault("market", s["market"])
+                existing.setdefault("group", s["group"])
 
     # 미채점 건(장기 60D 포함)은 절대 삭제하지 않고, 채점 완료 건만 최근 50,000건 유지
     ungraded_recs = [r for r in records if not r.get("graded")]
