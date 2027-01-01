@@ -43,35 +43,224 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 23:10 KST",
-    "analyzed_count": 0,
+    "updated_at_kst": "2027-01-01 23:16 KST",
+    "analyzed_count": 37,
     "overall": {
-      "score": 30,
-      "level": "안정",
-      "color": "#22c55e"
+      "score": 41,
+      "level": "주의",
+      "color": "#eab308"
     },
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
-      "뉴스 레이더 종합 위험도는 30점(안정)으로, 현재 '거시·금리'(30점) 부문의 경계감이 가장 높습니다.",
-      "최근 48시간 기사 0건 중 주요 악재 0건, 호재 0건이 감지되었습니다. 뚜렷한 돌발 대형 악재는 없습니다."
+      "뉴스 레이더 종합 위험도는 41점(주의)으로, 현재 '관세·규제'(41점) 부문의 경계감이 가장 높습니다.",
+      "최근 48시간 기사 37건 중 주요 악재 4건, 호재 0건이 감지되었습니다. 핵심 헤드라인: \"中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루\""
     ],
     "categories": {
       "macro": {
         "name": "거시·금리",
-        "score": 30
+        "score": 40
       },
       "policy": {
         "name": "관세·규제",
-        "score": 30
+        "score": 41
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
         "score": 30
       }
     },
-    "ticker_news": {},
-    "group_news": {},
-    "top_risks": [],
+    "ticker_news": {
+      "QQQ": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
+      },
+      "MU": {
+        "score": 0.0,
+        "count": 11,
+        "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
+      },
+      "AVGO": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "President Trump's Portfolio Sells Broadcom Stock and Buys an AI Stock That Could Soar More Than 60% - The Motley Fool"
+      },
+      "005930.KS": {
+        "score": 0.0,
+        "count": 8,
+        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+      },
+      "000660.KS": {
+        "score": 0.0,
+        "count": 13,
+        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+      },
+      "402340.KS": {
+        "score": 0.0,
+        "count": 9,
+        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+      },
+      "042700.KS": {
+        "score": 0.0,
+        "count": 6,
+        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+      },
+      "AMD": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+      },
+      "INTC": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+      },
+      "240810.KQ": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "[2027 전망] AI 슈퍼사이클의 변곡점⋯삼성전자·SK하이닉스의 질주는 계속될까 - 포커스온경제"
+      },
+      "NVDA": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout - The Motley Fool"
+      },
+      "AAPL": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Find A Juicy Return From Rangebound Apple Stock With An Iron Condor Strategy - Investor's Business Daily"
+      },
+      "ASML": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "SK하이닉스, ASML서 9.3조원 규모 DUV 노광장비 도입 - 디일렉"
+      },
+      "MSFT": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Microsoft Stock Lagged in 2026. Is 2027 the Year It Catches Up? - Nasdaq"
+      }
+    },
+    "group_news": {
+      "반도체 코어": 0.0,
+      "지수·ETF": 0.0,
+      "장비·소부장": 0.0,
+      "빅테크·AI": 0.0
+    },
+    "top_risks": [
+      {
+        "title_ko": "中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루",
+        "title_orig": "",
+        "source": "더구루",
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE81LUNiWUtuNTRKVm92ajFDck5ESHNWT09XSWZkd21yMXJJODhsR19rMnRqMndmbW0wV1dLMzlzMUJfOEtDSGVZSWdvT3VONEhMZkpaYW1XWU9XU21HV19EM3lvWQ?oc=5",
+        "published_kst": "12/31 10:24",
+        "risk_score": 7.7,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "亞 증시, 올해 마지막 날 혼조…美 금리 인상·반도체 규제 부담 - 뉴시스",
+        "title_orig": "",
+        "source": "뉴시스",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ON3VNZzdKdGR0cWVzNjB3LWNFbkdvWENQX3B1NHZZVHNMRFpsbUl0Q2g0NFhKeEp1bFlrZFBJQm5SRDB3YkdvMVdGRGhMYk5KZVRYbGw4dzI4VE00cWFvTtIBeEFVX3lxTE1QN2Y5NDdGU0dmSkFyeEVwNmliMHFGalN1Ti15cnJKRWVvNy1CVDYtSEFLYXI5M1lIWlkydHNNWTNHX0RzQk5RZVRMQjNBcWtHVG9kdnBkekRnTGx2T09KM2M4YTNmMUoteWZBM0V4SDFqVVRrWnUzeg?oc=5",
+        "published_kst": "12/31 13:06",
+        "risk_score": 7.0,
+        "category": "거시·금리",
+        "symbols": []
+      },
+      {
+        "title_ko": "Congress Passes Chip Restrictions. Here’s How China Could Respond. - Barron's",
+        "title_orig": "Congress Passes Chip Restrictions. Here’s How China Could Respond. - Barron's",
+        "source": "Barron's",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaFBVTzdQMGt5LTg3RHVKdUVrb1U2RWJVcjRLbTZuNEx5NWV3RWczaUc2TmNnVk1abmd4VnhJRE41ZnREc3hTaG9tNk1YclVEZk5YM3lxU0puSXlyNTBvTUMxTlFDdld0bldfYjhXUjl1WlFYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWo?oc=5",
+        "published_kst": "12/31 19:16",
+        "risk_score": 5.2,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "뉴욕증시, 반도체 규제·추가 긴축 우려에 하락⋯다우 5만선 붕괴[종합] - 이투데이",
+        "title_orig": "",
+        "source": "이투데이",
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Rc2NZNmhxN2NvZ1pfRkZUSUZxODlnbHFYUUwxd0FYbmxlN2E5RDNYOHFhUUZMWkMzUGZad28zVHhENkx6bDl5NW9KWFlrTXRiZTEweQ?oc=5",
+        "published_kst": "12/31 07:20",
+        "risk_score": 4.9,
+        "category": "거시·금리",
+        "symbols": []
+      }
+    ],
     "top_positives": []
-  }
+  },
+  "events": [
+    {
+      "date": "2027-01-14",
+      "title": "TSMC(TSM) 실적 발표",
+      "category": "실적",
+      "impact": "high",
+      "symbols": [
+        "TSM"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-01-27",
+      "title": "ASML(ASML) 실적 발표",
+      "category": "실적",
+      "impact": "high",
+      "symbols": [
+        "ASML"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-01-27",
+      "title": "마이크로소프트(MSFT) 실적 발표",
+      "category": "실적",
+      "impact": "high",
+      "symbols": [
+        "MSFT"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-01-28",
+      "title": "애플(AAPL) 실적 발표",
+      "category": "실적",
+      "impact": "high",
+      "symbols": [
+        "AAPL"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-02-02",
+      "title": "AMD(AMD) 실적 발표",
+      "category": "실적",
+      "impact": "mid",
+      "symbols": [
+        "AMD"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-02-24",
+      "title": "엔비디아(NVDA) 실적 발표",
+      "category": "실적",
+      "impact": "high",
+      "symbols": [
+        "NVDA"
+      ],
+      "source": "auto"
+    },
+    {
+      "date": "2027-03-03",
+      "title": "브로드컴(AVGO) 실적 발표",
+      "category": "실적",
+      "impact": "mid",
+      "symbols": [
+        "AVGO"
+      ],
+      "source": "auto"
+    }
+  ]
 }
