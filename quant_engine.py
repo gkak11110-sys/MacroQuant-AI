@@ -495,7 +495,6 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
         ledger = {"records": []}
 
     records = ledger.get("records", [])
-    today_str = datetime.now(KST).strftime("%Y-%m-%d")
     meta_map = {u["symbol"]: u for u in UNIVERSE}
 
     for rec in records:
@@ -534,12 +533,13 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
 
     rec_index = {(r["date"], r["symbol"], r["horizon"]): r for r in records}
     for s in stocks_out:
+        base_date = s["last_date"]  # 국장·미장 모두 실제 최종 종가일 기준 박제
         for h_key, h_data in s["horizons"].items():
-            key = (today_str, s["symbol"], h_key)
+            key = (base_date, s["symbol"], h_key)
             existing = rec_index.get(key)
             if existing is None:
                 new_rec = {
-                    "date": today_str,
+                    "date": base_date,
                     "symbol": s["symbol"],
                     "name": s["name"],
                     "market": s["market"],
@@ -564,7 +564,11 @@ def update_accuracy_ledger(stocks_out: list[dict], price_map: dict[str, pd.DataF
                 existing["market"] = s["market"]
                 existing["group"] = s["group"]
 
-    records = records[-12000:]
+    # 미채점 건(장기 60D 포함)은 절대 삭제하지 않고, 채점 완료 건만 최근 50,000건 유지
+    ungraded_recs = [r for r in records if not r.get("graded")]
+    graded_recs = [r for r in records if r.get("graded")][-50000:]
+    records = graded_recs + ungraded_recs
+
     with open(LEDGER_JSON, "w", encoding="utf-8") as f:
         json.dump(sanitize({"records": records}), f, ensure_ascii=False)
 
