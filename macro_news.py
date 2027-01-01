@@ -410,25 +410,50 @@ def collect_news() -> list[dict]:
     return unique
 
 
+def translate_one(text: str, tr: GoogleTranslator) -> str:
+    # 1차: Google Translate JSON 엔드포인트 (개별 번역 · 줄바꿈 깨짐 없음)
+    try:
+        r = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": text},
+            headers={"User-Agent": HEADERS["User-Agent"]},
+            timeout=5,
+        )
+        if r.status_code == 200:
+            data = r.json()
+            if isinstance(data, list) and data and isinstance(data[0], list):
+                translated = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+                if translated and translated.lower() != text.lower():
+                    return translated
+    except Exception:
+        pass
+
+    # 2차 폴백: deep_translator 개별 호출
+    try:
+        res = run_with_timeout(6, tr.translate, text)
+        if res and res.strip():
+            return res.strip()
+    except Exception:
+        pass
+
+    return text
+
+
 def batch_translate(titles: list[str]) -> list[str]:
     if not titles:
         return []
     tr = GoogleTranslator(source="en", target="ko")
     out = []
-    for i in range(0, len(titles), 10):
-        batch = titles[i:i + 10]
-        try:
-            res = run_with_timeout(15, tr.translate, "\n".join(batch))
-            lines = [x.strip() for x in res.split("\n")]
-            if len(lines) == len(batch):
-                for line in lines:
-                    for w, f in GLOSSARY.items():
-                        line = line.replace(w, f)
-                    out.append(line)
-                continue
-        except Exception as e:
-            print(f"[WARN] 배치 번역 타임아웃/실패 -> 원문 폴백: {e}", flush=True)
-        out.extend(batch)
+    ok_cnt = 0
+    for title in titles:
+        ko = translate_one(title, tr)
+        if ko != title:
+            ok_cnt += 1
+        for w, f in GLOSSARY.items():
+            ko = ko.replace(w, f)
+        out.append(ko)
+        time.sleep(0.12)
+    print(f"[번역] 영어 헤드라인 {ok_cnt}/{len(titles)}건 한글 번역 완료", flush=True)
     return out
 
 
