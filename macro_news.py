@@ -635,6 +635,33 @@ def collect_upcoming_events() -> list[dict]:
     return events
 
 
+HISTORY_CSV_PATH = os.path.join(DATA_DIR, "macro_news_history.csv")
+
+
+def append_macro_news_history(macro_snap: dict, news_data: dict):
+    today_str = datetime.now(KST).strftime("%Y-%m-%d")
+    cats = news_data.get("categories", {})
+    row = {
+        "date": today_str,
+        "regime_score": macro_snap.get("regime_score"),
+        "news_risk_score": news_data.get("overall", {}).get("score"),
+        "news_macro_score": cats.get("macro", {}).get("score"),
+        "news_policy_score": cats.get("policy", {}).get("score"),
+        "news_semi_score": cats.get("semi_ai", {}).get("score"),
+        "analyzed_count": news_data.get("analyzed_count", 0),
+    }
+    if os.path.exists(HISTORY_CSV_PATH):
+        try:
+            df = pd.read_csv(HISTORY_CSV_PATH)
+            df = df[df["date"] != today_str]
+            df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
+        except Exception:
+            df = pd.DataFrame([row])
+    else:
+        df = pd.DataFrame([row])
+    df.sort_values("date").to_csv(HISTORY_CSV_PATH, index=False)
+
+
 def run_macro_news():
     t0 = time.time()
     prev_news = load_previous_news()
@@ -644,6 +671,7 @@ def run_macro_news():
     payload = sanitize({"macro": macro_snap, "news": news_data, "events": events_data})
     with open(NEWS_MACRO_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+    append_macro_news_history(macro_snap, news_data)
     print(
         f"[4/4] 거시({macro_snap['regime_label']}) + 뉴스({news_data['analyzed_count']}건) + 이벤트({len(events_data)}건) 완료 ({time.time() - t0:.1f}초)",
         flush=True,
