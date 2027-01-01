@@ -43,36 +43,36 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-02 02:15 KST",
+    "updated_at_kst": "2027-01-02 02:19 KST",
     "analyzed_count": 223,
     "overall": {
-      "score": 100,
+      "score": 84,
       "level": "위험",
       "color": "#ef4444"
     },
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
-      "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
-      "최근 96시간 기사 223건 중 주요 악재 68건, 호재 3건이 감지되었습니다. 핵심 헤드라인: \"트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera\""
+      "뉴스 레이더 종합 위험도는 84점(위험)으로, 현재 '관세·규제'(93점) 부문의 경계감이 가장 높습니다.",
+      "최근 96시간 기사 223건 중 주요 악재 48건, 호재 6건이 감지되었습니다. 핵심 헤드라인: \"트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera\""
     ],
     "categories": {
       "macro": {
         "name": "거시·금리",
-        "score": 100
+        "score": 56
       },
       "policy": {
         "name": "관세·규제",
-        "score": 100
+        "score": 93
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 3
+        "score": 30
       }
     },
     "ticker_news": {
       "NVDA": {
-        "score": 7.0,
-        "count": 27,
+        "score": 0.0,
+        "count": 28,
         "top_headline": "'NVIDIA Is Rigorous About Consistent Pricing,' Says Elon Musk. NVDA Sank 27% in 2026. Here's What It Means for a 64-Year-Old With $200,000 in NVIDIA - 24/7 Wall St."
       },
       "AVGO": {
@@ -86,8 +86,8 @@
         "top_headline": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP"
       },
       "MU": {
-        "score": -16.0,
-        "count": 15,
+        "score": -9.9,
+        "count": 16,
         "top_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance"
       },
       "SMCI": {
@@ -127,12 +127,12 @@
       },
       "ASML": {
         "score": 0.0,
-        "count": 4,
-        "top_headline": "Intel’s CEO Admitted Cutting-Edge Chips Are “Increasingly Expensive” Which is Why I Can’t Stop Buying ASML"
+        "count": 3,
+        "top_headline": "Intel’s CEO Admitted Cutting-Edge Chips Are “Increasingly Expensive” Which is Why I Can’t Stop Buying ASML - Yahoo Finance"
       },
       "MSFT": {
         "score": 0.0,
-        "count": 5,
+        "count": 4,
         "top_headline": "$6K/month teaching Microsoft Excel"
       },
       "SPY": {
@@ -141,7 +141,7 @@
         "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down - Yahoo Finance"
       },
       "AAPL": {
-        "score": 10.5,
+        "score": 8.7,
         "count": 9,
         "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down - Yahoo Finance"
       },
@@ -156,12 +156,12 @@
         "top_headline": "외국인 없이 코스피 6000 갈까…'최대 75조' 삼성전자 주주환원에 쏠린 눈 - 더구루"
       },
       "QQQ": {
-        "score": 15.6,
+        "score": 10.1,
         "count": 11,
         "top_headline": "Broadcom Inc. (AVGO) is a Top-Ranked Momentum Stock: Should You Buy? - Nasdaq"
       },
       "035420.KS": {
-        "score": 40.2,
+        "score": 13.5,
         "count": 5,
         "top_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠"
       },
@@ -191,8 +191,8 @@
         "top_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq"
       },
       "ADI": {
-        "score": 77.9,
-        "count": 8,
+        "score": 28.4,
+        "count": 7,
         "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "META": {
@@ -211,28 +211,28 @@
         "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
       },
       "XLU": {
-        "score": 8.0,
+        "score": 5.1,
         "count": 2,
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "091160.KS": {
-        "score": 8.0,
+        "score": 5.1,
         "count": 1,
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "267260.KS": {
-        "score": 8.0,
+        "score": 5.1,
         "count": 2,
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "298040.KS": {
-        "score": 8.0,
+        "score": 5.1,
         "count": 2,
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "360750.KS": {
         "score": 0.0,
-        "count": 3,
+        "count": 2,
         "top_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어"
       },
       "MRVL": {
@@ -246,27 +246,27 @@
         "top_headline": "빅테크 한해 성적…애플·아마존 선전, 엔비디아 최악 - 연합뉴스"
       },
       "TLT": {
-        "score": 29.4,
+        "score": 12.4,
         "count": 3,
         "top_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스"
       },
       "133690.KS": {
-        "score": 5.6,
+        "score": 3.6,
         "count": 1,
         "top_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스"
       },
       "GLD": {
-        "score": 4.9,
+        "score": 0.0,
         "count": 1,
         "top_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing"
       }
     },
     "group_news": {
-      "반도체 코어": 68.9,
-      "AI인프라·전력": 8.0,
+      "반도체 코어": 20.7,
+      "AI인프라·전력": 3.0,
       "장비·소부장": 0.0,
-      "빅테크·AI": 50.7,
-      "지수·ETF": 57.9
+      "빅테크·AI": 12.9,
+      "지수·ETF": 15.2
     },
     "top_risks": [
       {
@@ -275,7 +275,7 @@
         "source": "Al Jazeera",
         "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdXNuT2lhTHBnVXZJb3M2LVFTT0w0a05OV2RrZEMzaDcweENoaHJtb0dYOWdQazI1dEVzT0E1enRLbFRDMllacjhEbmZNb0xrb3FxVHhaNUJ6TlYtNjZ5VlJLMUsydlpFMm1kUDQ3eEc1bHBnb1IxQ0lYZGZzOEJtSzZoUDhkdW1rQ1hFS1g4bHJxRTUzZUNRelpYUXRXODdET2FjWGN1XzdxOGlDdHdsdtIBtgFBVV95cUxOcnowRHY0NGxGcWpWMXh4Y1RiaEdUbkY4azZxaVpTVlI2blRqVTRmTzAtRDZlVGFPSTdsS09FbVBHNlYzV2pWekpCQjRWcTJtYmVKUWRhY3FBYUR1aktGSzZDVnlWdHkzejM4Nmo1SWJTTmxrTl9JVEFaRFFkYVdPZEdyZGF4NEpZM2lfVEhWNXNYemExNGNJakJfaVN0Z0JKOE5TR0xEaC1md0taS25lS0VsbllTZw?oc=5",
         "published_kst": "01/01 23:17",
-        "risk_score": 38.0,
+        "risk_score": 32.0,
         "category": "관세·규제",
         "symbols": []
       },
@@ -285,21 +285,11 @@
         "source": "Reuters",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
         "published_kst": "01/01 19:10",
-        "risk_score": 38.0,
+        "risk_score": 32.0,
         "category": "관세·규제",
         "symbols": [
           "ADI"
         ]
-      },
-      {
-        "title_ko": "[뉴욕증시 주간전망] 고용지표·금리 인상·국제유가 주목 - 더페어",
-        "title_orig": "",
-        "source": "더페어",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pOFJydTJrbVF6bnljTDBrb2M4RHJObnZyUXY5Ry1qNEd3Vmt3eEpHVF8zcUpzVWNHUU9UTk40SFF1TkpadE5rMERtZWIzODE4YmdPbi1ROWZGM3J1YV81ckxjYVktdjF0TmUtbzZKMlXSAXRBVV95cUxOMy1TTXo4a09MeGhJa000RmtIbTBacmdXbnBXOUhmcDJFSGNXMm9NeFdDTWhLUHZHdWZTaVdJM3ZFTkQxcHNDamNsVFV1c1lhdWc3R3dRUEVWd1MtLTBwenJRZEZqakhBNmd3LW1QZXVHNHFrLQ?oc=5",
-        "published_kst": "01/02 00:00",
-        "risk_score": 26.0,
-        "category": "거시·금리",
-        "symbols": []
       },
       {
         "title_ko": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
@@ -307,42 +297,10 @@
         "source": "오피니언뉴스",
         "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1PTDN6TmVVMi1hWVBOcmdNVVRSQ0w5NHVSYjMta3l3T3hhWkVjeFY0aTA0YlJNYkh5dmJ5STQ4dzMyUGItYWw4aDlHMWJidTU0LUdfU0JaT3I1Y1RaT3ItektJcWJOdktFZTdqUFZId216UQ?oc=5",
         "published_kst": "01/01 07:08",
-        "risk_score": 21.0,
+        "risk_score": 15.4,
         "category": "거시·금리",
         "symbols": [
           "TLT"
-        ]
-      },
-      {
-        "title_ko": "뉴욕증시, 연말 마지막 거래일 일제히 하락...이란·관세·금리 ‘삼중고’ - M이코노미뉴스",
-        "title_orig": "",
-        "source": "M이코노미뉴스",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBURTBwV0RTM1AyWjZldVh2WmNTZENfR1dRSmhBa1BURmNjUE5id2JYX0c1NkZYcjZrRlFwYnhGbGRRcm9wb01WRjA2T3JRRENWNTF6b3VOd2lNbVNpcHAzUlc0Rzg5N1E?oc=5",
-        "published_kst": "01/01 13:33",
-        "risk_score": 19.6,
-        "category": "관세·규제",
-        "symbols": []
-      },
-      {
-        "title_ko": "이란·관세·금리 삼중고에 산타 없는 뉴욕증시…4거래일 연속 하락 마감 - 전남일보|진일보",
-        "title_orig": "",
-        "source": "전남일보|진일보",
-        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA0SmlLNWJ2UnA4OEppeGhaS1ctS29HNWNLY0xCQ29zcUNIZVQtTi1rYjNob05KQnYxNF84NzhEQ3Bjd0d3TVR5OUdMMmxBcWhLbVNYcDRxeER1emdMYWNGSUFaZC00NTJJTXdibFJZUQ?oc=5",
-        "published_kst": "01/01 08:42",
-        "risk_score": 19.6,
-        "category": "관세·규제",
-        "symbols": []
-      },
-      {
-        "title_ko": "경제 헤드라인(12/31): 이란 추가 공습 검토 보도와 미국 구리 관세로 유가·금리가 올랐지만, 원·달러 환율은 1,325.9원으로 내렸습니다 - 네이버 프리미엄콘텐츠",
-        "title_orig": "",
-        "source": "네이버 프리미엄콘텐츠",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNb3VYV2V0dzU0NU52Wmx2NEh1c25jRnVaYXUzdXpnNkVjWUljZzU4TEFLVlRKaFh1cTd3X25HSE4wX2YzTnA1LWcxYmdtZ19uSGhBSnEtZkZKVkVyUXJNT1VKNG5FYXJaUURobXFvcHJ0VFduREQzU1JONm81VzQwUkhndFVhSEUwamJRY2hfV2NZSmxVaUFvRmNiaw?oc=5",
-        "published_kst": "01/01 11:42",
-        "risk_score": 18.2,
-        "category": "관세·규제",
-        "symbols": [
-          "035420.KS"
         ]
       },
       {
@@ -351,7 +309,7 @@
         "source": "www.thegazette.com",
         "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPeHZzenE1N08zT0tibzlkRzE0TVd1WWFUMFFSZlhBLVZzdnMweXplUWNTWjhwXzNYNWFjVFB0aW9MVms4TFZMVzdRUVpMbk9XU0VreENKX2hQUVFta3BnemFISlppVlJFQzM1VTIwaGlqTzFtT2lpZ0lEcTRUNUhzdjdKMFZINnc5SDVJczBwYnpHazdaWXNZQl9pcnZHRV9zMnZmNllqREx1TDVWN2N3SzNzU1Z2bkxRck9pbWZvcXhzeTl6aWRyaEtqZmhrMFBMdmI4N3c1ZWthQnBRSEY0RjlObS1EMGpjWXJHTDZfbGUxbFZYSnRFZGhsTUEzMWNQTUdnU2h4VnVFSW8?oc=5",
         "published_kst": "01/01 10:22",
-        "risk_score": 17.5,
+        "risk_score": 14.0,
         "category": "거시·금리",
         "symbols": []
       },
@@ -361,7 +319,7 @@
         "source": "BigGo Finance",
         "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oUXp2V1RHcmFBT2VwMFVYVjRZQTVqaEJFVXJhTUZnOUoxdUU2dDBMTzBmVTg3eExZWF9CUVpJNG1jaXhOSElDSzJkeVlvazNVcU1qTWxRY25YS2VvNHlwZWRmb2F6RmU3MW9uMENsSlFEZU1QTlE?oc=5",
         "published_kst": "12/31 19:35",
-        "risk_score": 17.5,
+        "risk_score": 14.0,
         "category": "거시·금리",
         "symbols": []
       },
@@ -371,11 +329,51 @@
         "source": "TradingView",
         "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTFB5dGpoc0dPQ3dnMTRCclRQbnc5aXhQeGpCSDZPNGdWc1VyU0RtNkNnOXowTEZGYUtidlRyZTM1S0lOdWI2ZVVIWjdmMng0WWE5QVJ3X2hWT1FQa2VVOWlJU0J6Q0RjYzdXdFoyMWpwdzl4UktqMTktMWhRNWVNcnNobkhyd3ZYM1N2QkVfWDA1RGtfUXoya1hSakVzS0lyTXY2YzNTUmpFUm80SUNrZHpUbEhyaU1qQV85MjNVOFVkYTlMY0l3?oc=5",
         "published_kst": "12/31 19:32",
-        "risk_score": 17.5,
+        "risk_score": 14.0,
         "category": "거시·금리",
         "symbols": [
           "ADI"
         ]
+      },
+      {
+        "title_ko": "트럼프, 보호무역주의 움직임으로 캐나다산 자동차 관세 25%에서 35%로 인상 - 로스앤젤레스 타임스",
+        "title_orig": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move - Los Angeles Times",
+        "source": "Los Angeles Times",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSWh3d1RuWW9YZ1FPNGVCMjBTaHkzcUpWclJoWktNcVpFbWNUSEUxRVBJelg2U1RnYUlBUzNJaVZEbmRxaWdCTHVMQ05Xc2hiaEsxdXdKdHFCT3EzdHgzRE9UaXNvUEZSUkpCWUppVE01dzJwN2dvcTJ4aU8yblFFRWw1dUpVT0ZUb3VSdEdZUFBTaXRPZkJHS0RxWE5CMXlVckJWaU9jUS0wdlhZRkEtVWk2NWg0bTFlbXd2UW82dW1LelJZajVEOU5OdldiSzRueFlN?oc=5",
+        "published_kst": "01/02 01:30",
+        "risk_score": 12.0,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "민주당이 먼저 개입하지 않는 한 2027년에는 관세율이 대법원 이전 수준으로 상승할 수 있습니다. - Yahoo Finance",
+        "title_orig": "2027 could see tariff rates rise to pre-Supreme Court levels — unless Democrats intervene first - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxORXpfT3VmZTkzOGhtUXZaeW9CNGVNSUQ0WmgwV1dEYmhweko2TEJWR3pSREpNVW9jLVlUR3RvdmIzOVN3dVlQTkotWnNYX3NGV0FycFBIUzh2MWxIVG9QZzhQaTVXYkFDaDNnemhDcEswbTB0R3N0MUh1RktSd2xuczROYWotRTFGSTVNSFhqelpEdXl4YlVvR1B4dFNGQzMtakZubHRyTjlPX0NNWE9UZ1pPR0NsRXlTMnh6WUR5c2xOYkg3RVFYcnlQTi1rSnp6SHBDU2M5Q0paWEJNZnlyekZUb3J4UQ?oc=5",
+        "published_kst": "01/02 00:52",
+        "risk_score": 12.0,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "트럼프의 계정은 구리 관세가 부과되기 전에 Freeport를 4번 구입했습니다 - 24/7 Wall St.",
+        "title_orig": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff - 24/7 Wall St.",
+        "source": "24/7 Wall St.",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSTdXaVFuN1NmZ212YzdCU0NzQ09DcDQ5dlZFUnA0WTlnZWxSUTFRUElYcjFWUWIyVTgwRzlvY3NFTXFUMnF5YmR3M3dMTWY2VzlBSUdDejNfRW5CU0tjNVY5RW90VzQxM1J0MDc2Y2VXQTNfNnVPX043Wk0zc2hBQTV3UlpUbjVaaDVLaVE3VGJ5eEYwUVEyMk1VYVpPVXhpLUJ4dlF2ejRFdWVh?oc=5",
+        "published_kst": "01/01 22:52",
+        "risk_score": 12.0,
+        "category": "관세·규제",
+        "symbols": []
+      },
+      {
+        "title_ko": "수십억 달러의 관세환급금은 어디로 가는가 - Axios",
+        "title_orig": "Where the tariff refund billions are going - Axios",
+        "source": "Axios",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tQzdPVTl4NC1NOElVN1JQUEM0UWZOajdvelRaN3FNWHluMENTWFY3WnhyckQ4bXE5WktRNS1nbDluQ1dpM0JCV1RSQVBfQ0VBN3ZublNsbGVDZElWcXNvVl9ySHNadzhET1FwN2l1NGw?oc=5",
+        "published_kst": "01/01 20:50",
+        "risk_score": 12.0,
+        "category": "관세·규제",
+        "symbols": []
       }
     ],
     "top_positives": [
@@ -402,12 +400,42 @@
         "symbols": []
       },
       {
+        "title_ko": "AI: 데이터 센터는 연준의 인플레이션 대응을 복잡하게 만듭니다 - Idéal Investisseur",
+        "title_orig": "AI: Data Centers Complicate the Fed's Fight Against Inflation - Idéal Investisseur",
+        "source": "Idéal Investisseur",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNc3g3a2V1UlpQWjduY3RyUUpDbUw4dTM4VUhENnpDZWVqTkQyV0JkX3FzZTgwai1Id2VDR3lveVJrcUhadXpjYzZ6aWpuM216UE10bWxtQlZNcFRPX3RaanU2Mi1ubVBXbWtqMFQxeWVCMnVWaWFLeko5VE5Kdzg0WFJ0bU9GaFkyWDV6YzFzdjIxSEtJSVh0Vi1oSlZJeEpiUEgzakdoend5RXBFZ2ZoZ085LWYwSE0?oc=5",
+        "published_kst": "12/31 20:27",
+        "risk_score": -4.2,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      },
+      {
         "title_ko": "전자제품 수출 급증, AI 칩 추진: AI 및 클라우드의 한 주 - 멕시코 비즈니스 뉴스",
         "title_orig": "Electronics Exports Surge, AI Chip Push: The Week in AI & Cloud - Mexico Business News",
         "source": "Mexico Business News",
         "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPa1FIb29MRElFZE9ZQkFQLXZyTU50OC1MN0xLTmxwTGJtTk4wNEVWaFFxOHpubVpFYmVObmtkYWhQNjkzMkgwRGk4OVhzWEVIdmFOXzRRTVFnMXV5NjdRNXhCWlZfTzY1NGJtSXpoSjRnc21rTS1xNG5ObUY2Ym1qMXVmb29SRG1XMmJqQWVzSERJM2ltblpkYjZFbVhEVVE?oc=5",
         "published_kst": "12/31 03:31",
         "risk_score": -4.0,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      },
+      {
+        "title_ko": "30년물 금리 연속 상승 ... 45년만에 신기록 왜",
+        "title_orig": "",
+        "source": "매일경제",
+        "link": "https://www.mk.co.kr/news/stock/12246675",
+        "published_kst": "12/31 08:55",
+        "risk_score": -2.4,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      },
+      {
+        "title_ko": "원/달러 환율, 달러 강세에 1,333원…미국 FOMC 의사록 주목 - 연합뉴스",
+        "title_orig": "",
+        "source": "연합뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FNlM5dE1mTDJienZRNE9yTE94M0V5OWJ0azczbmdFU3ZaalJtZkhVYVh2dmlydXhkeFRodmMtYWllM2lISFNYQzRSSWR4bzlJb0FTWVI3VDBKZDA?oc=5",
+        "published_kst": "12/30 16:13",
+        "risk_score": -2.4,
         "category": "반도체·AI 실적",
         "symbols": []
       }
