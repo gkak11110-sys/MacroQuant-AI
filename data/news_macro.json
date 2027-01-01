@@ -43,8 +43,8 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-02 02:03 KST",
-    "analyzed_count": 226,
+    "updated_at_kst": "2027-01-02 02:15 KST",
+    "analyzed_count": 223,
     "overall": {
       "score": 100,
       "level": "위험",
@@ -53,7 +53,7 @@
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
       "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
-      "최근 96시간 기사 226건 중 주요 악재 72건, 호재 4건이 감지되었습니다. 핵심 헤드라인: \"트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera\""
+      "최근 96시간 기사 223건 중 주요 악재 68건, 호재 3건이 감지되었습니다. 핵심 헤드라인: \"트럼프, 캐나다 자동차 관세 인상: 무역전쟁이 크게 확대되는 이유 - Al Jazeera\""
     ],
     "categories": {
       "macro": {
@@ -66,10 +66,15 @@
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 6
+        "score": 3
       }
     },
     "ticker_news": {
+      "NVDA": {
+        "score": 7.0,
+        "count": 27,
+        "top_headline": "'NVIDIA Is Rigorous About Consistent Pricing,' Says Elon Musk. NVDA Sank 27% in 2026. Here's What It Means for a 64-Year-Old With $200,000 in NVIDIA - 24/7 Wall St."
+      },
       "AVGO": {
         "score": 0.0,
         "count": 4,
@@ -80,14 +85,9 @@
         "count": 1,
         "top_headline": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP"
       },
-      "NVDA": {
-        "score": 7.0,
-        "count": 27,
-        "top_headline": "Elon Musk Just Delivered Fantastic News for Nvidia Stock Investors"
-      },
       "MU": {
-        "score": -8.0,
-        "count": 16,
+        "score": -16.0,
+        "count": 15,
         "top_headline": "Micron은 AI 수요가 기록적인 매출을 달성하고 2027년 고대역폭 메모리를 매진하면서 2026년에 139% 급증했습니다. - Yahoo Finance"
       },
       "SMCI": {
@@ -131,19 +131,19 @@
         "top_headline": "Intel’s CEO Admitted Cutting-Edge Chips Are “Increasingly Expensive” Which is Why I Can’t Stop Buying ASML"
       },
       "MSFT": {
-        "score": -12.0,
+        "score": 0.0,
         "count": 5,
         "top_headline": "$6K/month teaching Microsoft Excel"
       },
       "SPY": {
-        "score": 1.4,
-        "count": 4,
-        "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down"
+        "score": 0.0,
+        "count": 3,
+        "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down - Yahoo Finance"
       },
       "AAPL": {
         "score": 10.5,
-        "count": 8,
-        "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down"
+        "count": 9,
+        "top_headline": "Apple Stock Is Beating the S&P 500 by 12 Points Since Tim Cook Stepped Down - Yahoo Finance"
       },
       "EQIX": {
         "score": 0.0,
@@ -170,11 +170,6 @@
         "count": 6,
         "top_headline": "AMD Is Now Bigger Than Micron, Which Earns 17 Times as Much - Yahoo Finance"
       },
-      "AMZN": {
-        "score": 0.0,
-        "count": 2,
-        "top_headline": "New US AI and technology laws take effect in 2027 - KarloBag.eu"
-      },
       "TSLA": {
         "score": 0.0,
         "count": 2,
@@ -197,7 +192,7 @@
       },
       "ADI": {
         "score": 77.9,
-        "count": 7,
+        "count": 8,
         "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "META": {
@@ -236,7 +231,7 @@
         "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "360750.KS": {
-        "score": 1.4,
+        "score": 0.0,
         "count": 3,
         "top_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어"
       },
@@ -244,6 +239,11 @@
         "score": 0.0,
         "count": 1,
         "top_headline": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall - Yahoo Finance"
+      },
+      "AMZN": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "빅테크 한해 성적…애플·아마존 선전, 엔비디아 최악 - 연합뉴스"
       },
       "TLT": {
         "score": 29.4,
@@ -262,11 +262,11 @@
       }
     },
     "group_news": {
-      "반도체 코어": 76.9,
+      "반도체 코어": 68.9,
       "AI인프라·전력": 8.0,
       "장비·소부장": 0.0,
-      "빅테크·AI": 38.7,
-      "지수·ETF": 59.3
+      "빅테크·AI": 50.7,
+      "지수·ETF": 57.9
     },
     "top_risks": [
       {
@@ -292,12 +292,12 @@
         ]
       },
       {
-        "title_ko": "인플레이션으로 인해 미국 금리 인상 베팅이 증가함에 따라 주식 폭락, 달러 급등 - AFP.com",
-        "title_orig": "Stocks slump, dollar jumps as inflation boosts US rate hike bets - AFP.com",
-        "source": "AFP.com",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB5UG5aVlJLMmEtNGRNSXFKSVh2R29ZQkxtUGpnM2hhczFFdklNdmRKTVl4SzRHb0lPaDhYMUF2ZXRadGYxYk9aZ0xpbw?oc=5",
-        "published_kst": "01/01 19:32",
-        "risk_score": 33.0,
+        "title_ko": "[뉴욕증시 주간전망] 고용지표·금리 인상·국제유가 주목 - 더페어",
+        "title_orig": "",
+        "source": "더페어",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9pOFJydTJrbVF6bnljTDBrb2M4RHJObnZyUXY5Ry1qNEd3Vmt3eEpHVF8zcUpzVWNHUU9UTk40SFF1TkpadE5rMERtZWIzODE4YmdPbi1ROWZGM3J1YV81ckxjYVktdjF0TmUtbzZKMlXSAXRBVV95cUxOMy1TTXo4a09MeGhJa000RmtIbTBacmdXbnBXOUhmcDJFSGNXMm9NeFdDTWhLUHZHdWZTaVdJM3ZFTkQxcHNDamNsVFV1c1lhdWc3R3dRUEVWd1MtLTBwenJRZEZqakhBNmd3LW1QZXVHNHFrLQ?oc=5",
+        "published_kst": "01/02 00:00",
+        "risk_score": 26.0,
         "category": "거시·금리",
         "symbols": []
       },
@@ -346,6 +346,16 @@
         ]
       },
       {
+        "title_ko": "연준의 금리 인상 이후 다우지수는 1,600포인트 가까이 하락, 월스트리트는 AI 거래, 데이터 센터에 대한 우려 - www.thegazette.com",
+        "title_orig": "Dow down close to 1,600 points after Fed’s interest rate hikes, Wall Street worries about AI trade, data centers - www.thegazette.com",
+        "source": "www.thegazette.com",
+        "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPeHZzenE1N08zT0tibzlkRzE0TVd1WWFUMFFSZlhBLVZzdnMweXplUWNTWjhwXzNYNWFjVFB0aW9MVms4TFZMVzdRUVpMbk9XU0VreENKX2hQUVFta3BnemFISlppVlJFQzM1VTIwaGlqTzFtT2lpZ0lEcTRUNUhzdjdKMFZINnc5SDVJczBwYnpHazdaWXNZQl9pcnZHRV9zMnZmNllqREx1TDVWN2N3SzNzU1Z2bkxRck9pbWZvcXhzeTl6aWRyaEtqZmhrMFBMdmI4N3c1ZWthQnBRSEY0RjlObS1EMGpjWXJHTDZfbGUxbFZYSnRFZGhsTUEzMWNQTUdnU2h4VnVFSW8?oc=5",
+        "published_kst": "01/01 10:22",
+        "risk_score": 17.5,
+        "category": "거시·금리",
+        "symbols": []
+      },
+      {
         "title_ko": "Fed 회의록은 '큰 단계' 금리 인상 가능성을 열어 놓았습니다. 1월 인상 확률 85% - BigGo Finance",
         "title_orig": "Fed Minutes Leave Door Open to a 'Big Step' Rate Hike; January Hike Odds at 85% - BigGo Finance",
         "source": "BigGo Finance",
@@ -366,16 +376,6 @@
         "symbols": [
           "ADI"
         ]
-      },
-      {
-        "title_ko": "트럼프, 보호무역주의 움직임으로 캐나다산 자동차 관세 25%에서 35%로 인상 - 로스앤젤레스 타임스",
-        "title_orig": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move - Los Angeles Times",
-        "source": "Los Angeles Times",
-        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSWh3d1RuWW9YZ1FPNGVCMjBTaHkzcUpWclJoWktNcVpFbWNUSEUxRVBJelg2U1RnYUlBUzNJaVZEbmRxaWdCTHVMQ05Xc2hiaEsxdXdKdHFCT3EzdHgzRE9UaXNvUEZSUkpCWUppVE01dzJwN2dvcTJ4aU8yblFFRWw1dUpVT0ZUb3VSdEdZUFBTaXRPZkJHS0RxWE5CMXlVckJWaU9jUS0wdlhZRkEtVWk2NWg0bTFlbXd2UW82dW1LelJZajVEOU5OdldiSzRueFlN?oc=5",
-        "published_kst": "01/02 01:30",
-        "risk_score": 16.0,
-        "category": "관세·규제",
-        "symbols": []
       }
     ],
     "top_positives": [
@@ -389,18 +389,6 @@
         "category": "반도체·AI 실적",
         "symbols": [
           "MU"
-        ]
-      },
-      {
-        "title_ko": "Microsoft: AI 성과가 나타나기 시작했습니다(등급 업그레이드) - 알파 추구",
-        "title_orig": "Microsoft: The AI Payoff Is Starting To Show (Rating Upgrade) - Seeking Alpha",
-        "source": "Seeking Alpha",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5",
-        "published_kst": "01/01 22:04",
-        "risk_score": -12.0,
-        "category": "반도체·AI 실적",
-        "symbols": [
-          "MSFT"
         ]
       },
       {
