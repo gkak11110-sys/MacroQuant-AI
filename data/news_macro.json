@@ -25,7 +25,7 @@
       "SOX": {
         "val": 9339.9,
         "chg20": -6.62,
-        "unit": "%",
+        "unit": "pt",
         "name": "필라델피아 반도체"
       },
       "T10Y2Y": {
@@ -43,153 +43,389 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 23:16 KST",
-    "analyzed_count": 37,
+    "updated_at_kst": "2027-01-01 23:21 KST",
+    "analyzed_count": 229,
     "overall": {
-      "score": 41,
-      "level": "주의",
-      "color": "#eab308"
+      "score": 100,
+      "level": "위험",
+      "color": "#ef4444"
     },
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
-      "뉴스 레이더 종합 위험도는 41점(주의)으로, 현재 '관세·규제'(41점) 부문의 경계감이 가장 높습니다.",
-      "최근 48시간 기사 37건 중 주요 악재 4건, 호재 0건이 감지되었습니다. 핵심 헤드라인: \"中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루\""
+      "뉴스 레이더 종합 위험도는 100점(위험)으로, 현재 '거시·금리'(100점) 부문의 경계감이 가장 높습니다.",
+      "최근 96시간 기사 229건 중 주요 악재 78건, 호재 5건이 감지되었습니다. 핵심 헤드라인: \"US raises tariff on Canadian autos, intensifying trade war - Reuters\""
     ],
     "categories": {
       "macro": {
         "name": "거시·금리",
-        "score": 40
+        "score": 100
       },
       "policy": {
         "name": "관세·규제",
-        "score": 41
+        "score": 100
       },
       "semi_ai": {
         "name": "반도체·AI 실적",
-        "score": 30
+        "score": 16
       }
     },
     "ticker_news": {
-      "QQQ": {
+      "NVDA": {
+        "score": 7.0,
+        "count": 24,
+        "top_headline": "Predictions 2027: Nvidia Scandal Could Spark a Third Trump Impeachment - The Information"
+      },
+      "MSFT": {
+        "score": -12.0,
+        "count": 6,
+        "top_headline": "Snowflake vs. Microsoft: 45% Data Growth vs. a $457B CapEx Hangover—The “Safe” Giant Might Crack First"
+      },
+      "035420.KS": {
+        "score": 40.0,
+        "count": 3,
+        "top_headline": "구리 15% 관세 발효…모바일 D램 +21%·DDR5 -9.8% - 네이버 프리미엄콘텐츠"
+      },
+      "TSM": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
+        "top_headline": "Trump Warns the Chip Law Could Make a Chinese Invasion of Taiwan “Inevitable.” TSMC Holders Can’t Shrug That Off"
       },
       "MU": {
+        "score": 18.5,
+        "count": 16,
+        "top_headline": "$100,000 In Micron Became $811,000. Hold A Third Year?"
+      },
+      "AMD": {
+        "score": -7.0,
+        "count": 7,
+        "top_headline": "AMD Is Now Bigger Than Micron, Which Earns 17 Times as Much - Yahoo Finance"
+      },
+      "ORCL": {
         "score": 0.0,
-        "count": 11,
-        "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
+        "count": 3,
+        "top_headline": "Oracle (ORCL) Stock May Be 41% Undervalued Despite Fresh AI Chip Financing"
+      },
+      "TSLA": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year - Yahoo Finance"
+      },
+      "CRM": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Salesforce's Sales Sped Up While Its Stock Sank"
+      },
+      "AAPL": {
+        "score": 10.5,
+        "count": 7,
+        "top_headline": "Meet the Unstoppable Vanguard ETF With 44.8% of Its Portfolio Parked in Apple, Nvidia, and Microsoft - The Globe and Mail"
+      },
+      "QQQ": {
+        "score": 15.6,
+        "count": 12,
+        "top_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq"
+      },
+      "GOOGL": {
+        "score": 0.0,
+        "count": 4,
+        "top_headline": "Alphabet Could Make as Many AI Chips as Nvidia Next Year. Here's What That Could Mean for Nvidia Stock in 2027. - Nasdaq"
+      },
+      "ASML": {
+        "score": 0.0,
+        "count": 5,
+        "top_headline": "Forget ASML? Peking University’s New Electron Lithography Teases 4nm Chips For China At 532 Wafers Per Hour - Wccftech"
       },
       "AVGO": {
         "score": 0.0,
-        "count": 1,
-        "top_headline": "President Trump's Portfolio Sells Broadcom Stock and Buys an AI Stock That Could Soar More Than 60% - The Motley Fool"
+        "count": 4,
+        "top_headline": "Forget Google: Broadcom Is the Real Winner if Google’s TPUs Match Nvidia’s Chip Volumes in 2027 - Yahoo Finance"
+      },
+      "SPY": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
+      },
+      "ADI": {
+        "score": 131.9,
+        "count": 10,
+        "top_headline": "Does Apple stock beat the S&P 500 every year for NASDAQ:AAPL by chanceuponatrade - TradingView"
       },
       "005930.KS": {
         "score": 0.0,
-        "count": 8,
-        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+        "count": 1,
+        "top_headline": "노태문 삼성전자 사장, 전자정보통신산업진흥회장 취임 - 경기일보"
+      },
+      "240810.KQ": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "노태문 삼성전자 사장, 전자정보통신산업진흥회장 취임 - 경기일보"
+      },
+      "META": {
+        "score": 4.2,
+        "count": 3,
+        "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
+      },
+      "011070.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
+      },
+      "000150.KS": {
+        "score": 0.0,
+        "count": 2,
+        "top_headline": "애플·메타 웃고 엔비디아·테슬라 울고"
+      },
+      "XLU": {
+        "score": 8.0,
+        "count": 2,
+        "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
+      },
+      "091160.KS": {
+        "score": 8.0,
+        "count": 1,
+        "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
+      },
+      "267260.KS": {
+        "score": 8.0,
+        "count": 2,
+        "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
+      },
+      "298040.KS": {
+        "score": 8.0,
+        "count": 2,
+        "top_headline": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을 - https://www.newscenterkorea.com/"
       },
       "000660.KS": {
         "score": 0.0,
-        "count": 13,
-        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
+        "count": 2,
+        "top_headline": "삼성·SK하이닉스 中 공장 장비 반입 美 승인 해 넘겨 - 매일일보"
       },
       "402340.KS": {
         "score": 0.0,
-        "count": 9,
-        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
-      },
-      "042700.KS": {
-        "score": 0.0,
-        "count": 6,
-        "top_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈"
-      },
-      "AMD": {
-        "score": 0.0,
         "count": 2,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+        "top_headline": "삼성·SK하이닉스 中 공장 장비 반입 美 승인 해 넘겨 - 매일일보"
+      },
+      "069500.KS": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "“코스피 1만 시대 꿈꿨는데”…5100선으로 밀린 코스피, 올해는 웃을까"
+      },
+      "360750.KS": {
+        "score": 0.0,
+        "count": 3,
+        "top_headline": "미국 증시 새해에도 달릴까? S&P500 최대 9000포인트 전망 - 블록미디어"
+      },
+      "MRVL": {
+        "score": 0.0,
+        "count": 1,
+        "top_headline": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall - Yahoo Finance"
       },
       "INTC": {
         "score": 0.0,
         "count": 1,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - Nasdaq"
       },
-      "240810.KQ": {
+      "AMZN": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "[2027 전망] AI 슈퍼사이클의 변곡점⋯삼성전자·SK하이닉스의 질주는 계속될까 - 포커스온경제"
+        "top_headline": "빅테크 한해 성적…애플·아마존 선전, 엔비디아 최악 - 연합뉴스"
       },
-      "NVDA": {
-        "score": 0.0,
+      "TLT": {
+        "score": 29.4,
+        "count": 3,
+        "top_headline": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스"
+      },
+      "133690.KS": {
+        "score": 5.6,
         "count": 1,
-        "top_headline": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout - The Motley Fool"
+        "top_headline": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓ - 연합뉴스"
       },
-      "AAPL": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "Find A Juicy Return From Rangebound Apple Stock With An Iron Condor Strategy - Investor's Business Daily"
-      },
-      "ASML": {
-        "score": 0.0,
+      "GLD": {
+        "score": 4.9,
         "count": 2,
-        "top_headline": "SK하이닉스, ASML서 9.3조원 규모 DUV 노광장비 도입 - 디일렉"
+        "top_headline": "Goldman Sachs says AI data center demand is adding about 0.5 points to US core inflation - Crypto Briefing"
       },
-      "MSFT": {
+      "KLAC": {
         "score": 0.0,
         "count": 1,
-        "top_headline": "Microsoft Stock Lagged in 2026. Is 2027 the Year It Catches Up? - Nasdaq"
+        "top_headline": "Goldman Sachs sees AI spending hitting $1.4 trillion in 2027, data center backlash or not - Yahoo Finance"
       }
     },
     "group_news": {
-      "반도체 코어": 0.0,
-      "지수·ETF": 0.0,
+      "반도체 코어": 150.4,
+      "빅테크·AI": 42.7,
+      "지수·ETF": 57.9,
       "장비·소부장": 0.0,
-      "빅테크·AI": 0.0
+      "AI인프라·전력": 8.0
     },
     "top_risks": [
       {
-        "title_ko": "中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루",
+        "title_ko": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
+        "title_orig": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
+        "source": "Reuters",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+        "published_kst": "01/01 19:10",
+        "risk_score": 38.0,
+        "category": "관세·규제",
+        "symbols": [
+          "ADI"
+        ]
+      },
+      {
+        "title_ko": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates - Motor1.com",
+        "title_orig": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates - Motor1.com",
+        "source": "Motor1.com",
+        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBwV054WHZETjBLcFJfLW90YkotdG5WSVlpRFdRVDBoLThtejBsVUhRaGkwQ3kxUUJVaUVQVHYxc2FueTZEVHNDMnFVQkR0eGU1bkRsN2dELVhLVWJCazhLam0tMzVnLXRIY1FMOA?oc=5",
+        "published_kst": "01/01 16:25",
+        "risk_score": 38.0,
+        "category": "관세·규제",
+        "symbols": [
+          "ADI"
+        ]
+      },
+      {
+        "title_ko": "뉴욕증시, 연말 마지막 거래일 일제히 하락...이란·관세·금리 ‘삼중고’ - M이코노미뉴스",
         "title_orig": "",
-        "source": "더구루",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE81LUNiWUtuNTRKVm92ajFDck5ESHNWT09XSWZkd21yMXJJODhsR19rMnRqMndmbW0wV1dLMzlzMUJfOEtDSGVZSWdvT3VONEhMZkpaYW1XWU9XU21HV19EM3lvWQ?oc=5",
-        "published_kst": "12/31 10:24",
-        "risk_score": 7.7,
+        "source": "M이코노미뉴스",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBURTBwV0RTM1AyWjZldVh2WmNTZENfR1dRSmhBa1BURmNjUE5id2JYX0c1NkZYcjZrRlFwYnhGbGRRcm9wb01WRjA2T3JRRENWNTF6b3VOd2lNbVNpcHAzUlc0Rzg5N1E?oc=5",
+        "published_kst": "01/01 13:33",
+        "risk_score": 28.0,
         "category": "관세·규제",
         "symbols": []
       },
       {
-        "title_ko": "亞 증시, 올해 마지막 날 혼조…美 금리 인상·반도체 규제 부담 - 뉴시스",
+        "title_ko": "경제 헤드라인(12/31): 이란 추가 공습 검토 보도와 미국 구리 관세로 유가·금리가 올랐지만, 원·달러 환율은 1,325.9원으로 내렸습니다 - 네이버 프리미엄콘텐츠",
         "title_orig": "",
-        "source": "뉴시스",
-        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ON3VNZzdKdGR0cWVzNjB3LWNFbkdvWENQX3B1NHZZVHNMRFpsbUl0Q2g0NFhKeEp1bFlrZFBJQm5SRDB3YkdvMVdGRGhMYk5KZVRYbGw4dzI4VE00cWFvTtIBeEFVX3lxTE1QN2Y5NDdGU0dmSkFyeEVwNmliMHFGalN1Ti15cnJKRWVvNy1CVDYtSEFLYXI5M1lIWlkydHNNWTNHX0RzQk5RZVRMQjNBcWtHVG9kdnBkekRnTGx2T09KM2M4YTNmMUoteWZBM0V4SDFqVVRrWnUzeg?oc=5",
-        "published_kst": "12/31 13:06",
-        "risk_score": 7.0,
-        "category": "거시·금리",
-        "symbols": []
+        "source": "네이버 프리미엄콘텐츠",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNb3VYV2V0dzU0NU52Wmx2NEh1c25jRnVaYXUzdXpnNkVjWUljZzU4TEFLVlRKaFh1cTd3X25HSE4wX2YzTnA1LWcxYmdtZ19uSGhBSnEtZkZKVkVyUXJNT1VKNG5FYXJaUURobXFvcHJ0VFduREQzU1JONm81VzQwUkhndFVhSEUwamJRY2hfV2NZSmxVaUFvRmNiaw?oc=5",
+        "published_kst": "01/01 11:42",
+        "risk_score": 26.0,
+        "category": "관세·규제",
+        "symbols": [
+          "035420.KS"
+        ]
       },
       {
-        "title_ko": "Congress Passes Chip Restrictions. Here’s How China Could Respond. - Barron's",
-        "title_orig": "Congress Passes Chip Restrictions. Here’s How China Could Respond. - Barron's",
-        "source": "Barron's",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaFBVTzdQMGt5LTg3RHVKdUVrb1U2RWJVcjRLbTZuNEx5NWV3RWczaUc2TmNnVk1abmd4VnhJRE41ZnREc3hTaG9tNk1YclVEZk5YM3lxU0puSXlyNTBvTUMxTlFDdld0bldfYjhXUjl1WlFYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWo?oc=5",
-        "published_kst": "12/31 19:16",
-        "risk_score": 5.2,
+        "title_ko": "[오늘의 글로벌마켓] 뉴욕증시, 유가 및 국채금리 급등 속 3대지수 하락세 - 오피니언뉴스",
+        "title_orig": "",
+        "source": "오피니언뉴스",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1PTDN6TmVVMi1hWVBOcmdNVVRSQ0w5NHVSYjMta3l3T3hhWkVjeFY0aTA0YlJNYkh5dmJ5STQ4dzMyUGItYWw4aDlHMWJidTU0LUdfU0JaT3I1Y1RaT3ItektJcWJOdktFZTdqUFZId216UQ?oc=5",
+        "published_kst": "01/01 07:08",
+        "risk_score": 21.0,
+        "category": "거시·금리",
+        "symbols": [
+          "TLT"
+        ]
+      },
+      {
+        "title_ko": "이란·관세·금리 삼중고에 산타 없는 뉴욕증시…4거래일 연속 하락 마감 - 전남일보|진일보",
+        "title_orig": "",
+        "source": "전남일보|진일보",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA0SmlLNWJ2UnA4OEppeGhaS1ctS29HNWNLY0xCQ29zcUNIZVQtTi1rYjNob05KQnYxNF84NzhEQ3Bjd0d3TVR5OUdMMmxBcWhLbVNYcDRxeER1emdMYWNGSUFaZC00NTJJTXdibFJZUQ?oc=5",
+        "published_kst": "01/01 08:42",
+        "risk_score": 19.6,
         "category": "관세·규제",
         "symbols": []
       },
       {
-        "title_ko": "뉴욕증시, 반도체 규제·추가 긴축 우려에 하락⋯다우 5만선 붕괴[종합] - 이투데이",
-        "title_orig": "",
-        "source": "이투데이",
-        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Rc2NZNmhxN2NvZ1pfRkZUSUZxODlnbHFYUUwxd0FYbmxlN2E5RDNYOHFhUUZMWkMzUGZad28zVHhENkx6bDl5NW9KWFlrTXRiZTEweQ?oc=5",
-        "published_kst": "12/31 07:20",
-        "risk_score": 4.9,
+        "title_ko": "Dow down close to 1,600 points after Fed’s interest rate hikes, Wall Street worries about AI trade, data centers - www.thegazette.com",
+        "title_orig": "Dow down close to 1,600 points after Fed’s interest rate hikes, Wall Street worries about AI trade, data centers - www.thegazette.com",
+        "source": "www.thegazette.com",
+        "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPeHZzenE1N08zT0tibzlkRzE0TVd1WWFUMFFSZlhBLVZzdnMweXplUWNTWjhwXzNYNWFjVFB0aW9MVms4TFZMVzdRUVpMbk9XU0VreENKX2hQUVFta3BnemFISlppVlJFQzM1VTIwaGlqTzFtT2lpZ0lEcTRUNUhzdjdKMFZINnc5SDVJczBwYnpHazdaWXNZQl9pcnZHRV9zMnZmNllqREx1TDVWN2N3SzNzU1Z2bkxRck9pbWZvcXhzeTl6aWRyaEtqZmhrMFBMdmI4N3c1ZWthQnBRSEY0RjlObS1EMGpjWXJHTDZfbGUxbFZYSnRFZGhsTUEzMWNQTUdnU2h4VnVFSW8?oc=5",
+        "published_kst": "01/01 10:22",
+        "risk_score": 17.5,
         "category": "거시·금리",
+        "symbols": []
+      },
+      {
+        "title_ko": "Fed Minutes Leave Door Open to a 'Big Step' Rate Hike; January Hike Odds at 85% - BigGo Finance",
+        "title_orig": "Fed Minutes Leave Door Open to a 'Big Step' Rate Hike; January Hike Odds at 85% - BigGo Finance",
+        "source": "BigGo Finance",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oUXp2V1RHcmFBT2VwMFVYVjRZQTVqaEJFVXJhTUZnOUoxdUU2dDBMTzBmVTg3eExZWF9CUVpJNG1jaXhOSElDSzJkeVlvazNVcU1qTWxRY25YS2VvNHlwZWRmb2F6RmU3MW9uMENsSlFEZU1QTlE?oc=5",
+        "published_kst": "12/31 19:35",
+        "risk_score": 17.5,
+        "category": "거시·금리",
+        "symbols": []
+      },
+      {
+        "title_ko": "Fed Minutes Reveal 3 Possible Rate Hikes in 2027 as Bitcoin Tops $51K - TradingView",
+        "title_orig": "Fed Minutes Reveal 3 Possible Rate Hikes in 2027 as Bitcoin Tops $51K - TradingView",
+        "source": "TradingView",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTFB5dGpoc0dPQ3dnMTRCclRQbnc5aXhQeGpCSDZPNGdWc1VyU0RtNkNnOXowTEZGYUtidlRyZTM1S0lOdWI2ZVVIWjdmMng0WWE5QVJ3X2hWT1FQa2VVOWlJU0J6Q0RjYzdXdFoyMWpwdzl4UktqMTktMWhRNWVNcnNobkhyd3ZYM1N2QkVfWDA1RGtfUXoya1hSakVzS0lyTXY2YzNTUmpFUm80SUNrZHpUbEhyaU1qQV85MjNVOFVkYTlMY0l3?oc=5",
+        "published_kst": "12/31 19:32",
+        "risk_score": 17.5,
+        "category": "거시·금리",
+        "symbols": [
+          "ADI"
+        ]
+      },
+      {
+        "title_ko": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff - 24/7 Wall St.",
+        "title_orig": "Trump’s Accounts Bought Freeport 4 Times Before the Copper Tariff - 24/7 Wall St.",
+        "source": "24/7 Wall St.",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSTdXaVFuN1NmZ212YzdCU0NzQ09DcDQ5dlZFUnA0WTlnZWxSUTFRUElYcjFWUWIyVTgwRzlvY3NFTXFUMnF5YmR3M3dMTWY2VzlBSUdDejNfRW5CU0tjNVY5RW90VzQxM1J0MDc2Y2VXQTNfNnVPX043Wk0zc2hBQTV3UlpUbjVaaDVLaVE3VGJ5eEYwUVEyMk1VYVpPVXhpLUJ4dlF2ejRFdWVh?oc=5",
+        "published_kst": "01/01 22:52",
+        "risk_score": 16.0,
+        "category": "관세·규제",
         "symbols": []
       }
     ],
-    "top_positives": []
+    "top_positives": [
+      {
+        "title_ko": "Microsoft: The AI Payoff Is Starting To Show (Rating Upgrade) - Seeking Alpha",
+        "title_orig": "Microsoft: The AI Payoff Is Starting To Show (Rating Upgrade) - Seeking Alpha",
+        "source": "Seeking Alpha",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5",
+        "published_kst": "01/01 22:04",
+        "risk_score": -12.0,
+        "category": "반도체·AI 실적",
+        "symbols": [
+          "MSFT"
+        ]
+      },
+      {
+        "title_ko": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%—Retail Bought the Wrong Side of the Data Center",
+        "title_orig": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%—Retail Bought the Wrong Side of the Data Center",
+        "source": "Yahoo Finance",
+        "link": "https://247wallst.com/investing/2027/01/01/one-stock-surged-464-on-ai-memory-while-coreweave-bled-28-retail-bought-the-wrong-side-of-the-data-center/?.tsrc=rss",
+        "published_kst": "01/01 22:59",
+        "risk_score": -10.0,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      },
+      {
+        "title_ko": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged? - Yahoo Finance",
+        "title_orig": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged? - Yahoo Finance",
+        "source": "Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNjdzSGZ3RWZ6anhNeDl2SU5RaXlwSllOSXRsUWhPcmpyenRZeVY0MkRNaFJRM0lDbWZpWEV2Ym9oQlpiWWZhajRwalJyYktrLWtXVHRFOW13UVo5MDUySUE3U2dIMkIzemh5anlvSzFhbGFIYVduOEQya1ZRRUYyTFZLaDYyVjk4azAzYk5oWmNPdGsxa1ZUSktuZlFtbE9DZUFZSzJ3?oc=5",
+        "published_kst": "01/01 06:07",
+        "risk_score": -7.0,
+        "category": "반도체·AI 실적",
+        "symbols": [
+          "AMD"
+        ]
+      },
+      {
+        "title_ko": "美 증시 4년 연속 상승…2027년 ‘AI 거품론’ 시험대 - 경북매일",
+        "title_orig": "",
+        "source": "경북매일",
+        "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aOUN5R3RZSTZ2QjZlOEE5VVVxR1RQY0lYdmJmNHdNLUVUdElIZjg3X1pjRnJ2Vy14dzIxck4xRFUyWlhlYW9DWU9xb29TSWUtOHhhWVRvczJxQQ?oc=5",
+        "published_kst": "01/01 07:09",
+        "risk_score": -4.2,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      },
+      {
+        "title_ko": "Electronics Exports Surge, AI Chip Push: The Week in AI & Cloud - Mexico Business News",
+        "title_orig": "Electronics Exports Surge, AI Chip Push: The Week in AI & Cloud - Mexico Business News",
+        "source": "Mexico Business News",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPa1FIb29MRElFZE9ZQkFQLXZyTU50OC1MN0xLTmxwTGJtTk4wNEVWaFFxOHpubVpFYmVObmtkYWhQNjkzMkgwRGk4OVhzWEVIdmFOXzRRTVFnMXV5NjdRNXhCWlZfTzY1NGJtSXpoSjRnc21rTS1xNG5ObUY2Ym1qMXVmb29SRG1XMmJqQWVzSERJM2ltblpkYjZFbVhEVVE?oc=5",
+        "published_kst": "12/31 03:31",
+        "risk_score": -4.0,
+        "category": "반도체·AI 실적",
+        "symbols": []
+      }
+    ]
   },
   "events": [
     {
