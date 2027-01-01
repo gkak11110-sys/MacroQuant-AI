@@ -43,7 +43,7 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 22:27 KST",
+    "updated_at_kst": "2027-01-01 22:39 KST",
     "analyzed_count": 44,
     "overall": {
       "score": 41,
@@ -70,11 +70,6 @@
       }
     },
     "ticker_news": {
-      "META": {
-        "score": 0.0,
-        "count": 1,
-        "top_headline": "META_TITLE_QUOTE - Yahoo Finance"
-      },
       "QQQ": {
         "score": 0.0,
         "count": 4,
@@ -113,12 +108,12 @@
       "AMD": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail"
       },
       "INTC": {
         "score": 0.0,
         "count": 1,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail"
       },
       "240810.KQ": {
         "score": 0.0,
@@ -162,10 +157,10 @@
       }
     },
     "group_news": {
-      "빅테크·AI": 0.0,
       "지수·ETF": 0.0,
       "반도체 코어": 0.0,
-      "장비·소부장": 0.0
+      "장비·소부장": 0.0,
+      "빅테크·AI": 0.0
     },
     "top_risks": [
       {

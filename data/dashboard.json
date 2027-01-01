@@ -1,12 +1,18 @@
 {
-  "updated_at_kst": "2027-01-01 22:28 KST",
+  "updated_at_kst": "2027-01-01 22:40 KST",
   "stock_count": 94,
   "cv_avg_hit_rate": {
-    "short": 49.7,
+    "day1": 51.0,
+    "short": 49.6,
     "mid": 49.7,
     "long": 56.0
   },
   "live_ledger": {
+    "day1": {
+      "graded_count": 0,
+      "live_hit_rate": null,
+      "live_mae_pct": null
+    },
     "short": {
       "graded_count": 0,
       "live_hit_rate": null,
@@ -33,6 +39,36 @@
       "chg_1d": -0.85,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.25,
+          "bear_ret_pct": -0.93,
+          "bull_ret_pct": 1.46,
+          "up_prob": 55.6,
+          "cv_hit_rate": 48.1,
+          "cv_mae_pct": 0.72,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.02
+            }
+          ],
+          "final_up_prob": 55.6,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 725.22,
+          "target_bear": 716.68,
+          "target_bull": 733.97
+        },
         "short": {
           "base_ret_pct": 1.31,
           "bear_ret_pct": -1.72,
@@ -134,6 +170,36 @@
       "chg_1d": -1.06,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.09,
+          "bear_ret_pct": -2.04,
+          "bull_ret_pct": 1.5,
+          "up_prob": 48.3,
+          "cv_hit_rate": 53.0,
+          "cv_mae_pct": 1.01,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.04
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 48.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq",
+          "target_base": 661.92,
+          "target_bear": 649.0,
+          "target_bull": 672.46
+        },
         "short": {
           "base_ret_pct": 0.12,
           "bear_ret_pct": -4.38,
@@ -235,6 +301,36 @@
       "chg_1d": -1.56,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.26,
+          "bear_ret_pct": -3.65,
+          "bull_ret_pct": 4.97,
+          "up_prob": 52.2,
+          "cv_hit_rate": 50.7,
+          "cv_mae_pct": 2.08,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.09
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.08
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.05
+            }
+          ],
+          "final_up_prob": 52.2,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 136.02,
+          "target_bear": 130.72,
+          "target_bull": 142.41
+        },
         "short": {
           "base_ret_pct": 0.51,
           "bear_ret_pct": -9.15,
@@ -336,6 +432,36 @@
       "chg_1d": -1.4,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.49,
+          "bear_ret_pct": -3.28,
+          "bull_ret_pct": 4.23,
+          "up_prob": 54.6,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 1.9,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.45
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.3
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.02
+            }
+          ],
+          "final_up_prob": 54.6,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 433.15,
+          "target_bear": 416.9,
+          "target_bull": 449.27
+        },
         "short": {
           "base_ret_pct": -0.09,
           "bear_ret_pct": -9.23,
@@ -437,6 +563,36 @@
       "chg_1d": -0.96,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.02,
+          "bear_ret_pct": -1.02,
+          "bull_ret_pct": 1.09,
+          "up_prob": 50.4,
+          "cv_hit_rate": 49.7,
+          "cv_mae_pct": 1.0,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.03
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.01
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 50.4,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 259.99,
+          "target_bear": 257.29,
+          "target_bull": 262.77
+        },
         "short": {
           "base_ret_pct": 0.61,
           "bear_ret_pct": -1.49,
@@ -538,6 +694,36 @@
       "chg_1d": -1.37,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.83,
+          "bear_ret_pct": -1.73,
+          "bull_ret_pct": 3.35,
+          "up_prob": 61.9,
+          "cv_hit_rate": 53.0,
+          "cv_mae_pct": 1.28,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.05
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.05
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.02
+            }
+          ],
+          "final_up_prob": 61.9,
+          "signal": "강세 우위",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 164.34,
+          "target_bear": 160.17,
+          "target_bull": 168.45
+        },
         "short": {
           "base_ret_pct": 1.9,
           "bear_ret_pct": -4.33,
@@ -601,10 +787,10 @@
         "long": {
           "base_ret_pct": 0.8,
           "bear_ret_pct": -13.19,
-          "bull_ret_pct": 32.48,
+          "bull_ret_pct": 32.32,
           "up_prob": 51.5,
-          "cv_hit_rate": 63.2,
-          "cv_mae_pct": 10.26,
+          "cv_hit_rate": 63.5,
+          "cv_mae_pct": 10.25,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -626,7 +812,7 @@
           "news_headline": "",
           "target_base": 164.29,
           "target_bear": 141.49,
-          "target_bull": 215.93
+          "target_bull": 215.67
         }
       }
     },
@@ -639,6 +825,36 @@
       "chg_1d": -0.88,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.0,
+          "bear_ret_pct": -1.0,
+          "bull_ret_pct": 0.99,
+          "up_prob": 50.0,
+          "cv_hit_rate": 51.1,
+          "cv_mae_pct": 0.78,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.04
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.01
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.01
+            }
+          ],
+          "final_up_prob": 50.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 42.62,
+          "target_bear": 42.19,
+          "target_bull": 43.04
+        },
         "short": {
           "base_ret_pct": -0.1,
           "bear_ret_pct": -2.27,
@@ -740,6 +956,36 @@
       "chg_1d": -1.74,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.18,
+          "bear_ret_pct": -0.34,
+          "bull_ret_pct": 0.76,
+          "up_prob": 54.1,
+          "cv_hit_rate": 50.3,
+          "cv_mae_pct": 0.57,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.16
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.06
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.01
+            }
+          ],
+          "final_up_prob": 54.1,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "美국채금리 상승·AI 규제 우려에 산타랠리 흔들…나스닥 0.6%↓ - Korean Journal Houston",
+          "target_base": 77.93,
+          "target_bear": 77.53,
+          "target_bull": 78.38
+        },
         "short": {
           "base_ret_pct": 0.37,
           "bear_ret_pct": -0.7,
@@ -841,6 +1087,36 @@
       "chg_1d": 1.44,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.18,
+          "bear_ret_pct": -2.34,
+          "bull_ret_pct": 2.09,
+          "up_prob": 46.1,
+          "cv_hit_rate": 52.4,
+          "cv_mae_pct": 1.15,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.17
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.04
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.03
+            }
+          ],
+          "final_up_prob": 46.1,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Deutsche Bank 2027 Outlook: Gold Seen at $4,500, Copper Targeting $14,500, With Power Infrastructure as the Core Investment Theme - BigGo Finance",
+          "target_base": 326.29,
+          "target_bear": 319.23,
+          "target_bull": 333.71
+        },
         "short": {
           "base_ret_pct": -0.5,
           "bear_ret_pct": -5.39,
@@ -942,6 +1218,36 @@
       "chg_1d": -1.72,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.03,
+          "bear_ret_pct": -3.31,
+          "bull_ret_pct": 4.09,
+          "up_prob": 49.6,
+          "cv_hit_rate": 49.0,
+          "cv_mae_pct": 1.97,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.21
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.11
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.1
+            }
+          ],
+          "final_up_prob": 49.6,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 79696.0,
+          "target_bear": 77081.0,
+          "target_bull": 82981.0
+        },
         "short": {
           "base_ret_pct": -0.21,
           "bear_ret_pct": -7.55,
@@ -1043,6 +1349,36 @@
       "chg_1d": 2.65,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.07,
+          "bear_ret_pct": -4.83,
+          "bull_ret_pct": 3.25,
+          "up_prob": 49.2,
+          "cv_hit_rate": 54.1,
+          "cv_mae_pct": 2.02,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.41
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.23
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.23
+            }
+          ],
+          "final_up_prob": 49.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 12586.0,
+          "target_bear": 11987.0,
+          "target_bull": 13004.0
+        },
         "short": {
           "base_ret_pct": -0.11,
           "bear_ret_pct": -8.88,
@@ -1074,9 +1410,9 @@
           "target_bull": 13478.0
         },
         "mid": {
-          "base_ret_pct": -3.61,
-          "bear_ret_pct": -25.12,
-          "bull_ret_pct": 10.34,
+          "base_ret_pct": -3.64,
+          "bear_ret_pct": -25.14,
+          "bull_ret_pct": 10.32,
           "up_prob": 41.2,
           "cv_hit_rate": 50.9,
           "cv_mae_pct": 8.74,
@@ -1099,17 +1435,17 @@
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 12140.0,
-          "target_bear": 9431.0,
-          "target_bull": 13897.0
+          "target_base": 12137.0,
+          "target_bear": 9429.0,
+          "target_bull": 13895.0
         },
         "long": {
-          "base_ret_pct": -10.06,
-          "bear_ret_pct": -48.37,
-          "bull_ret_pct": 21.73,
-          "up_prob": 36.1,
-          "cv_hit_rate": 52.0,
-          "cv_mae_pct": 14.73,
+          "base_ret_pct": -10.0,
+          "bear_ret_pct": -47.98,
+          "bull_ret_pct": 21.83,
+          "up_prob": 36.2,
+          "cv_hit_rate": 51.5,
+          "cv_mae_pct": 14.77,
           "drivers": [
             {
               "name": "기술·추세",
@@ -1124,14 +1460,14 @@
               "impact_pct": -0.91
             }
           ],
-          "final_up_prob": 36.1,
+          "final_up_prob": 36.2,
           "signal": "하락 경계",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 11328.0,
-          "target_bear": 6503.0,
-          "target_bull": 15332.0
+          "target_base": 11336.0,
+          "target_bear": 6552.0,
+          "target_bull": 15344.0
         }
       }
     },
@@ -1144,6 +1480,36 @@
       "chg_1d": -0.77,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.3,
+          "bear_ret_pct": -4.88,
+          "bull_ret_pct": 5.01,
+          "up_prob": 47.0,
+          "cv_hit_rate": 48.0,
+          "cv_mae_pct": 2.71,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.32
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.3
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.26
+            }
+          ],
+          "final_up_prob": 47.0,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 87013.0,
+          "target_bear": 83016.0,
+          "target_bull": 91647.0
+        },
         "short": {
           "base_ret_pct": 0.11,
           "bear_ret_pct": -10.51,
@@ -1245,6 +1611,36 @@
       "chg_1d": -0.5,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.65,
+          "bear_ret_pct": -3.24,
+          "bull_ret_pct": 4.45,
+          "up_prob": 56.8,
+          "cv_hit_rate": 51.4,
+          "cv_mae_pct": 1.94,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.29
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.23
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.11
+            }
+          ],
+          "final_up_prob": 56.8,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 33919.0,
+          "target_bear": 32608.0,
+          "target_bull": 35200.0
+        },
         "short": {
           "base_ret_pct": 0.6,
           "bear_ret_pct": -8.21,
@@ -1308,10 +1704,10 @@
         "long": {
           "base_ret_pct": 1.45,
           "bear_ret_pct": -32.94,
-          "bull_ret_pct": 60.91,
+          "bull_ret_pct": 60.59,
           "up_prob": 52.0,
-          "cv_hit_rate": 62.9,
-          "cv_mae_pct": 19.8,
+          "cv_hit_rate": 63.2,
+          "cv_mae_pct": 19.81,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -1333,7 +1729,7 @@
           "news_headline": "",
           "target_base": 34189.0,
           "target_bear": 22599.0,
-          "target_bull": 54227.0
+          "target_bull": 54119.0
         }
       }
     },
@@ -1346,11 +1742,41 @@
       "chg_1d": -0.06,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.04,
+          "bear_ret_pct": -1.13,
+          "bull_ret_pct": 0.92,
+          "up_prob": 49.1,
+          "cv_hit_rate": 55.5,
+          "cv_mae_pct": 0.72,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.07
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.04
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.03
+            }
+          ],
+          "final_up_prob": 49.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 24500.0,
+          "target_bear": 24233.0,
+          "target_bull": 24735.0
+        },
         "short": {
-          "base_ret_pct": 0.24,
-          "bear_ret_pct": -2.3,
-          "bull_ret_pct": 2.43,
-          "up_prob": 53.6,
+          "base_ret_pct": 0.29,
+          "bear_ret_pct": -2.24,
+          "bull_ret_pct": 2.49,
+          "up_prob": 54.4,
           "cv_hit_rate": 54.9,
           "cv_mae_pct": 1.59,
           "drivers": [
@@ -1367,20 +1793,20 @@
               "impact_pct": -0.05
             }
           ],
-          "final_up_prob": 53.6,
+          "final_up_prob": 54.4,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 24569.0,
-          "target_bear": 23946.0,
-          "target_bull": 25106.0
+          "target_base": 24581.0,
+          "target_bear": 23961.0,
+          "target_bull": 25120.0
         },
         "mid": {
-          "base_ret_pct": 2.68,
-          "bear_ret_pct": -3.38,
-          "bull_ret_pct": 7.39,
-          "up_prob": 69.1,
+          "base_ret_pct": 2.66,
+          "bear_ret_pct": -3.4,
+          "bull_ret_pct": 7.38,
+          "up_prob": 69.0,
           "cv_hit_rate": 58.2,
           "cv_mae_pct": 3.39,
           "drivers": [
@@ -1397,14 +1823,14 @@
               "impact_pct": 0.17
             }
           ],
-          "final_up_prob": 69.1,
+          "final_up_prob": 69.0,
           "signal": "강세 우위",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 25167.0,
-          "target_bear": 23682.0,
-          "target_bull": 26321.0
+          "target_base": 25162.0,
+          "target_bear": 23677.0,
+          "target_bull": 26319.0
         },
         "long": {
           "base_ret_pct": 8.0,
@@ -1447,6 +1873,36 @@
       "chg_1d": 0.07,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.04,
+          "bear_ret_pct": -1.42,
+          "bull_ret_pct": 1.49,
+          "up_prob": 51.0,
+          "cv_hit_rate": 52.9,
+          "cv_mae_pct": 0.97,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.16
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.14
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 51.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "美국채금리 상승·AI 규제 우려에 산타랠리 흔들…나스닥 0.6%↓ - Korean Journal Houston",
+          "target_base": 164626.0,
+          "target_bear": 162223.0,
+          "target_bull": 167012.0
+        },
         "short": {
           "base_ret_pct": 0.74,
           "bear_ret_pct": -2.72,
@@ -1548,6 +2004,36 @@
       "chg_1d": -1.05,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.22,
+          "bear_ret_pct": -2.82,
+          "bull_ret_pct": 1.91,
+          "up_prob": 46.8,
+          "cv_hit_rate": 47.4,
+          "cv_mae_pct": 1.3,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.13
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.01
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 46.8,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Microsoft Stock Lagged in 2026. Is 2027 the Year It Catches Up? - Nasdaq",
+          "target_base": 456.3,
+          "target_bear": 444.41,
+          "target_bull": 466.04
+        },
         "short": {
           "base_ret_pct": -0.41,
           "bear_ret_pct": -7.02,
@@ -1649,6 +2135,36 @@
       "chg_1d": -0.78,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.14,
+          "bear_ret_pct": -1.25,
+          "bull_ret_pct": 1.08,
+          "up_prob": 47.0,
+          "cv_hit_rate": 54.2,
+          "cv_mae_pct": 1.21,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.11
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.02
+            }
+          ],
+          "final_up_prob": 47.0,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Find A Juicy Return From Rangebound Apple Stock With An Iron Condor Strategy - Investor's Business Daily",
+          "target_base": 336.86,
+          "target_bear": 333.11,
+          "target_bull": 340.97
+        },
         "short": {
           "base_ret_pct": 0.62,
           "bear_ret_pct": -2.49,
@@ -1750,6 +2266,36 @@
       "chg_1d": -0.28,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.04,
+          "bear_ret_pct": -1.65,
+          "bull_ret_pct": 1.81,
+          "up_prob": 50.7,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 1.53,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.22
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.08
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.03
+            }
+          ],
+          "final_up_prob": 50.7,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 281.36,
+          "target_bear": 276.61,
+          "target_bull": 286.34
+        },
         "short": {
           "base_ret_pct": 0.51,
           "bear_ret_pct": -3.88,
@@ -1783,10 +2329,10 @@
         "mid": {
           "base_ret_pct": -0.25,
           "bear_ret_pct": -10.21,
-          "bull_ret_pct": 11.66,
+          "bull_ret_pct": 11.63,
           "up_prob": 49.0,
-          "cv_hit_rate": 49.2,
-          "cv_mae_pct": 8.54,
+          "cv_hit_rate": 49.4,
+          "cv_mae_pct": 8.52,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -1808,15 +2354,15 @@
           "news_headline": "",
           "target_base": 280.55,
           "target_bear": 252.53,
-          "target_bull": 314.04
+          "target_bull": 313.96
         },
         "long": {
           "base_ret_pct": 1.4,
-          "bear_ret_pct": -10.03,
-          "bull_ret_pct": 31.2,
+          "bear_ret_pct": -10.23,
+          "bull_ret_pct": 31.15,
           "up_prob": 53.2,
-          "cv_hit_rate": 55.6,
-          "cv_mae_pct": 18.09,
+          "cv_hit_rate": 55.8,
+          "cv_mae_pct": 18.06,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -1837,8 +2383,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 285.19,
-          "target_bear": 253.04,
-          "target_bull": 369.0
+          "target_bear": 252.48,
+          "target_bull": 368.86
         }
       }
     },
@@ -1851,6 +2397,36 @@
       "chg_1d": -0.67,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.05,
+          "bear_ret_pct": -1.41,
+          "bull_ret_pct": 1.27,
+          "up_prob": 48.8,
+          "cv_hit_rate": 54.2,
+          "cv_mae_pct": 1.55,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.33
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.3
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.08
+            }
+          ],
+          "final_up_prob": 48.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 269.88,
+          "target_bear": 266.21,
+          "target_bull": 273.45
+        },
         "short": {
           "base_ret_pct": 0.41,
           "bear_ret_pct": -2.64,
@@ -1952,6 +2528,36 @@
       "chg_1d": -0.29,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.09,
+          "bear_ret_pct": -2.24,
+          "bull_ret_pct": 2.05,
+          "up_prob": 51.2,
+          "cv_hit_rate": 50.7,
+          "cv_mae_pct": 1.79,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.55
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.39
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.25
+            }
+          ],
+          "final_up_prob": 51.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 703.76,
+          "target_bear": 687.38,
+          "target_bull": 717.54
+        },
         "short": {
           "base_ret_pct": 1.21,
           "bear_ret_pct": -5.32,
@@ -1977,7 +2583,7 @@
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "META_TITLE_QUOTE - Yahoo Finance",
+          "news_headline": "",
           "target_base": 711.64,
           "target_bear": 665.72,
           "target_bull": 750.52
@@ -2007,7 +2613,7 @@
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "META_TITLE_QUOTE - Yahoo Finance",
+          "news_headline": "",
           "target_base": 715.51,
           "target_bear": 593.58,
           "target_bull": 796.22
@@ -2037,7 +2643,7 @@
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "META_TITLE_QUOTE - Yahoo Finance",
+          "news_headline": "",
           "target_base": 741.03,
           "target_bear": 564.4,
           "target_bull": 826.18
@@ -2053,6 +2659,36 @@
       "chg_1d": 0.63,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.53,
+          "bear_ret_pct": -2.35,
+          "bull_ret_pct": 3.71,
+          "up_prob": 55.6,
+          "cv_hit_rate": 51.9,
+          "cv_mae_pct": 2.69,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.69
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.51
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.03
+            }
+          ],
+          "final_up_prob": 55.6,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 392.06,
+          "target_bear": 380.83,
+          "target_bull": 404.46
+        },
         "short": {
           "base_ret_pct": 2.88,
           "bear_ret_pct": -3.05,
@@ -2154,6 +2790,36 @@
       "chg_1d": -1.12,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.23,
+          "bear_ret_pct": -2.29,
+          "bull_ret_pct": 2.66,
+          "up_prob": 53.0,
+          "cv_hit_rate": 51.5,
+          "cv_mae_pct": 2.91,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.38
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.25
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 53.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 211.02,
+          "target_bear": 205.72,
+          "target_bull": 216.14
+        },
         "short": {
           "base_ret_pct": 2.0,
           "bear_ret_pct": -4.46,
@@ -2255,13 +2921,43 @@
       "chg_1d": -2.1,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.41,
+          "bear_ret_pct": -7.1,
+          "bull_ret_pct": 4.4,
+          "up_prob": 46.5,
+          "cv_hit_rate": 46.6,
+          "cv_mae_pct": 2.66,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.23
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.09
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.09
+            }
+          ],
+          "final_up_prob": 46.5,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 110.58,
+          "target_bear": 103.16,
+          "target_bull": 115.93
+        },
         "short": {
-          "base_ret_pct": -1.08,
-          "bear_ret_pct": -18.41,
+          "base_ret_pct": -1.0,
+          "bear_ret_pct": -18.38,
           "bull_ret_pct": 7.56,
-          "up_prob": 45.9,
+          "up_prob": 46.2,
           "cv_hit_rate": 44.8,
-          "cv_mae_pct": 6.66,
+          "cv_mae_pct": 6.67,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -2276,13 +2972,13 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 45.9,
+          "final_up_prob": 46.2,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 109.84,
-          "target_bear": 90.6,
+          "target_base": 109.93,
+          "target_bear": 90.63,
           "target_bull": 119.43
         },
         "mid": {
@@ -2356,6 +3052,36 @@
       "chg_1d": -0.27,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.31,
+          "bear_ret_pct": -2.45,
+          "bull_ret_pct": 1.48,
+          "up_prob": 44.6,
+          "cv_hit_rate": 47.8,
+          "cv_mae_pct": 1.86,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.3
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.11
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.1
+            }
+          ],
+          "final_up_prob": 44.6,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 152.06,
+          "target_bear": 148.79,
+          "target_bull": 154.79
+        },
         "short": {
           "base_ret_pct": 0.37,
           "bear_ret_pct": -5.89,
@@ -2457,6 +3183,36 @@
       "chg_1d": 0.75,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.13,
+          "bear_ret_pct": -3.53,
+          "bull_ret_pct": 2.01,
+          "up_prob": 48.3,
+          "cv_hit_rate": 48.7,
+          "cv_mae_pct": 2.32,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.23
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.17
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.05
+            }
+          ],
+          "final_up_prob": 48.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 81.52,
+          "target_bear": 78.75,
+          "target_bull": 83.27
+        },
         "short": {
           "base_ret_pct": -0.09,
           "bear_ret_pct": -10.24,
@@ -2558,6 +3314,36 @@
       "chg_1d": 0.1,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.06,
+          "bear_ret_pct": -2.01,
+          "bull_ret_pct": 1.51,
+          "up_prob": 51.0,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 1.59,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.2
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.17
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.03
+            }
+          ],
+          "final_up_prob": 51.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 62.38,
+          "target_bear": 61.09,
+          "target_bull": 63.28
+        },
         "short": {
           "base_ret_pct": 0.69,
           "bear_ret_pct": -5.68,
@@ -2659,6 +3445,36 @@
       "chg_1d": -2.23,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.38,
+          "bear_ret_pct": -3.84,
+          "bull_ret_pct": 2.73,
+          "up_prob": 45.5,
+          "cv_hit_rate": 54.6,
+          "cv_mae_pct": 1.59,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.15
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.13
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.02
+            }
+          ],
+          "final_up_prob": 45.5,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 278.16,
+          "target_bear": 268.5,
+          "target_bull": 286.84
+        },
         "short": {
           "base_ret_pct": -0.71,
           "bear_ret_pct": -9.99,
@@ -2760,6 +3576,36 @@
       "chg_1d": -1.33,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.11,
+          "bear_ret_pct": -4.36,
+          "bull_ret_pct": 3.54,
+          "up_prob": 50.8,
+          "cv_hit_rate": 48.0,
+          "cv_mae_pct": 2.15,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.36
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.28
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.07
+            }
+          ],
+          "final_up_prob": 50.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout - The Motley Fool",
+          "target_base": 135.0,
+          "target_bear": 128.97,
+          "target_bull": 139.62
+        },
         "short": {
           "base_ret_pct": 1.08,
           "bear_ret_pct": -10.72,
@@ -2861,6 +3707,36 @@
       "chg_1d": -1.41,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.01,
+          "bear_ret_pct": -5.5,
+          "bull_ret_pct": 5.84,
+          "up_prob": 50.1,
+          "cv_hit_rate": 51.7,
+          "cv_mae_pct": 3.01,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.25
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.1
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.09
+            }
+          ],
+          "final_up_prob": 50.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
+          "target_base": 466.42,
+          "target_bear": 440.72,
+          "target_bull": 493.61
+        },
         "short": {
           "base_ret_pct": 0.18,
           "bear_ret_pct": -13.9,
@@ -2886,7 +3762,7 @@
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 467.21,
           "target_bear": 401.54,
           "target_bull": 547.29
@@ -2916,7 +3792,7 @@
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 453.17,
           "target_bear": 317.92,
           "target_bull": 658.79
@@ -2946,7 +3822,7 @@
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 462.08,
           "target_bear": 278.84,
           "target_bull": 771.0
@@ -2962,6 +3838,36 @@
       "chg_1d": -1.74,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.06,
+          "bear_ret_pct": -3.99,
+          "bull_ret_pct": 3.69,
+          "up_prob": 50.6,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 2.32,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.16
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.07
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.06
+            }
+          ],
+          "final_up_prob": 50.6,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "President Trump's Portfolio Sells Broadcom Stock and Buys an AI Stock That Could Soar More Than 60% - The Motley Fool",
+          "target_base": 387.08,
+          "target_bear": 371.41,
+          "target_bull": 401.12
+        },
         "short": {
           "base_ret_pct": 2.75,
           "bear_ret_pct": -8.21,
@@ -3063,6 +3969,36 @@
       "chg_1d": -0.67,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.38,
+          "bear_ret_pct": -2.72,
+          "bull_ret_pct": 3.44,
+          "up_prob": 54.2,
+          "cv_hit_rate": 52.6,
+          "cv_mae_pct": 2.01,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.2
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.09
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.03
+            }
+          ],
+          "final_up_prob": 54.2,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 340.38,
+          "target_bear": 329.87,
+          "target_bull": 350.75
+        },
         "short": {
           "base_ret_pct": 2.17,
           "bear_ret_pct": -5.42,
@@ -3098,8 +4034,8 @@
           "bear_ret_pct": -8.51,
           "bull_ret_pct": 19.24,
           "up_prob": 60.2,
-          "cv_hit_rate": 59.9,
-          "cv_mae_pct": 8.46,
+          "cv_hit_rate": 59.3,
+          "cv_mae_pct": 8.5,
           "drivers": [
             {
               "name": "기술·추세",
@@ -3164,6 +4100,36 @@
       "chg_1d": -2.61,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.29,
+          "bear_ret_pct": -5.8,
+          "bull_ret_pct": 8.03,
+          "up_prob": 52.0,
+          "cv_hit_rate": 48.7,
+          "cv_mae_pct": 3.53,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.26
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.11
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.01
+            }
+          ],
+          "final_up_prob": 52.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq",
+          "target_base": 682.0,
+          "target_bear": 640.59,
+          "target_bull": 734.64
+        },
         "short": {
           "base_ret_pct": 4.3,
           "bear_ret_pct": -10.44,
@@ -3265,6 +4231,36 @@
       "chg_1d": -1.86,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.16,
+          "bear_ret_pct": -5.03,
+          "bull_ret_pct": 6.3,
+          "up_prob": 51.3,
+          "cv_hit_rate": 50.9,
+          "cv_mae_pct": 3.3,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.41
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.37
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.3
+            }
+          ],
+          "final_up_prob": 51.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
+          "target_base": 55.61,
+          "target_bear": 52.73,
+          "target_bull": 59.02
+        },
         "short": {
           "base_ret_pct": -0.94,
           "bear_ret_pct": -13.17,
@@ -3290,7 +4286,7 @@
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 55.0,
           "target_bear": 48.21,
           "target_bull": 65.39
@@ -3320,7 +4316,7 @@
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 55.06,
           "target_bear": 39.14,
           "target_bull": 76.37
@@ -3350,7 +4346,7 @@
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
-          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool",
+          "news_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail",
           "target_base": 54.65,
           "target_bear": 37.36,
           "target_bull": 92.05
@@ -3366,6 +4362,36 @@
       "chg_1d": -1.31,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.04,
+          "bear_ret_pct": -3.54,
+          "bull_ret_pct": 2.98,
+          "up_prob": 49.6,
+          "cv_hit_rate": 55.0,
+          "cv_mae_pct": 2.01,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.21
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.18
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.12
+            }
+          ],
+          "final_up_prob": 49.6,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 158.22,
+          "target_bear": 152.68,
+          "target_bull": 163.0
+        },
         "short": {
           "base_ret_pct": 0.93,
           "bear_ret_pct": -6.79,
@@ -3467,6 +4493,36 @@
       "chg_1d": -1.53,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.13,
+          "bear_ret_pct": -4.63,
+          "bull_ret_pct": 5.36,
+          "up_prob": 51.0,
+          "cv_hit_rate": 54.8,
+          "cv_mae_pct": 3.5,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.53
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.41
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 51.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 155.74,
+          "target_bear": 148.34,
+          "target_bull": 163.88
+        },
         "short": {
           "base_ret_pct": 0.87,
           "bear_ret_pct": -9.95,
@@ -3568,6 +4624,36 @@
       "chg_1d": -2.19,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.18,
+          "bear_ret_pct": -6.19,
+          "bull_ret_pct": 5.37,
+          "up_prob": 51.2,
+          "cv_hit_rate": 50.5,
+          "cv_mae_pct": 3.65,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.52
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.36
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.23
+            }
+          ],
+          "final_up_prob": 51.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 171.87,
+          "target_bear": 160.94,
+          "target_bull": 180.77
+        },
         "short": {
           "base_ret_pct": 5.28,
           "bear_ret_pct": -10.75,
@@ -3669,6 +4755,36 @@
       "chg_1d": -1.21,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.07,
+          "bear_ret_pct": -3.58,
+          "bull_ret_pct": 3.71,
+          "up_prob": 50.8,
+          "cv_hit_rate": 50.9,
+          "cv_mae_pct": 1.83,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.14
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.02
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.0
+            }
+          ],
+          "final_up_prob": 50.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 283.82,
+          "target_bear": 273.47,
+          "target_bull": 294.14
+        },
         "short": {
           "base_ret_pct": 1.36,
           "bear_ret_pct": -7.51,
@@ -3731,7 +4847,7 @@
         },
         "long": {
           "base_ret_pct": -2.02,
-          "bear_ret_pct": -31.98,
+          "bear_ret_pct": -31.97,
           "bull_ret_pct": 52.43,
           "up_prob": 47.3,
           "cv_hit_rate": 41.9,
@@ -3756,7 +4872,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 277.89,
-          "target_bear": 192.92,
+          "target_bear": 192.95,
           "target_bull": 432.32
         }
       }
@@ -3770,6 +4886,36 @@
       "chg_1d": -1.14,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.1,
+          "bear_ret_pct": -3.09,
+          "bull_ret_pct": 3.56,
+          "up_prob": 51.1,
+          "cv_hit_rate": 50.3,
+          "cv_mae_pct": 1.78,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.56
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.1
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.1
+            }
+          ],
+          "final_up_prob": 51.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 350.87,
+          "target_bear": 339.69,
+          "target_bull": 363.0
+        },
         "short": {
           "base_ret_pct": 1.27,
           "bear_ret_pct": -6.05,
@@ -3871,6 +5017,36 @@
       "chg_1d": -1.7,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.25,
+          "bear_ret_pct": -4.3,
+          "bull_ret_pct": 3.3,
+          "up_prob": 47.8,
+          "cv_hit_rate": 49.9,
+          "cv_mae_pct": 2.1,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.24
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.07
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.02
+            }
+          ],
+          "final_up_prob": 47.8,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 261.13,
+          "target_bear": 250.52,
+          "target_bull": 270.42
+        },
         "short": {
           "base_ret_pct": 0.39,
           "bear_ret_pct": -9.04,
@@ -3972,6 +5148,36 @@
       "chg_1d": -1.59,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.09,
+          "bear_ret_pct": -4.27,
+          "bull_ret_pct": 4.35,
+          "up_prob": 49.3,
+          "cv_hit_rate": 48.9,
+          "cv_mae_pct": 2.84,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.16
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.15
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.01
+            }
+          ],
+          "final_up_prob": 49.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 65.4,
+          "target_bear": 62.66,
+          "target_bull": 68.31
+        },
         "short": {
           "base_ret_pct": -0.69,
           "bear_ret_pct": -11.1,
@@ -4073,6 +5279,36 @@
       "chg_1d": -1.92,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.02,
+          "bear_ret_pct": -5.76,
+          "bull_ret_pct": 6.19,
+          "up_prob": 49.8,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 3.24,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.37
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.29
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 49.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 345.98,
+          "target_bear": 326.12,
+          "target_bull": 367.47
+        },
         "short": {
           "base_ret_pct": -0.12,
           "bear_ret_pct": -15.71,
@@ -4174,13 +5410,43 @@
       "chg_1d": -1.1,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.26,
+          "bear_ret_pct": -6.64,
+          "bull_ret_pct": 6.42,
+          "up_prob": 48.2,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 2.98,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.28
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.22
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.11
+            }
+          ],
+          "final_up_prob": 48.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 598.37,
+          "target_bear": 560.09,
+          "target_bull": 638.45
+        },
         "short": {
           "base_ret_pct": 0.23,
-          "bear_ret_pct": -20.82,
-          "bull_ret_pct": 19.09,
+          "bear_ret_pct": -20.91,
+          "bull_ret_pct": 19.08,
           "up_prob": 50.7,
-          "cv_hit_rate": 42.1,
-          "cv_mae_pct": 8.36,
+          "cv_hit_rate": 42.7,
+          "cv_mae_pct": 8.37,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -4201,8 +5467,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 601.31,
-          "target_bear": 475.02,
-          "target_bull": 714.46
+          "target_bear": 474.48,
+          "target_bull": 714.4
         },
         "mid": {
           "base_ret_pct": 0.1,
@@ -4275,6 +5541,36 @@
       "chg_1d": -0.98,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.33,
+          "bear_ret_pct": -2.52,
+          "bull_ret_pct": 3.75,
+          "up_prob": 53.5,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 2.1,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.31
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.07
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.05
+            }
+          ],
+          "final_up_prob": 53.5,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "SK하이닉스, ASML서 9.3조원 규모 DUV 노광장비 도입 - 디일렉",
+          "target_base": 1358.76,
+          "target_bear": 1320.16,
+          "target_bull": 1405.08
+        },
         "short": {
           "base_ret_pct": 1.61,
           "bear_ret_pct": -4.9,
@@ -4376,6 +5672,36 @@
       "chg_1d": -1.68,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.25,
+          "bear_ret_pct": -3.76,
+          "bull_ret_pct": 5.0,
+          "up_prob": 52.0,
+          "cv_hit_rate": 48.7,
+          "cv_mae_pct": 2.56,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.67
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.29
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.02
+            }
+          ],
+          "final_up_prob": 52.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 286.96,
+          "target_bear": 275.48,
+          "target_bull": 300.55
+        },
         "short": {
           "base_ret_pct": 0.65,
           "bear_ret_pct": -10.64,
@@ -4477,6 +5803,36 @@
       "chg_1d": -2.02,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.12,
+          "bear_ret_pct": -4.65,
+          "bull_ret_pct": 5.57,
+          "up_prob": 50.9,
+          "cv_hit_rate": 52.0,
+          "cv_mae_pct": 2.77,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.52
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.47
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.12
+            }
+          ],
+          "final_up_prob": 50.9,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 172.5,
+          "target_bear": 164.28,
+          "target_bull": 181.89
+        },
         "short": {
           "base_ret_pct": 0.91,
           "bear_ret_pct": -10.53,
@@ -4578,13 +5934,43 @@
       "chg_1d": -2.22,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.43,
+          "bear_ret_pct": -4.2,
+          "bull_ret_pct": 4.97,
+          "up_prob": 53.6,
+          "cv_hit_rate": 50.1,
+          "cv_mae_pct": 2.45,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.2
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.04
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.0
+            }
+          ],
+          "final_up_prob": 53.6,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 134.82,
+          "target_bear": 128.6,
+          "target_bull": 140.91
+        },
         "short": {
           "base_ret_pct": 0.41,
-          "bear_ret_pct": -10.39,
-          "bull_ret_pct": 12.02,
+          "bear_ret_pct": -10.42,
+          "bull_ret_pct": 11.99,
           "up_prob": 51.5,
-          "cv_hit_rate": 49.7,
-          "cv_mae_pct": 5.87,
+          "cv_hit_rate": 48.9,
+          "cv_mae_pct": 5.88,
           "drivers": [
             {
               "name": "기술·추세",
@@ -4605,8 +5991,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 134.79,
-          "target_bear": 120.29,
-          "target_bull": 150.38
+          "target_bear": 120.25,
+          "target_bull": 150.34
         },
         "mid": {
           "base_ret_pct": -0.79,
@@ -4679,6 +6065,36 @@
       "chg_1d": -1.49,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.09,
+          "bear_ret_pct": -3.86,
+          "bull_ret_pct": 4.23,
+          "up_prob": 50.8,
+          "cv_hit_rate": 51.5,
+          "cv_mae_pct": 2.05,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.25
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.14
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.09
+            }
+          ],
+          "final_up_prob": 50.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 405.63,
+          "target_bear": 389.63,
+          "target_bull": 422.41
+        },
         "short": {
           "base_ret_pct": 1.86,
           "bear_ret_pct": -9.63,
@@ -4780,6 +6196,36 @@
       "chg_1d": -1.46,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.84,
+          "bear_ret_pct": -2.71,
+          "bull_ret_pct": 4.61,
+          "up_prob": 57.0,
+          "cv_hit_rate": 50.3,
+          "cv_mae_pct": 1.82,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.41
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.14
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.05
+            }
+          ],
+          "final_up_prob": 57.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 270.44,
+          "target_bear": 260.92,
+          "target_bull": 280.55
+        },
         "short": {
           "base_ret_pct": 2.45,
           "bear_ret_pct": -8.1,
@@ -4881,6 +6327,36 @@
       "chg_1d": -0.89,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.4,
+          "bear_ret_pct": -6.2,
+          "bull_ret_pct": 6.17,
+          "up_prob": 47.4,
+          "cv_hit_rate": 53.0,
+          "cv_mae_pct": 3.06,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.58
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.0
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.0
+            }
+          ],
+          "final_up_prob": 47.4,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 214.39,
+          "target_bear": 201.9,
+          "target_bull": 228.53
+        },
         "short": {
           "base_ret_pct": 0.08,
           "bear_ret_pct": -15.72,
@@ -4982,6 +6458,36 @@
       "chg_1d": -2.51,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.01,
+          "bear_ret_pct": -5.88,
+          "bull_ret_pct": 5.93,
+          "up_prob": 49.9,
+          "cv_hit_rate": 48.0,
+          "cv_mae_pct": 3.38,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.42
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.35
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 49.9,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 164.47,
+          "target_bear": 154.82,
+          "target_bull": 174.24
+        },
         "short": {
           "base_ret_pct": 0.14,
           "bear_ret_pct": -13.77,
@@ -5083,6 +6589,36 @@
       "chg_1d": -1.68,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.82,
+          "bear_ret_pct": -3.95,
+          "bull_ret_pct": 6.39,
+          "up_prob": 56.4,
+          "cv_hit_rate": 48.5,
+          "cv_mae_pct": 3.16,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.29
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.02
+            }
+          ],
+          "final_up_prob": 56.4,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 29.57,
+          "target_bear": 28.17,
+          "target_bull": 31.2
+        },
         "short": {
           "base_ret_pct": -0.8,
           "bear_ret_pct": -12.65,
@@ -5184,6 +6720,36 @@
       "chg_1d": -1.46,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.25,
+          "bear_ret_pct": -5.45,
+          "bull_ret_pct": 4.73,
+          "up_prob": 48.3,
+          "cv_hit_rate": 55.2,
+          "cv_mae_pct": 2.68,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.09
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.06
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.05
+            }
+          ],
+          "final_up_prob": 48.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 1380.01,
+          "target_bear": 1308.07,
+          "target_bull": 1448.91
+        },
         "short": {
           "base_ret_pct": 0.43,
           "bear_ret_pct": -12.07,
@@ -5285,6 +6851,36 @@
       "chg_1d": -2.24,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.08,
+          "bear_ret_pct": -3.6,
+          "bull_ret_pct": 2.97,
+          "up_prob": 49.1,
+          "cv_hit_rate": 53.0,
+          "cv_mae_pct": 2.66,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.35
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.07
+            }
+          ],
+          "final_up_prob": 49.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 227.84,
+          "target_bear": 219.81,
+          "target_bull": 234.79
+        },
         "short": {
           "base_ret_pct": 1.08,
           "bear_ret_pct": -8.89,
@@ -5386,6 +6982,36 @@
       "chg_1d": -1.61,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.3,
+          "bear_ret_pct": -5.87,
+          "bull_ret_pct": 5.09,
+          "up_prob": 47.9,
+          "cv_hit_rate": 50.5,
+          "cv_mae_pct": 4.46,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.49
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.4
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.07
+            }
+          ],
+          "final_up_prob": 47.9,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 25.57,
+          "target_bear": 24.14,
+          "target_bull": 26.96
+        },
         "short": {
           "base_ret_pct": 0.15,
           "bear_ret_pct": -13.94,
@@ -5487,6 +7113,36 @@
       "chg_1d": -2.46,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.26,
+          "bear_ret_pct": -5.05,
+          "bull_ret_pct": 3.85,
+          "up_prob": 48.0,
+          "cv_hit_rate": 53.6,
+          "cv_mae_pct": 3.13,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.46
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.14
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.11
+            }
+          ],
+          "final_up_prob": 48.0,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 175.67,
+          "target_bear": 167.24,
+          "target_bull": 182.91
+        },
         "short": {
           "base_ret_pct": -0.94,
           "bear_ret_pct": -13.69,
@@ -5549,11 +7205,11 @@
         },
         "long": {
           "base_ret_pct": 9.01,
-          "bear_ret_pct": -27.61,
-          "bull_ret_pct": 42.22,
+          "bear_ret_pct": -27.19,
+          "bull_ret_pct": 41.71,
           "up_prob": 58.9,
-          "cv_hit_rate": 72.9,
-          "cv_mae_pct": 22.35,
+          "cv_hit_rate": 73.5,
+          "cv_mae_pct": 22.22,
           "drivers": [
             {
               "name": "기술·추세",
@@ -5574,8 +7230,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 192.0,
-          "target_bear": 127.5,
-          "target_bull": 250.49
+          "target_bear": 128.24,
+          "target_bull": 249.59
         }
       }
     },
@@ -5588,12 +7244,42 @@
       "chg_1d": -2.01,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.11,
+          "bear_ret_pct": -2.87,
+          "bull_ret_pct": 2.86,
+          "up_prob": 51.5,
+          "cv_hit_rate": 56.1,
+          "cv_mae_pct": 1.78,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.17
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.14
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.11
+            }
+          ],
+          "final_up_prob": 51.5,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 324.85,
+          "target_bear": 315.18,
+          "target_bull": 333.77
+        },
         "short": {
           "base_ret_pct": 0.2,
-          "bear_ret_pct": -7.6,
-          "bull_ret_pct": 5.68,
+          "bear_ret_pct": -7.61,
+          "bull_ret_pct": 5.73,
           "up_prob": 51.2,
-          "cv_hit_rate": 50.7,
+          "cv_hit_rate": 50.5,
           "cv_mae_pct": 3.83,
           "drivers": [
             {
@@ -5615,8 +7301,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 325.14,
-          "target_bear": 299.83,
-          "target_bull": 342.92
+          "target_bear": 299.8,
+          "target_bull": 343.08
         },
         "mid": {
           "base_ret_pct": 0.81,
@@ -5689,6 +7375,36 @@
       "chg_1d": -1.4,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.08,
+          "bear_ret_pct": -3.86,
+          "bull_ret_pct": 3.01,
+          "up_prob": 50.9,
+          "cv_hit_rate": 49.0,
+          "cv_mae_pct": 2.51,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.15
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.13
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.03
+            }
+          ],
+          "final_up_prob": 50.9,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 267.41,
+          "target_bear": 256.89,
+          "target_bull": 275.24
+        },
         "short": {
           "base_ret_pct": 0.3,
           "bear_ret_pct": -10.58,
@@ -5790,6 +7506,36 @@
       "chg_1d": -2.67,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.27,
+          "bear_ret_pct": -3.23,
+          "bull_ret_pct": 3.59,
+          "up_prob": 53.1,
+          "cv_hit_rate": 48.0,
+          "cv_mae_pct": 2.75,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.19
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.1
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 53.1,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 139.05,
+          "target_bear": 134.2,
+          "target_bull": 143.66
+        },
         "short": {
           "base_ret_pct": 0.71,
           "bear_ret_pct": -8.21,
@@ -5891,11 +7637,41 @@
       "chg_1d": -0.49,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.11,
+          "bear_ret_pct": -5.27,
+          "bull_ret_pct": 5.93,
+          "up_prob": 50.8,
+          "cv_hit_rate": 53.2,
+          "cv_mae_pct": 2.99,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.49
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.28
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.08
+            }
+          ],
+          "final_up_prob": 50.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 357.99,
+          "target_bear": 338.75,
+          "target_bull": 378.81
+        },
         "short": {
-          "base_ret_pct": -2.21,
-          "bear_ret_pct": -15.83,
-          "bull_ret_pct": 10.93,
-          "up_prob": 42.9,
+          "base_ret_pct": -2.25,
+          "bear_ret_pct": -15.87,
+          "bull_ret_pct": 10.89,
+          "up_prob": 42.7,
           "cv_hit_rate": 53.8,
           "cv_mae_pct": 6.9,
           "drivers": [
@@ -5912,14 +7688,14 @@
               "impact_pct": -0.49
             }
           ],
-          "final_up_prob": 42.9,
+          "final_up_prob": 42.7,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 349.7,
-          "target_bear": 300.99,
-          "target_bull": 396.69
+          "target_base": 349.55,
+          "target_bear": 300.85,
+          "target_bull": 396.54
         },
         "mid": {
           "base_ret_pct": -1.68,
@@ -5992,6 +7768,36 @@
       "chg_1d": -1.52,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.06,
+          "bear_ret_pct": -3.92,
+          "bull_ret_pct": 4.62,
+          "up_prob": 50.6,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 2.43,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.16
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.12
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 50.6,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 48.72,
+          "target_bear": 46.78,
+          "target_bull": 50.94
+        },
         "short": {
           "base_ret_pct": -0.0,
           "bear_ret_pct": -11.02,
@@ -6054,11 +7860,11 @@
         },
         "long": {
           "base_ret_pct": 8.52,
-          "bear_ret_pct": -14.09,
-          "bull_ret_pct": 73.48,
+          "bear_ret_pct": -13.81,
+          "bull_ret_pct": 73.4,
           "up_prob": 59.8,
-          "cv_hit_rate": 65.2,
-          "cv_mae_pct": 23.18,
+          "cv_hit_rate": 65.0,
+          "cv_mae_pct": 23.11,
           "drivers": [
             {
               "name": "기술·추세",
@@ -6079,8 +7885,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 52.84,
-          "target_bear": 41.83,
-          "target_bull": 84.47
+          "target_bear": 41.97,
+          "target_bull": 84.43
         }
       }
     },
@@ -6093,6 +7899,36 @@
       "chg_1d": -2.07,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.15,
+          "bear_ret_pct": -6.88,
+          "bull_ret_pct": 6.86,
+          "up_prob": 49.1,
+          "cv_hit_rate": 53.8,
+          "cv_mae_pct": 3.82,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.39
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": 0.03
+            }
+          ],
+          "final_up_prob": 49.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 239.1,
+          "target_bear": 222.99,
+          "target_bull": 255.89
+        },
         "short": {
           "base_ret_pct": -1.45,
           "bear_ret_pct": -16.31,
@@ -6194,6 +8030,36 @@
       "chg_1d": -1.47,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.04,
+          "bear_ret_pct": -1.55,
+          "bull_ret_pct": 1.44,
+          "up_prob": 49.1,
+          "cv_hit_rate": 51.7,
+          "cv_mae_pct": 1.24,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.13
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.09
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.03
+            }
+          ],
+          "final_up_prob": 49.1,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 1048.8,
+          "target_bear": 1032.96,
+          "target_bull": 1064.33
+        },
         "short": {
           "base_ret_pct": -0.17,
           "bear_ret_pct": -3.65,
@@ -6295,6 +8161,36 @@
       "chg_1d": -1.41,
       "last_date": "2026-12-31",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.1,
+          "bear_ret_pct": -1.81,
+          "bull_ret_pct": 1.61,
+          "up_prob": 48.2,
+          "cv_hit_rate": 48.3,
+          "cv_mae_pct": 1.28,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.11
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.08
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.07
+            }
+          ],
+          "final_up_prob": 48.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 167.36,
+          "target_bear": 164.5,
+          "target_bull": 170.23
+        },
         "short": {
           "base_ret_pct": -0.33,
           "bear_ret_pct": -4.98,
@@ -6396,12 +8292,42 @@
       "chg_1d": -2.76,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.26,
+          "bear_ret_pct": -4.21,
+          "bull_ret_pct": 5.64,
+          "up_prob": 47.0,
+          "cv_hit_rate": 46.5,
+          "cv_mae_pct": 2.67,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.42
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.23
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.07
+            }
+          ],
+          "final_up_prob": 47.0,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
+          "target_base": 175642.0,
+          "target_bear": 168686.0,
+          "target_bull": 186032.0
+        },
         "short": {
           "base_ret_pct": -0.86,
           "bear_ret_pct": -8.09,
-          "bull_ret_pct": 14.7,
+          "bull_ret_pct": 14.73,
           "up_prob": 45.6,
-          "cv_hit_rate": 48.3,
+          "cv_hit_rate": 49.7,
           "cv_mae_pct": 5.98,
           "drivers": [
             {
@@ -6424,11 +8350,11 @@
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
           "target_base": 174586.0,
           "target_bear": 161854.0,
-          "target_bull": 201987.0
+          "target_bull": 202040.0
         },
         "mid": {
           "base_ret_pct": -8.59,
-          "bear_ret_pct": -17.7,
+          "bear_ret_pct": -17.76,
           "bull_ret_pct": 29.92,
           "up_prob": 29.0,
           "cv_hit_rate": 52.7,
@@ -6453,7 +8379,7 @@
           "news_score": 0.0,
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
           "target_base": 160973.0,
-          "target_bear": 144930.0,
+          "target_bear": 144825.0,
           "target_bull": 228789.0
         },
         "long": {
@@ -6497,12 +8423,42 @@
       "chg_1d": -2.85,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.02,
+          "bear_ret_pct": -4.94,
+          "bull_ret_pct": 6.02,
+          "up_prob": 50.2,
+          "cv_hit_rate": 51.9,
+          "cv_mae_pct": 3.47,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.17
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.1
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.05
+            }
+          ],
+          "final_up_prob": 50.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
+          "target_base": 1124225.0,
+          "target_bear": 1068474.0,
+          "target_bull": 1191665.0
+        },
         "short": {
           "base_ret_pct": 0.3,
           "bear_ret_pct": -10.98,
-          "bull_ret_pct": 16.11,
+          "bull_ret_pct": 16.19,
           "up_prob": 51.3,
-          "cv_hit_rate": 50.9,
+          "cv_hit_rate": 51.1,
           "cv_mae_pct": 8.52,
           "drivers": [
             {
@@ -6525,13 +8481,13 @@
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
           "target_base": 1127372.0,
           "target_bear": 1000585.0,
-          "target_bull": 1305076.0
+          "target_bull": 1305976.0
         },
         "mid": {
-          "base_ret_pct": -0.73,
-          "bear_ret_pct": -16.75,
-          "bull_ret_pct": 46.32,
-          "up_prob": 48.4,
+          "base_ret_pct": -1.35,
+          "bear_ret_pct": -17.35,
+          "bull_ret_pct": 45.7,
+          "up_prob": 47.1,
           "cv_hit_rate": 51.0,
           "cv_mae_pct": 19.77,
           "drivers": [
@@ -6548,14 +8504,14 @@
               "impact_pct": 0.39
             }
           ],
-          "final_up_prob": 48.4,
-          "signal": "중립 관망",
+          "final_up_prob": 47.1,
+          "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
-          "target_base": 1115795.0,
-          "target_bear": 935730.0,
-          "target_bull": 1644637.0
+          "target_base": 1108826.0,
+          "target_bear": 928986.0,
+          "target_bull": 1637668.0
         },
         "long": {
           "base_ret_pct": 0.4,
@@ -6598,6 +8554,36 @@
       "chg_1d": -3.25,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.31,
+          "bear_ret_pct": -4.65,
+          "bull_ret_pct": 6.25,
+          "up_prob": 52.8,
+          "cv_hit_rate": 46.3,
+          "cv_mae_pct": 3.94,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.31
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.2
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.1
+            }
+          ],
+          "final_up_prob": 52.8,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
+          "target_base": 686120.0,
+          "target_bear": 652194.0,
+          "target_bull": 726750.0
+        },
         "short": {
           "base_ret_pct": 1.59,
           "bear_ret_pct": -9.64,
@@ -6699,6 +8685,36 @@
       "chg_1d": -1.65,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.06,
+          "bear_ret_pct": -2.52,
+          "bull_ret_pct": 2.7,
+          "up_prob": 49.0,
+          "cv_hit_rate": 54.9,
+          "cv_mae_pct": 2.2,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.27
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.18
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.0
+            }
+          ],
+          "final_up_prob": 49.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 155007.0,
+          "target_bear": 151191.0,
+          "target_bull": 159288.0
+        },
         "short": {
           "base_ret_pct": 0.45,
           "bear_ret_pct": -5.51,
@@ -6731,11 +8747,11 @@
         },
         "mid": {
           "base_ret_pct": 2.44,
-          "bear_ret_pct": -9.63,
+          "bear_ret_pct": -9.64,
           "bull_ret_pct": 19.78,
           "up_prob": 58.0,
-          "cv_hit_rate": 52.9,
-          "cv_mae_pct": 10.26,
+          "cv_hit_rate": 52.7,
+          "cv_mae_pct": 10.27,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -6756,16 +8772,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 158884.0,
-          "target_bear": 140164.0,
+          "target_bear": 140148.0,
           "target_bull": 185779.0
         },
         "long": {
           "base_ret_pct": -3.59,
-          "bear_ret_pct": -13.26,
-          "bull_ret_pct": 23.58,
+          "bear_ret_pct": -12.99,
+          "bull_ret_pct": 23.73,
           "up_prob": 43.2,
-          "cv_hit_rate": 50.2,
-          "cv_mae_pct": 14.02,
+          "cv_hit_rate": 50.5,
+          "cv_mae_pct": 14.0,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -6786,8 +8802,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 149532.0,
-          "target_bear": 134534.0,
-          "target_bull": 191673.0
+          "target_bear": 134953.0,
+          "target_bull": 191905.0
         }
       }
     },
@@ -6800,6 +8816,36 @@
       "chg_1d": 0.8,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.32,
+          "bear_ret_pct": -3.31,
+          "bull_ret_pct": 2.54,
+          "up_prob": 46.1,
+          "cv_hit_rate": 48.9,
+          "cv_mae_pct": 2.24,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.09
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.05
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.05
+            }
+          ],
+          "final_up_prob": 46.1,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 31499.0,
+          "target_bear": 30554.0,
+          "target_bull": 32403.0
+        },
         "short": {
           "base_ret_pct": -0.85,
           "bear_ret_pct": -7.95,
@@ -6831,10 +8877,10 @@
           "target_bull": 33234.0
         },
         "mid": {
-          "base_ret_pct": -1.63,
-          "bear_ret_pct": -16.54,
-          "bull_ret_pct": 12.89,
-          "up_prob": 45.5,
+          "base_ret_pct": -1.68,
+          "bear_ret_pct": -16.58,
+          "bull_ret_pct": 12.84,
+          "up_prob": 45.4,
           "cv_hit_rate": 45.5,
           "cv_mae_pct": 11.36,
           "drivers": [
@@ -6851,14 +8897,14 @@
               "impact_pct": -0.79
             }
           ],
-          "final_up_prob": 45.5,
+          "final_up_prob": 45.4,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 31085.0,
-          "target_bear": 26373.0,
-          "target_bull": 35673.0
+          "target_base": 31069.0,
+          "target_bear": 26361.0,
+          "target_bull": 35657.0
         },
         "long": {
           "base_ret_pct": -11.97,
@@ -6901,11 +8947,41 @@
       "chg_1d": -3.58,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.13,
+          "bear_ret_pct": -5.24,
+          "bull_ret_pct": 7.35,
+          "up_prob": 49.0,
+          "cv_hit_rate": 51.5,
+          "cv_mae_pct": 3.22,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.27
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.25
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.17
+            }
+          ],
+          "final_up_prob": 49.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 886846.0,
+          "target_bear": 841469.0,
+          "target_bull": 953268.0
+        },
         "short": {
-          "base_ret_pct": 0.47,
-          "bear_ret_pct": -10.89,
-          "bull_ret_pct": 20.56,
-          "up_prob": 51.7,
+          "base_ret_pct": 0.94,
+          "bear_ret_pct": -10.42,
+          "bull_ret_pct": 21.03,
+          "up_prob": 53.4,
           "cv_hit_rate": 46.1,
           "cv_mae_pct": 8.25,
           "drivers": [
@@ -6922,14 +8998,14 @@
               "impact_pct": -0.4
             }
           ],
-          "final_up_prob": 51.7,
-          "signal": "중립 관망",
+          "final_up_prob": 53.4,
+          "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 892174.0,
-          "target_bear": 791297.0,
-          "target_bull": 1070573.0
+          "target_base": 896347.0,
+          "target_bear": 795470.0,
+          "target_bull": 1074746.0
         },
         "mid": {
           "base_ret_pct": -2.01,
@@ -7002,10 +9078,40 @@
       "chg_1d": -0.84,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.01,
+          "bear_ret_pct": -5.58,
+          "bull_ret_pct": 5.7,
+          "up_prob": 49.9,
+          "cv_hit_rate": 49.5,
+          "cv_mae_pct": 3.23,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.36
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.32
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.15
+            }
+          ],
+          "final_up_prob": 49.9,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 355464.0,
+          "target_bear": 335663.0,
+          "target_bull": 375764.0
+        },
         "short": {
           "base_ret_pct": 0.85,
           "bear_ret_pct": -11.75,
-          "bull_ret_pct": 15.32,
+          "bull_ret_pct": 15.33,
           "up_prob": 53.0,
           "cv_hit_rate": 50.3,
           "cv_mae_pct": 7.92,
@@ -7030,14 +9136,14 @@
           "news_headline": "",
           "target_base": 358522.0,
           "target_bear": 313729.0,
-          "target_bull": 409963.0
+          "target_bull": 409998.0
         },
         "mid": {
           "base_ret_pct": -0.35,
-          "bear_ret_pct": -23.57,
+          "bear_ret_pct": -23.59,
           "bull_ret_pct": 41.74,
           "up_prob": 49.4,
-          "cv_hit_rate": 41.2,
+          "cv_hit_rate": 41.0,
           "cv_mae_pct": 17.27,
           "drivers": [
             {
@@ -7059,7 +9165,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 354256.0,
-          "target_bear": 271709.0,
+          "target_bear": 271638.0,
           "target_bull": 503886.0
         },
         "long": {
@@ -7103,6 +9209,36 @@
       "chg_1d": -2.04,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.41,
+          "bear_ret_pct": -5.36,
+          "bull_ret_pct": 7.24,
+          "up_prob": 52.7,
+          "cv_hit_rate": 51.9,
+          "cv_mae_pct": 4.07,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.63
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.52
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.07
+            }
+          ],
+          "final_up_prob": 52.7,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 675759.0,
+          "target_bear": 636927.0,
+          "target_bull": 721725.0
+        },
         "short": {
           "base_ret_pct": 1.69,
           "bear_ret_pct": -11.64,
@@ -7135,11 +9271,11 @@
         },
         "mid": {
           "base_ret_pct": 8.25,
-          "bear_ret_pct": -16.4,
-          "bull_ret_pct": 47.72,
+          "bear_ret_pct": -16.36,
+          "bull_ret_pct": 48.11,
           "up_prob": 62.0,
-          "cv_hit_rate": 45.9,
-          "cv_mae_pct": 20.27,
+          "cv_hit_rate": 46.3,
+          "cv_mae_pct": 20.3,
           "drivers": [
             {
               "name": "기술·추세",
@@ -7160,16 +9296,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 728522.0,
-          "target_bear": 562628.0,
-          "target_bull": 994156.0
+          "target_bear": 562897.0,
+          "target_bull": 996780.0
         },
         "long": {
           "base_ret_pct": 18.27,
-          "bear_ret_pct": -3.68,
+          "bear_ret_pct": -3.53,
           "bull_ret_pct": 71.42,
           "up_prob": 65.2,
-          "cv_hit_rate": 66.5,
-          "cv_mae_pct": 28.87,
+          "cv_hit_rate": 67.0,
+          "cv_mae_pct": 28.84,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -7190,7 +9326,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 795957.0,
-          "target_bear": 648234.0,
+          "target_bear": 649243.0,
           "target_bull": 1153657.0
         }
       }
@@ -7204,12 +9340,42 @@
       "chg_1d": -1.16,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.11,
+          "bear_ret_pct": -5.06,
+          "bull_ret_pct": 3.39,
+          "up_prob": 49.0,
+          "cv_hit_rate": 52.1,
+          "cv_mae_pct": 3.75,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.31
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.18
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.18
+            }
+          ],
+          "final_up_prob": 49.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
+          "target_base": 161822.0,
+          "target_bear": 153803.0,
+          "target_bull": 167492.0
+        },
         "short": {
-          "base_ret_pct": 0.93,
-          "bear_ret_pct": -12.14,
-          "bull_ret_pct": 9.43,
-          "up_prob": 53.7,
-          "cv_hit_rate": 50.9,
+          "base_ret_pct": 0.79,
+          "bear_ret_pct": -12.32,
+          "bull_ret_pct": 9.06,
+          "up_prob": 53.1,
+          "cv_hit_rate": 48.9,
           "cv_mae_pct": 9.28,
           "drivers": [
             {
@@ -7225,22 +9391,22 @@
               "impact_pct": 0.49
             }
           ],
-          "final_up_prob": 53.7,
+          "final_up_prob": 53.1,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
-          "target_base": 163507.0,
-          "target_bear": 142333.0,
-          "target_bull": 177277.0
+          "target_base": 163280.0,
+          "target_bear": 142042.0,
+          "target_bull": 176677.0
         },
         "mid": {
-          "base_ret_pct": -0.85,
-          "bear_ret_pct": -28.24,
-          "bull_ret_pct": 26.68,
-          "up_prob": 48.3,
-          "cv_hit_rate": 51.6,
-          "cv_mae_pct": 19.73,
+          "base_ret_pct": -0.06,
+          "bear_ret_pct": -27.16,
+          "bull_ret_pct": 27.71,
+          "up_prob": 49.9,
+          "cv_hit_rate": 51.2,
+          "cv_mae_pct": 19.76,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -7255,21 +9421,21 @@
               "impact_pct": -0.94
             }
           ],
-          "final_up_prob": 48.3,
+          "final_up_prob": 49.9,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
-          "target_base": 160623.0,
-          "target_bear": 116251.0,
-          "target_bull": 205222.0
+          "target_base": 161903.0,
+          "target_bear": 118001.0,
+          "target_bull": 206890.0
         },
         "long": {
-          "base_ret_pct": 3.06,
-          "bear_ret_pct": -43.9,
-          "bull_ret_pct": 27.98,
-          "up_prob": 53.5,
-          "cv_hit_rate": 62.1,
+          "base_ret_pct": 2.4,
+          "bear_ret_pct": -44.64,
+          "bull_ret_pct": 27.7,
+          "up_prob": 52.8,
+          "cv_hit_rate": 61.6,
           "cv_mae_pct": 29.36,
           "drivers": [
             {
@@ -7285,14 +9451,14 @@
               "impact_pct": -1.11
             }
           ],
-          "final_up_prob": 53.5,
+          "final_up_prob": 52.8,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망 - 폴리타임즈",
-          "target_base": 166957.0,
-          "target_bear": 90882.0,
-          "target_bull": 207328.0
+          "target_base": 165888.0,
+          "target_bear": 89683.0,
+          "target_bull": 206874.0
         }
       }
     },
@@ -7305,6 +9471,36 @@
       "chg_1d": -1.34,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.4,
+          "bear_ret_pct": -4.45,
+          "bull_ret_pct": 4.77,
+          "up_prob": 53.3,
+          "cv_hit_rate": 50.1,
+          "cv_mae_pct": 4.22,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.26
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.09
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.09
+            }
+          ],
+          "final_up_prob": 53.3,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 73694.0,
+          "target_bear": 70134.0,
+          "target_bull": 76901.0
+        },
         "short": {
           "base_ret_pct": 3.7,
           "bear_ret_pct": -7.1,
@@ -7406,13 +9602,43 @@
       "chg_1d": -3.47,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.0,
+          "bear_ret_pct": -5.17,
+          "bull_ret_pct": 5.63,
+          "up_prob": 50.0,
+          "cv_hit_rate": 51.7,
+          "cv_mae_pct": 3.78,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.29
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.2
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.18
+            }
+          ],
+          "final_up_prob": 50.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 77800.0,
+          "target_bear": 73778.0,
+          "target_bull": 82180.0
+        },
         "short": {
           "base_ret_pct": 1.05,
-          "bear_ret_pct": -11.8,
-          "bull_ret_pct": 15.6,
+          "bear_ret_pct": -11.57,
+          "bull_ret_pct": 15.62,
           "up_prob": 53.9,
-          "cv_hit_rate": 50.9,
-          "cv_mae_pct": 8.8,
+          "cv_hit_rate": 50.5,
+          "cv_mae_pct": 8.76,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -7433,16 +9659,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 78617.0,
-          "target_bear": 68620.0,
-          "target_bull": 89937.0
+          "target_bear": 68799.0,
+          "target_bull": 89952.0
         },
         "mid": {
           "base_ret_pct": 3.16,
-          "bear_ret_pct": -16.91,
-          "bull_ret_pct": 46.36,
+          "bear_ret_pct": -16.92,
+          "bull_ret_pct": 46.35,
           "up_prob": 55.8,
-          "cv_hit_rate": 44.7,
-          "cv_mae_pct": 20.56,
+          "cv_hit_rate": 44.1,
+          "cv_mae_pct": 20.55,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -7463,8 +9689,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 80258.0,
-          "target_bear": 64644.0,
-          "target_bull": 113868.0
+          "target_bear": 64636.0,
+          "target_bull": 113860.0
         },
         "long": {
           "base_ret_pct": 2.64,
@@ -7507,13 +9733,43 @@
       "chg_1d": 1.52,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.41,
+          "bear_ret_pct": -3.72,
+          "bull_ret_pct": 4.56,
+          "up_prob": 54.0,
+          "cv_hit_rate": 51.5,
+          "cv_mae_pct": 2.88,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.27
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.19
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.11
+            }
+          ],
+          "final_up_prob": 54.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 53820.0,
+          "target_bear": 51606.0,
+          "target_bull": 56044.0
+        },
         "short": {
           "base_ret_pct": 0.27,
-          "bear_ret_pct": -9.35,
+          "bear_ret_pct": -9.34,
           "bull_ret_pct": 11.1,
           "up_prob": 51.2,
-          "cv_hit_rate": 49.1,
-          "cv_mae_pct": 6.58,
+          "cv_hit_rate": 48.9,
+          "cv_mae_pct": 6.57,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -7534,7 +9790,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 53745.0,
-          "target_bear": 48588.0,
+          "target_bear": 48594.0,
           "target_bull": 59550.0
         },
         "mid": {
@@ -7572,8 +9828,8 @@
           "bear_ret_pct": -18.95,
           "bull_ret_pct": 59.09,
           "up_prob": 63.2,
-          "cv_hit_rate": 53.3,
-          "cv_mae_pct": 22.58,
+          "cv_hit_rate": 53.7,
+          "cv_mae_pct": 22.55,
           "drivers": [
             {
               "name": "기술·추세",
@@ -7608,6 +9864,36 @@
       "chg_1d": 0.68,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.14,
+          "bear_ret_pct": -4.79,
+          "bull_ret_pct": 5.15,
+          "up_prob": 51.2,
+          "cv_hit_rate": 50.5,
+          "cv_mae_pct": 3.69,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.52
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.35
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.28
+            }
+          ],
+          "final_up_prob": 51.2,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 294912.0,
+          "target_bear": 280393.0,
+          "target_bull": 309667.0
+        },
         "short": {
           "base_ret_pct": -0.22,
           "bear_ret_pct": -10.88,
@@ -7640,11 +9926,11 @@
         },
         "mid": {
           "base_ret_pct": 0.98,
-          "bear_ret_pct": -18.83,
+          "bear_ret_pct": -18.61,
           "bull_ret_pct": 26.54,
           "up_prob": 51.9,
-          "cv_hit_rate": 52.9,
-          "cv_mae_pct": 15.66,
+          "cv_hit_rate": 52.5,
+          "cv_mae_pct": 15.68,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -7665,16 +9951,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 297386.0,
-          "target_bear": 239046.0,
+          "target_bear": 239694.0,
           "target_bull": 372660.0
         },
         "long": {
           "base_ret_pct": -0.99,
-          "bear_ret_pct": -23.35,
-          "bull_ret_pct": 38.09,
+          "bear_ret_pct": -23.5,
+          "bull_ret_pct": 38.28,
           "up_prob": 48.9,
           "cv_hit_rate": 61.2,
-          "cv_mae_pct": 22.64,
+          "cv_mae_pct": 22.65,
           "drivers": [
             {
               "name": "기술·추세",
@@ -7695,8 +9981,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 291584.0,
-          "target_bear": 225734.0,
-          "target_bull": 406675.0
+          "target_bear": 225292.0,
+          "target_bull": 407235.0
         }
       }
     },
@@ -7709,6 +9995,36 @@
       "chg_1d": 0.47,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.32,
+          "bear_ret_pct": -4.16,
+          "bull_ret_pct": 4.95,
+          "up_prob": 53.0,
+          "cv_hit_rate": 49.1,
+          "cv_mae_pct": 3.88,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.31
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.18
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.09
+            }
+          ],
+          "final_up_prob": 53.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 32052.0,
+          "target_bear": 30621.0,
+          "target_bull": 33532.0
+        },
         "short": {
           "base_ret_pct": 2.5,
           "bear_ret_pct": -9.39,
@@ -7810,11 +10126,41 @@
       "chg_1d": 1.58,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.71,
+          "bear_ret_pct": -3.36,
+          "bull_ret_pct": 4.41,
+          "up_prob": 56.9,
+          "cv_hit_rate": 54.4,
+          "cv_mae_pct": 3.71,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.91
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.19
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.1
+            }
+          ],
+          "final_up_prob": 56.9,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 41996.0,
+          "target_bear": 40299.0,
+          "target_bull": 43539.0
+        },
         "short": {
-          "base_ret_pct": 4.27,
-          "bear_ret_pct": -5.8,
-          "bull_ret_pct": 13.77,
-          "up_prob": 68.0,
+          "base_ret_pct": 4.29,
+          "bear_ret_pct": -5.77,
+          "bull_ret_pct": 13.79,
+          "up_prob": 68.1,
           "cv_hit_rate": 52.4,
           "cv_mae_pct": 8.66,
           "drivers": [
@@ -7831,14 +10177,14 @@
               "impact_pct": -0.02
             }
           ],
-          "final_up_prob": 68.0,
+          "final_up_prob": 68.1,
           "signal": "강세 우위",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 43481.0,
-          "target_bear": 39281.0,
-          "target_bull": 47442.0
+          "target_base": 43489.0,
+          "target_bear": 39294.0,
+          "target_bull": 47450.0
         },
         "mid": {
           "base_ret_pct": 8.17,
@@ -7872,11 +10218,11 @@
         },
         "long": {
           "base_ret_pct": -3.27,
-          "bear_ret_pct": -32.9,
-          "bull_ret_pct": 19.24,
+          "bear_ret_pct": -33.78,
+          "bull_ret_pct": 19.44,
           "up_prob": 45.9,
           "cv_hit_rate": 57.5,
-          "cv_mae_pct": 22.32,
+          "cv_mae_pct": 22.41,
           "drivers": [
             {
               "name": "기술·추세",
@@ -7897,8 +10243,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 40336.0,
-          "target_bear": 27981.0,
-          "target_bull": 49723.0
+          "target_bear": 27614.0,
+          "target_bull": 49806.0
         }
       }
     },
@@ -7911,13 +10257,43 @@
       "chg_1d": 1.0,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.32,
+          "bear_ret_pct": -5.55,
+          "bull_ret_pct": 7.28,
+          "up_prob": 52.2,
+          "cv_hit_rate": 49.1,
+          "cv_mae_pct": 3.98,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.51
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.38
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.03
+            }
+          ],
+          "final_up_prob": 52.2,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 142454.0,
+          "target_bear": 134119.0,
+          "target_bull": 152338.0
+        },
         "short": {
           "base_ret_pct": 0.32,
-          "bear_ret_pct": -10.49,
-          "bull_ret_pct": 20.85,
+          "bear_ret_pct": -10.32,
+          "bull_ret_pct": 20.93,
           "up_prob": 51.0,
-          "cv_hit_rate": 47.3,
-          "cv_mae_pct": 9.38,
+          "cv_hit_rate": 47.1,
+          "cv_mae_pct": 9.35,
           "drivers": [
             {
               "name": "기술·추세",
@@ -7938,16 +10314,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 142454.0,
-          "target_bear": 127104.0,
-          "target_bull": 171607.0
+          "target_bear": 127346.0,
+          "target_bull": 171721.0
         },
         "mid": {
           "base_ret_pct": -0.23,
-          "bear_ret_pct": -17.62,
-          "bull_ret_pct": 48.41,
+          "bear_ret_pct": -17.48,
+          "bull_ret_pct": 48.07,
           "up_prob": 49.6,
           "cv_hit_rate": 51.0,
-          "cv_mae_pct": 17.83,
+          "cv_mae_pct": 17.85,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -7968,14 +10344,14 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 141673.0,
-          "target_bear": 116980.0,
-          "target_bull": 210742.0
+          "target_bear": 117178.0,
+          "target_bull": 210259.0
         },
         "long": {
-          "base_ret_pct": 2.39,
-          "bear_ret_pct": -31.07,
-          "bull_ret_pct": 49.52,
-          "up_prob": 52.2,
+          "base_ret_pct": 2.69,
+          "bear_ret_pct": -30.78,
+          "bull_ret_pct": 49.82,
+          "up_prob": 52.5,
           "cv_hit_rate": 57.9,
           "cv_mae_pct": 21.9,
           "drivers": [
@@ -7992,14 +10368,14 @@
               "impact_pct": 0.08
             }
           ],
-          "final_up_prob": 52.2,
+          "final_up_prob": 52.5,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 145394.0,
-          "target_bear": 97881.0,
-          "target_bull": 212318.0
+          "target_base": 145820.0,
+          "target_bear": 98292.0,
+          "target_bull": 212744.0
         }
       }
     },
@@ -8012,6 +10388,36 @@
       "chg_1d": -0.57,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.36,
+          "bear_ret_pct": -5.29,
+          "bull_ret_pct": 5.88,
+          "up_prob": 53.1,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 3.93,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.45
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.29
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.0
+            }
+          ],
+          "final_up_prob": 53.1,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "[2027 전망] AI 슈퍼사이클의 변곡점⋯삼성전자·SK하이닉스의 질주는 계속될까 - 포커스온경제",
+          "target_base": 69650.0,
+          "target_bear": 65729.0,
+          "target_bull": 73481.0
+        },
         "short": {
           "base_ret_pct": 0.44,
           "bear_ret_pct": -13.76,
@@ -8113,13 +10519,43 @@
       "chg_1d": -0.29,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.48,
+          "bear_ret_pct": -4.58,
+          "bull_ret_pct": 6.47,
+          "up_prob": 53.8,
+          "cv_hit_rate": 47.7,
+          "cv_mae_pct": 3.83,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.94
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.24
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.2
+            }
+          ],
+          "final_up_prob": 53.8,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 68929.0,
+          "target_bear": 65458.0,
+          "target_bull": 73038.0
+        },
         "short": {
-          "base_ret_pct": 2.84,
-          "bear_ret_pct": -8.9,
-          "bull_ret_pct": 18.48,
-          "up_prob": 59.9,
-          "cv_hit_rate": 44.6,
-          "cv_mae_pct": 9.18,
+          "base_ret_pct": 3.17,
+          "bear_ret_pct": -8.58,
+          "bull_ret_pct": 19.06,
+          "up_prob": 61.0,
+          "cv_hit_rate": 45.9,
+          "cv_mae_pct": 9.17,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8134,20 +10570,20 @@
               "impact_pct": -0.75
             }
           ],
-          "final_up_prob": 59.9,
-          "signal": "완만한 상승",
+          "final_up_prob": 61.0,
+          "signal": "강세 우위",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 70548.0,
-          "target_bear": 62495.0,
-          "target_bull": 81277.0
+          "target_base": 70775.0,
+          "target_bear": 62714.0,
+          "target_bull": 81675.0
         },
         "mid": {
-          "base_ret_pct": 1.08,
-          "bear_ret_pct": -20.64,
-          "bull_ret_pct": 35.34,
-          "up_prob": 51.9,
+          "base_ret_pct": 1.25,
+          "bear_ret_pct": -20.47,
+          "bull_ret_pct": 35.51,
+          "up_prob": 52.2,
           "cv_hit_rate": 53.5,
           "cv_mae_pct": 17.61,
           "drivers": [
@@ -8164,22 +10600,22 @@
               "impact_pct": -3.05
             }
           ],
-          "final_up_prob": 51.9,
-          "signal": "중립 관망",
+          "final_up_prob": 52.2,
+          "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 69341.0,
-          "target_bear": 54441.0,
-          "target_bull": 92843.0
+          "target_base": 69458.0,
+          "target_bear": 54558.0,
+          "target_bull": 92960.0
         },
         "long": {
-          "base_ret_pct": 6.23,
-          "bear_ret_pct": -14.36,
-          "bull_ret_pct": 61.02,
-          "up_prob": 56.3,
-          "cv_hit_rate": 48.8,
-          "cv_mae_pct": 27.86,
+          "base_ret_pct": 5.56,
+          "bear_ret_pct": -15.18,
+          "bull_ret_pct": 60.43,
+          "up_prob": 55.6,
+          "cv_hit_rate": 49.1,
+          "cv_mae_pct": 27.9,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -8194,14 +10630,14 @@
               "impact_pct": 4.84
             }
           ],
-          "final_up_prob": 56.3,
+          "final_up_prob": 55.6,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 72874.0,
-          "target_bear": 58749.0,
-          "target_bull": 110460.0
+          "target_base": 72414.0,
+          "target_bear": 58187.0,
+          "target_bull": 110055.0
         }
       }
     },
@@ -8214,11 +10650,41 @@
       "chg_1d": -0.13,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.58,
+          "bear_ret_pct": -5.34,
+          "bull_ret_pct": 6.63,
+          "up_prob": 53.9,
+          "cv_hit_rate": 52.1,
+          "cv_mae_pct": 4.2,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.9
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.22
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.06
+            }
+          ],
+          "final_up_prob": 53.9,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 153183.0,
+          "target_bear": 144167.0,
+          "target_bull": 162397.0
+        },
         "short": {
-          "base_ret_pct": 4.57,
-          "bear_ret_pct": -8.02,
-          "bull_ret_pct": 19.15,
-          "up_prob": 63.3,
+          "base_ret_pct": 4.41,
+          "bear_ret_pct": -8.18,
+          "bull_ret_pct": 19.0,
+          "up_prob": 62.9,
           "cv_hit_rate": 50.9,
           "cv_mae_pct": 9.49,
           "drivers": [
@@ -8235,14 +10701,14 @@
               "impact_pct": -0.18
             }
           ],
-          "final_up_prob": 63.3,
+          "final_up_prob": 62.9,
           "signal": "강세 우위",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 159260.0,
-          "target_bear": 140086.0,
-          "target_bull": 181465.0
+          "target_base": 159016.0,
+          "target_bear": 139842.0,
+          "target_bull": 181237.0
         },
         "mid": {
           "base_ret_pct": 12.26,
@@ -8315,13 +10781,43 @@
       "chg_1d": 0.06,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.0,
+          "bear_ret_pct": -4.78,
+          "bull_ret_pct": 4.1,
+          "up_prob": 50.0,
+          "cv_hit_rate": 50.7,
+          "cv_mae_pct": 2.81,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.69
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.33
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.21
+            }
+          ],
+          "final_up_prob": 50.0,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 170100.0,
+          "target_bear": 161969.0,
+          "target_bull": 177074.0
+        },
         "short": {
-          "base_ret_pct": 1.96,
-          "bear_ret_pct": -10.7,
-          "bull_ret_pct": 9.77,
-          "up_prob": 57.6,
-          "cv_hit_rate": 49.5,
-          "cv_mae_pct": 6.13,
+          "base_ret_pct": 1.81,
+          "bear_ret_pct": -10.86,
+          "bull_ret_pct": 9.86,
+          "up_prob": 57.0,
+          "cv_hit_rate": 48.5,
+          "cv_mae_pct": 6.15,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8336,22 +10832,22 @@
               "impact_pct": -0.71
             }
           ],
-          "final_up_prob": 57.6,
+          "final_up_prob": 57.0,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 173434.0,
-          "target_bear": 151899.0,
-          "target_bull": 186719.0
+          "target_base": 173179.0,
+          "target_bear": 151627.0,
+          "target_bull": 186872.0
         },
         "mid": {
-          "base_ret_pct": -0.35,
-          "bear_ret_pct": -24.38,
-          "bull_ret_pct": 17.33,
-          "up_prob": 49.3,
-          "cv_hit_rate": 52.7,
-          "cv_mae_pct": 12.09,
+          "base_ret_pct": -0.02,
+          "bear_ret_pct": -24.39,
+          "bull_ret_pct": 17.37,
+          "up_prob": 50.0,
+          "cv_hit_rate": 52.3,
+          "cv_mae_pct": 12.16,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8366,22 +10862,22 @@
               "impact_pct": -0.8
             }
           ],
-          "final_up_prob": 49.3,
+          "final_up_prob": 50.0,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 169505.0,
-          "target_bear": 128630.0,
-          "target_bull": 199578.0
+          "target_base": 170066.0,
+          "target_bear": 128613.0,
+          "target_bull": 199646.0
         },
         "long": {
-          "base_ret_pct": 9.24,
-          "bear_ret_pct": -17.04,
-          "bull_ret_pct": 27.43,
-          "up_prob": 60.3,
-          "cv_hit_rate": 60.9,
-          "cv_mae_pct": 12.42,
+          "base_ret_pct": 9.76,
+          "bear_ret_pct": -16.73,
+          "bull_ret_pct": 27.59,
+          "up_prob": 60.9,
+          "cv_hit_rate": 61.2,
+          "cv_mae_pct": 12.38,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8396,14 +10892,14 @@
               "impact_pct": 0.77
             }
           ],
-          "final_up_prob": 60.3,
+          "final_up_prob": 60.9,
           "signal": "강세 우위",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 185817.0,
-          "target_bear": 141115.0,
-          "target_bull": 216758.0
+          "target_base": 186702.0,
+          "target_bear": 141642.0,
+          "target_bull": 217031.0
         }
       }
     },
@@ -8416,6 +10912,36 @@
       "chg_1d": 0.85,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.21,
+          "bear_ret_pct": -4.02,
+          "bull_ret_pct": 4.27,
+          "up_prob": 47.6,
+          "cv_hit_rate": 52.1,
+          "cv_mae_pct": 3.09,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.7
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.39
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.27
+            }
+          ],
+          "final_up_prob": 47.6,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 235504.0,
+          "target_bear": 226513.0,
+          "target_bull": 246077.0
+        },
         "short": {
           "base_ret_pct": 0.27,
           "bear_ret_pct": -8.37,
@@ -8517,13 +11043,43 @@
       "chg_1d": -0.6,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.26,
+          "bear_ret_pct": -3.66,
+          "bull_ret_pct": 4.53,
+          "up_prob": 52.7,
+          "cv_hit_rate": 50.9,
+          "cv_mae_pct": 3.14,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.97
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.48
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.06
+            }
+          ],
+          "final_up_prob": 52.7,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 33236.0,
+          "target_bear": 31937.0,
+          "target_bull": 34652.0
+        },
         "short": {
           "base_ret_pct": 1.83,
-          "bear_ret_pct": -6.16,
-          "bull_ret_pct": 11.98,
+          "bear_ret_pct": -6.29,
+          "bull_ret_pct": 12.05,
           "up_prob": 58.5,
           "cv_hit_rate": 48.5,
-          "cv_mae_pct": 6.87,
+          "cv_mae_pct": 6.88,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8544,8 +11100,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 33757.0,
-          "target_bear": 31108.0,
-          "target_bull": 37121.0
+          "target_bear": 31065.0,
+          "target_bull": 37145.0
         },
         "mid": {
           "base_ret_pct": -1.15,
@@ -8618,12 +11174,42 @@
       "chg_1d": 1.73,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.65,
+          "bear_ret_pct": -4.09,
+          "bull_ret_pct": 6.19,
+          "up_prob": 56.0,
+          "cv_hit_rate": 54.5,
+          "cv_mae_pct": 3.29,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.85
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.44
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.24
+            }
+          ],
+          "final_up_prob": 56.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 177647.0,
+          "target_bear": 169281.0,
+          "target_bull": 187425.0
+        },
         "short": {
           "base_ret_pct": 2.76,
           "bear_ret_pct": -4.95,
-          "bull_ret_pct": 17.03,
+          "bull_ret_pct": 16.94,
           "up_prob": 61.3,
-          "cv_hit_rate": 52.3,
+          "cv_hit_rate": 52.1,
           "cv_mae_pct": 7.19,
           "drivers": [
             {
@@ -8646,15 +11232,15 @@
           "news_headline": "",
           "target_base": 181371.0,
           "target_bear": 167763.0,
-          "target_bull": 206558.0
+          "target_bull": 206399.0
         },
         "mid": {
           "base_ret_pct": -4.11,
-          "bear_ret_pct": -23.19,
-          "bull_ret_pct": 27.72,
+          "bear_ret_pct": -23.58,
+          "bull_ret_pct": 27.32,
           "up_prob": 41.5,
-          "cv_hit_rate": 43.9,
-          "cv_mae_pct": 16.52,
+          "cv_hit_rate": 45.5,
+          "cv_mae_pct": 16.43,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -8675,14 +11261,14 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 169246.0,
-          "target_bear": 135570.0,
-          "target_bull": 225426.0
+          "target_bear": 134881.0,
+          "target_bull": 224720.0
         },
         "long": {
-          "base_ret_pct": -1.29,
-          "bear_ret_pct": -7.09,
-          "bull_ret_pct": 62.67,
-          "up_prob": 48.5,
+          "base_ret_pct": -1.07,
+          "bear_ret_pct": -6.88,
+          "bull_ret_pct": 62.88,
+          "up_prob": 48.7,
           "cv_hit_rate": 33.7,
           "cv_mae_pct": 28.52,
           "drivers": [
@@ -8699,14 +11285,14 @@
               "impact_pct": 1.64
             }
           ],
-          "final_up_prob": 48.5,
+          "final_up_prob": 48.7,
           "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 174223.0,
-          "target_bear": 163986.0,
-          "target_bull": 287113.0
+          "target_base": 174611.0,
+          "target_bear": 164357.0,
+          "target_bull": 287483.0
         }
       }
     },
@@ -8719,13 +11305,43 @@
       "chg_1d": 3.11,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.02,
+          "bear_ret_pct": -3.53,
+          "bull_ret_pct": 3.62,
+          "up_prob": 50.3,
+          "cv_hit_rate": 52.3,
+          "cv_mae_pct": 3.52,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.34
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.23
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.04
+            }
+          ],
+          "final_up_prob": 50.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 43109.0,
+          "target_bear": 41579.0,
+          "target_bull": 44660.0
+        },
         "short": {
           "base_ret_pct": 0.05,
-          "bear_ret_pct": -7.22,
-          "bull_ret_pct": 9.78,
+          "bear_ret_pct": -7.28,
+          "bull_ret_pct": 9.84,
           "up_prob": 50.3,
           "cv_hit_rate": 45.7,
-          "cv_mae_pct": 8.17,
+          "cv_mae_pct": 8.18,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -8746,16 +11362,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 43122.0,
-          "target_bear": 39988.0,
-          "target_bull": 47315.0
+          "target_bear": 39962.0,
+          "target_bull": 47341.0
         },
         "mid": {
           "base_ret_pct": 1.61,
-          "bear_ret_pct": -12.5,
-          "bull_ret_pct": 23.82,
+          "bear_ret_pct": -12.56,
+          "bull_ret_pct": 23.85,
           "up_prob": 54.3,
-          "cv_hit_rate": 46.3,
-          "cv_mae_pct": 15.46,
+          "cv_hit_rate": 46.1,
+          "cv_mae_pct": 15.55,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8776,16 +11392,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 43794.0,
-          "target_bear": 37712.0,
-          "target_bull": 53366.0
+          "target_bear": 37687.0,
+          "target_bull": 53379.0
         },
         "long": {
-          "base_ret_pct": 5.26,
-          "bear_ret_pct": -10.2,
-          "bull_ret_pct": 42.48,
-          "up_prob": 58.1,
-          "cv_hit_rate": 47.7,
-          "cv_mae_pct": 27.07,
+          "base_ret_pct": 5.45,
+          "bear_ret_pct": -10.01,
+          "bull_ret_pct": 42.58,
+          "up_prob": 58.4,
+          "cv_hit_rate": 47.9,
+          "cv_mae_pct": 27.09,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8800,14 +11416,14 @@
               "impact_pct": -1.83
             }
           ],
-          "final_up_prob": 58.1,
+          "final_up_prob": 58.4,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 45367.0,
-          "target_bear": 38704.0,
-          "target_bull": 61409.0
+          "target_base": 45449.0,
+          "target_bear": 38786.0,
+          "target_bull": 61452.0
         }
       }
     },
@@ -8820,12 +11436,42 @@
       "chg_1d": 1.62,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.53,
+          "bear_ret_pct": -4.88,
+          "bull_ret_pct": 3.92,
+          "up_prob": 44.9,
+          "cv_hit_rate": 53.5,
+          "cv_mae_pct": 3.41,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.36
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.32
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.31
+            }
+          ],
+          "final_up_prob": 44.9,
+          "signal": "약세 주의",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 34317.0,
+          "target_bear": 32816.0,
+          "target_bull": 35852.0
+        },
         "short": {
-          "base_ret_pct": -0.97,
-          "bear_ret_pct": -11.99,
-          "bull_ret_pct": 9.01,
-          "up_prob": 45.8,
-          "cv_hit_rate": 46.1,
+          "base_ret_pct": -0.87,
+          "bear_ret_pct": -11.95,
+          "bull_ret_pct": 9.11,
+          "up_prob": 46.3,
+          "cv_hit_rate": 45.3,
           "cv_mae_pct": 8.04,
           "drivers": [
             {
@@ -8841,22 +11487,22 @@
               "impact_pct": -0.29
             }
           ],
-          "final_up_prob": 45.8,
+          "final_up_prob": 46.3,
           "signal": "약세 주의",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 34165.0,
-          "target_bear": 30363.0,
-          "target_bull": 37608.0
+          "target_base": 34200.0,
+          "target_bear": 30377.0,
+          "target_bull": 37643.0
         },
         "mid": {
-          "base_ret_pct": 1.08,
-          "bear_ret_pct": -25.94,
-          "bull_ret_pct": 20.39,
-          "up_prob": 52.3,
-          "cv_hit_rate": 44.3,
-          "cv_mae_pct": 16.77,
+          "base_ret_pct": 0.64,
+          "bear_ret_pct": -26.57,
+          "bull_ret_pct": 19.78,
+          "up_prob": 51.4,
+          "cv_hit_rate": 44.1,
+          "cv_mae_pct": 16.84,
           "drivers": [
             {
               "name": "기술·추세",
@@ -8871,14 +11517,14 @@
               "impact_pct": 0.8
             }
           ],
-          "final_up_prob": 52.3,
-          "signal": "완만한 상승",
+          "final_up_prob": 51.4,
+          "signal": "중립 관망",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 34873.0,
-          "target_bear": 25551.0,
-          "target_bull": 41535.0
+          "target_base": 34721.0,
+          "target_bear": 25333.0,
+          "target_bull": 41324.0
         },
         "long": {
           "base_ret_pct": 7.98,
@@ -8921,6 +11567,36 @@
       "chg_1d": 0.43,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.1,
+          "bear_ret_pct": -4.95,
+          "bull_ret_pct": 4.47,
+          "up_prob": 49.3,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 3.85,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.27
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.19
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.17
+            }
+          ],
+          "final_up_prob": 49.3,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 34965.0,
+          "target_bear": 33268.0,
+          "target_bull": 36564.0
+        },
         "short": {
           "base_ret_pct": 1.36,
           "bear_ret_pct": -12.43,
@@ -9022,13 +11698,43 @@
       "chg_1d": -0.52,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.21,
+          "bear_ret_pct": -8.05,
+          "bull_ret_pct": 5.68,
+          "up_prob": 48.9,
+          "cv_hit_rate": 53.3,
+          "cv_mae_pct": 3.24,
+          "drivers": [
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.54
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.29
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.23
+            }
+          ],
+          "final_up_prob": 48.9,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 573792.0,
+          "target_bear": 528712.0,
+          "target_bull": 607660.0
+        },
         "short": {
           "base_ret_pct": -0.76,
-          "bear_ret_pct": -22.62,
-          "bull_ret_pct": 10.21,
+          "bear_ret_pct": -22.71,
+          "bull_ret_pct": 10.1,
           "up_prob": 48.1,
-          "cv_hit_rate": 52.7,
-          "cv_mae_pct": 7.63,
+          "cv_hit_rate": 53.1,
+          "cv_mae_pct": 7.6,
           "drivers": [
             {
               "name": "반도체·섹터",
@@ -9049,8 +11755,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 570630.0,
-          "target_bear": 444935.0,
-          "target_bull": 633708.0
+          "target_bear": 444418.0,
+          "target_bull": 633075.0
         },
         "mid": {
           "base_ret_pct": 0.71,
@@ -9084,11 +11790,11 @@
         },
         "long": {
           "base_ret_pct": 9.03,
-          "bear_ret_pct": -73.54,
-          "bull_ret_pct": 41.21,
+          "bear_ret_pct": -73.72,
+          "bull_ret_pct": 41.61,
           "up_prob": 56.3,
           "cv_hit_rate": 72.1,
-          "cv_mae_pct": 24.67,
+          "cv_mae_pct": 24.73,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -9109,8 +11815,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 626922.0,
-          "target_bear": 152145.0,
-          "target_bull": 811958.0
+          "target_bear": 151110.0,
+          "target_bull": 814258.0
         }
       }
     },
@@ -9123,13 +11829,43 @@
       "chg_1d": -3.13,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.06,
+          "bear_ret_pct": -5.83,
+          "bull_ret_pct": 5.37,
+          "up_prob": 50.4,
+          "cv_hit_rate": 50.9,
+          "cv_mae_pct": 3.47,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.53
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.28
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.21
+            }
+          ],
+          "final_up_prob": 50.4,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 2232339.0,
+          "target_bear": 2100933.0,
+          "target_bull": 2350805.0
+        },
         "short": {
           "base_ret_pct": -0.29,
-          "bear_ret_pct": -14.6,
-          "bull_ret_pct": 12.18,
+          "bear_ret_pct": -14.39,
+          "bull_ret_pct": 12.36,
           "up_prob": 49.1,
-          "cv_hit_rate": 57.6,
-          "cv_mae_pct": 8.08,
+          "cv_hit_rate": 56.8,
+          "cv_mae_pct": 8.07,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -9150,16 +11886,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 2224530.0,
-          "target_bear": 1905274.0,
-          "target_bull": 2502736.0
+          "target_bear": 1909959.0,
+          "target_bull": 2506752.0
         },
         "mid": {
           "base_ret_pct": 3.28,
-          "bear_ret_pct": -33.94,
-          "bull_ret_pct": 35.0,
+          "bear_ret_pct": -32.55,
+          "bull_ret_pct": 35.48,
           "up_prob": 55.1,
-          "cv_hit_rate": 49.4,
-          "cv_mae_pct": 20.49,
+          "cv_hit_rate": 49.8,
+          "cv_mae_pct": 20.48,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -9180,16 +11916,16 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 2304177.0,
-          "target_bear": 1473799.0,
-          "target_bull": 3011850.0
+          "target_bear": 1504810.0,
+          "target_bull": 3022559.0
         },
         "long": {
           "base_ret_pct": 12.16,
-          "bear_ret_pct": -12.65,
-          "bull_ret_pct": 69.3,
+          "bear_ret_pct": -12.56,
+          "bull_ret_pct": 68.86,
           "up_prob": 60.7,
-          "cv_hit_rate": 67.2,
-          "cv_mae_pct": 27.71,
+          "cv_hit_rate": 67.4,
+          "cv_mae_pct": 27.63,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -9210,8 +11946,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 2502290.0,
-          "target_bear": 1948778.0,
-          "target_bull": 3777083.0
+          "target_bear": 1950786.0,
+          "target_bull": 3767267.0
         }
       }
     },
@@ -9224,13 +11960,43 @@
       "chg_1d": -3.09,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.43,
+          "bear_ret_pct": -5.65,
+          "bull_ret_pct": 6.62,
+          "up_prob": 53.0,
+          "cv_hit_rate": 49.3,
+          "cv_mae_pct": 3.8,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.22
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.18
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.11
+            }
+          ],
+          "final_up_prob": 53.0,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 157273.0,
+          "target_bear": 147752.0,
+          "target_bull": 166967.0
+        },
         "short": {
           "base_ret_pct": 1.47,
-          "bear_ret_pct": -12.39,
-          "bull_ret_pct": 15.91,
+          "bear_ret_pct": -12.48,
+          "bull_ret_pct": 15.76,
           "up_prob": 54.6,
-          "cv_hit_rate": 57.4,
-          "cv_mae_pct": 8.38,
+          "cv_hit_rate": 57.8,
+          "cv_mae_pct": 8.39,
           "drivers": [
             {
               "name": "거시·금리·환율",
@@ -9251,8 +12017,8 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 158902.0,
-          "target_bear": 137197.0,
-          "target_bull": 181515.0
+          "target_bear": 137056.0,
+          "target_bull": 181280.0
         },
         "mid": {
           "base_ret_pct": 4.3,
@@ -9325,11 +12091,41 @@
       "chg_1d": -0.31,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": 0.41,
+          "bear_ret_pct": -3.85,
+          "bull_ret_pct": 4.27,
+          "up_prob": 53.4,
+          "cv_hit_rate": 55.3,
+          "cv_mae_pct": 3.5,
+          "drivers": [
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.25
+            },
+            {
+              "name": "기술·추세",
+              "impact_pct": 0.1
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": -0.02
+            }
+          ],
+          "final_up_prob": 53.4,
+          "signal": "완만한 상승",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 64965.0,
+          "target_bear": 62209.0,
+          "target_bull": 67463.0
+        },
         "short": {
-          "base_ret_pct": 1.34,
-          "bear_ret_pct": -10.3,
-          "bull_ret_pct": 11.31,
-          "up_prob": 54.9,
+          "base_ret_pct": 1.58,
+          "bear_ret_pct": -10.06,
+          "bull_ret_pct": 11.56,
+          "up_prob": 55.8,
           "cv_hit_rate": 52.5,
           "cv_mae_pct": 8.48,
           "drivers": [
@@ -9346,14 +12142,14 @@
               "impact_pct": 0.32
             }
           ],
-          "final_up_prob": 54.9,
+          "final_up_prob": 55.8,
           "signal": "완만한 상승",
           "divergence": null,
           "news_score": 0.0,
           "news_headline": "",
-          "target_base": 65567.0,
-          "target_bear": 58036.0,
-          "target_bull": 72018.0
+          "target_base": 65722.0,
+          "target_bear": 58191.0,
+          "target_bull": 72179.0
         },
         "mid": {
           "base_ret_pct": 6.5,
@@ -9426,12 +12222,42 @@
       "chg_1d": 2.2,
       "last_date": "2026-12-30",
       "horizons": {
+        "day1": {
+          "base_ret_pct": -0.11,
+          "bear_ret_pct": -3.78,
+          "bull_ret_pct": 2.57,
+          "up_prob": 48.8,
+          "cv_hit_rate": 51.7,
+          "cv_mae_pct": 3.14,
+          "drivers": [
+            {
+              "name": "기술·추세",
+              "impact_pct": -0.36
+            },
+            {
+              "name": "거시·금리·환율",
+              "impact_pct": -0.34
+            },
+            {
+              "name": "반도체·섹터",
+              "impact_pct": 0.11
+            }
+          ],
+          "final_up_prob": 48.8,
+          "signal": "중립 관망",
+          "divergence": null,
+          "news_score": 0.0,
+          "news_headline": "",
+          "target_base": 39357.0,
+          "target_bear": 37911.0,
+          "target_bull": 40413.0
+        },
         "short": {
           "base_ret_pct": -1.28,
-          "bear_ret_pct": -11.5,
+          "bear_ret_pct": -11.43,
           "bull_ret_pct": 3.39,
           "up_prob": 43.9,
-          "cv_hit_rate": 46.5,
+          "cv_hit_rate": 46.9,
           "cv_mae_pct": 8.18,
           "drivers": [
             {
@@ -9453,7 +12279,7 @@
           "news_score": 0.0,
           "news_headline": "",
           "target_base": 38896.0,
-          "target_bear": 34869.0,
+          "target_bear": 34897.0,
           "target_bull": 40736.0
         },
         "mid": {
