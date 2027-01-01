@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MacroQuant AI v2 — 글로벌 거시·반도체 멀티시나리오 예측</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg: #0b1120; --card: #111827; --card2: #1e293b; --border: #1f2937;
@@ -52,9 +53,12 @@
     .prob-fill { height: 100%; }
     .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; place-items: center; padding: 16px; z-index: 50; }
     .modal-bg.open { display: grid; }
-    .modal { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 760px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    .h-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-    @media (max-width: 680px) { .h-grid { grid-template-columns: 1fr; } }
+    .modal { background: var(--card); border: 1px solid #334155; border-radius: 16px; max-width: 840px; width: 100%; padding: 20px; max-height: 92vh; overflow-y: auto; }
+    .chart-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .chart-canvas-wrap { position: relative; height: 270px; width: 100%; }
+    .h-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    @media (max-width: 680px) { .h-grid { grid-template-columns: 1fr; } .chart-canvas-wrap { height: 230px; } }
     .h-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
   </style>
 </head>
@@ -127,7 +131,7 @@
     <table>
       <thead>
         <tr>
-          <th>종목 (클릭 시 4시나리오 상세)</th>
+          <th>종목 (클릭 시 차트·4시나리오)</th>
           <th>현재가 (1D)</th>
           <th>상승 확률 · 신호</th>
           <th>기준 예측 (수익률)</th>
@@ -150,7 +154,257 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 const fmtPrice = (val, mkt) => val == null ? "-" : (mkt === "KR" ? `${Math.round(val).toLocaleString()}원` : `$${Number(val).toFixed(2)}`);
 const fmtPct = v => v == null ? "-" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%`;
 
-let STATE = { horizon: "day1", newsTab: "risk", nm: null, dash: null };
+let STATE = { horizon: "day1", newsTab: "risk", nm: null, dash: null, modalSym: null, chartMode: "short" };
+let DETAIL_CHART = null;
+
+// 현재가 시점(수직선) 및 현재가 수준(수평선) 표시용 인라인 플러그인
+const refLinePlugin = {
+  id: "refLinePlugin",
+  afterDatasetsDraw(chart) {
+    const opts = chart.options.plugins?.refLinePlugin;
+    if (!opts || !chart.chartArea) return;
+    const { ctx, chartArea, scales: { x, y } } = chart;
+    ctx.save();
+
+    const xPos = x.getPixelForValue(opts.todayIdx);
+    if (xPos >= chartArea.left && xPos <= chartArea.right) {
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xPos, chartArea.top);
+      ctx.lineTo(xPos, chartArea.bottom);
+      ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("현재", xPos, chartArea.top + 11);
+    }
+
+    const yPos = y.getPixelForValue(opts.curPrice);
+    if (yPos >= chartArea.top && yPos <= chartArea.bottom) {
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(chartArea.left, yPos);
+      ctx.lineTo(chartArea.right, yPos);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+};
+
+function addBusinessDays(dateStr, count) {
+  const out = [];
+  const d = new Date((dateStr || new Date().toISOString().slice(0, 10)) + "T00:00:00");
+  while (out.length < count) {
+    d.setDate(d.getDate() + 1);
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) {
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      out.push(`${mm}-${dd}`);
+    }
+  }
+  return out;
+}
+
+function destroyChart() {
+  if (DETAIL_CHART) {
+    DETAIL_CHART.destroy();
+    DETAIL_CHART = null;
+  }
+}
+
+function closeModal() {
+  destroyChart();
+  document.getElementById("modal-bg").classList.remove("open");
+}
+
+function renderStockChart(s, mode) {
+  destroyChart();
+  const canvas = document.getElementById("detail-chart");
+  if (!canvas || typeof Chart === "undefined") return;
+
+  const isShort = mode === "short";
+  const maxPast = isShort ? 20 : 60;
+  const maxFuture = isShort ? 5 : 60;
+
+  const rawDates = s.history?.dates || [];
+  const rawCloses = s.history?.closes || [];
+  const pastDates = rawDates.length ? rawDates.slice(-maxPast) : [s.last_date?.slice(2) || "현재"];
+  const pastCloses = rawCloses.length ? rawCloses.slice(-maxPast) : [s.price];
+
+  // 마지막 실제 종가가 현재가와 일치하도록 보정
+  pastCloses[pastCloses.length - 1] = s.price;
+
+  const todayIdx = pastCloses.length - 1;
+  const futureDates = addBusinessDays(s.last_date, maxFuture);
+
+  const horizonDefs = [
+    { key: "day1", offset: 1, tag: "+1D" },
+    { key: "short", offset: 5, tag: "+5D" },
+    { key: "mid", offset: 20, tag: "+20D" },
+    { key: "long", offset: 60, tag: "+60D" },
+  ];
+
+  const anchors = [{ offset: 0, base: s.price, bear: s.price, bull: s.price, tag: "현재" }];
+  const anchorTags = {};
+  for (const h of horizonDefs) {
+    const hd = s.horizons?.[h.key];
+    if (hd && h.offset <= maxFuture) {
+      anchors.push({
+        offset: h.offset,
+        base: hd.target_base,
+        bear: hd.target_bear,
+        bull: hd.target_bull,
+        tag: h.tag,
+      });
+      anchorTags[todayIdx + h.offset] = h.tag;
+    }
+  }
+
+  const lastOffset = anchors[anchors.length - 1].offset;
+  const trimmedFuture = futureDates.slice(0, lastOffset);
+  const labels = [
+    ...pastDates.map(d => (d.length === 8 ? d.slice(3) : d)),
+    ...trimmedFuture.map((d, idx) => {
+      const tag = anchorTags[todayIdx + idx + 1];
+      return tag ? `${d} (${tag})` : d;
+    }),
+  ];
+
+  const totalLen = labels.length;
+  const histData = new Array(totalLen).fill(null);
+  const baseData = new Array(totalLen).fill(null);
+  const bullData = new Array(totalLen).fill(null);
+  const bearData = new Array(totalLen).fill(null);
+  const anchorPointRadius = new Array(totalLen).fill(0);
+
+  for (let i = 0; i <= todayIdx; i++) histData[i] = pastCloses[i];
+  anchorPointRadius[todayIdx] = 4.5;
+
+  // 각 예측 구간 사이를 선형 보간해 끊김 없는 콘(Fan) 생성 + 실제 예측 시점에만 포인트 점 표시
+  for (let a = 0; a < anchors.length - 1; a++) {
+    const p1 = anchors[a];
+    const p2 = anchors[a + 1];
+    const span = p2.offset - p1.offset;
+    for (let step = 0; step <= span; step++) {
+      const t = step / span;
+      const idx = todayIdx + p1.offset + step;
+      baseData[idx] = p1.base + (p2.base - p1.base) * t;
+      bullData[idx] = p1.bull + (p2.bull - p1.bull) * t;
+      bearData[idx] = p1.bear + (p2.bear - p1.bear) * t;
+    }
+    anchorPointRadius[todayIdx + p2.offset] = 5;
+  }
+
+  const histPointRadius = histData.map((_, i) => (i === todayIdx ? 5 : 0));
+
+  DETAIL_CHART = new Chart(canvas.getContext("2d"), {
+    type: "line",
+    plugins: [refLinePlugin],
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "실제 주가",
+          data: histData,
+          borderColor: "#38bdf8",
+          backgroundColor: "rgba(56, 189, 248, 0.12)",
+          borderWidth: 2.2,
+          pointRadius: histPointRadius,
+          pointBackgroundColor: "#ffffff",
+          pointBorderColor: "#38bdf8",
+          pointBorderWidth: 2,
+          tension: 0.12,
+          fill: false,
+        },
+        {
+          label: "낙관 (85%)",
+          data: bullData,
+          borderColor: "rgba(34, 197, 94, 0.85)",
+          borderWidth: 1.5,
+          borderDash: [4, 4],
+          pointRadius: anchorPointRadius.map(r => (r ? 3.5 : 0)),
+          pointBackgroundColor: "#22c55e",
+          fill: false,
+          tension: 0,
+        },
+        {
+          label: "비관 (15%)",
+          data: bearData,
+          borderColor: "rgba(239, 68, 68, 0.85)",
+          backgroundColor: "rgba(56, 189, 248, 0.13)",
+          borderWidth: 1.5,
+          borderDash: [4, 4],
+          pointRadius: anchorPointRadius.map(r => (r ? 3.5 : 0)),
+          pointBackgroundColor: "#ef4444",
+          fill: "-1",
+          tension: 0,
+        },
+        {
+          label: "기준 예측 (50%)",
+          data: baseData,
+          borderColor: "#facc15",
+          borderWidth: 2.5,
+          borderDash: [6, 3],
+          pointRadius: anchorPointRadius,
+          pointBackgroundColor: "#facc15",
+          pointBorderColor: "#0b1120",
+          pointBorderWidth: 1.5,
+          fill: false,
+          tension: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        refLinePlugin: { todayIdx, curPrice: s.price },
+        legend: {
+          labels: { color: "#cbd5e1", boxWidth: 14, font: { size: 11 } },
+        },
+        tooltip: {
+          backgroundColor: "rgba(15, 23, 42, 0.95)",
+          borderColor: "#334155",
+          borderWidth: 1,
+          titleColor: "#f8fafc",
+          bodyColor: "#e2e8f0",
+          filter: item => !(item.dataIndex === todayIdx && item.datasetIndex > 0),
+          callbacks: {
+            label(ctx) {
+              const v = ctx.parsed.y;
+              if (v == null) return "";
+              const diffPct = ((v / s.price) - 1) * 100;
+              const lbl = ctx.dataIndex === todayIdx ? "현재가" : ctx.dataset.label;
+              const pctTxt = ctx.dataIndex > todayIdx ? ` (${fmtPct(diffPct)})` : "";
+              return ` ${lbl}: ${fmtPrice(v, s.market)}${pctTxt}`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#94a3b8", maxTicksLimit: 9, font: { size: 11 } },
+          grid: { color: "rgba(30, 41, 59, 0.55)" },
+        },
+        y: {
+          ticks: {
+            color: "#94a3b8",
+            font: { size: 11 },
+            callback: v => (s.market === "KR" ? `${Math.round(v).toLocaleString()}원` : `$${Number(v).toFixed(0)}`),
+          },
+          grid: { color: "rgba(30, 41, 59, 0.55)" },
+        },
+      },
+    },
+  });
+}
 
 async function init() {
   try {
@@ -160,7 +414,6 @@ async function init() {
     ]);
     if (r1.ok) STATE.nm = await r1.json();
     if (r2.ok) STATE.dash = await r2.json();
-    // 1거래일 데이터 생성 전이면 자동으로 5거래일 탭으로 폴백
     if (STATE.dash?.stocks?.length && !STATE.dash.stocks[0].horizons?.day1) {
       STATE.horizon = "short";
       document.querySelectorAll("[data-h]").forEach(b => b.classList.toggle("active", b.dataset.h === "short"));
@@ -269,9 +522,19 @@ function renderTable() {
   }).join("");
 }
 
+function setChartMode(mode) {
+  STATE.chartMode = mode;
+  document.querySelectorAll("[data-cmode]").forEach(b => b.classList.toggle("active", b.dataset.cmode === mode));
+  const s = (STATE.dash?.stocks || []).find(x => x.symbol === STATE.modalSym);
+  if (s) renderStockChart(s, mode);
+}
+
 function openDetail(sym) {
   const s = (STATE.dash?.stocks || []).find(x => x.symbol === sym);
   if (!s) return;
+  STATE.modalSym = sym;
+  STATE.chartMode = (STATE.horizon === "mid" || STATE.horizon === "long") ? "full" : "short";
+
   const labels = {
     day1: "익일 (1거래일)",
     short: "단기 (5거래일)",
@@ -294,20 +557,37 @@ function openDetail(sym) {
       </div>`;
   }).join("");
 
+  const hasHist = Boolean(s.history?.closes?.length);
   const sFocus = s.horizons.day1 || s.horizons.short || {};
+
   document.getElementById("modal-content").innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:start;">
+    <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
       <div>
         <h2 style="margin:0;">${esc(s.name)} <span style="font-size:0.85rem; color:var(--muted);">${esc(s.symbol)}</span></h2>
-        <div class="sub">${esc(s.market)} · ${esc(s.group)} · 기준가 ${fmtPrice(s.price, s.market)} (${s.last_date})</div>
+        <div class="sub">${esc(s.market)} · ${esc(s.group)} · 현재가 <strong style="color:#fff;">${fmtPrice(s.price, s.market)}</strong> (${s.last_date})</div>
       </div>
-      <button class="btn" onclick="document.getElementById('modal-bg').classList.remove('open')">닫기</button>
+      <button class="btn" onclick="closeModal()">닫기</button>
     </div>
+
+    <div class="chart-box">
+      <div class="chart-head">
+        <span style="font-size:0.84rem; font-weight:700; color:#e2e8f0;">실제 주가 &amp; 예측 시나리오 차트</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn ${STATE.chartMode==='short'?'active':''}" data-cmode="short" onclick="setChartMode('short')" style="padding:4px 10px; font-size:0.75rem;">단기 확대 (1D·5D)</button>
+          <button class="btn ${STATE.chartMode==='full'?'active':''}" data-cmode="full" onclick="setChartMode('full')" style="padding:4px 10px; font-size:0.75rem;">전체 추세 (1D~60D)</button>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap"><canvas id="detail-chart"></canvas></div>
+      ${hasHist ? "" : `<div style="margin-top:6px; font-size:0.75rem; color:#fbbf24;">※ Actions를 1회 실행하면 최근 60거래일 과거 주가 흐름이 함께 그려집니다.</div>`}
+    </div>
+
     <div class="h-grid">${cards}</div>
     ${sFocus.divergence ? `<div style="margin:8px 0; padding:10px; border-radius:8px; background:rgba(245,158,11,0.15); color:#fbbf24; font-size:0.85rem;">⚠ ${esc(sFocus.divergence)}</div>` : ""}
     ${sFocus.news_headline ? `<div style="margin-top:10px; font-size:0.83rem; color:#cbd5e1;"><strong>최근 연관 뉴스:</strong> ${esc(sFocus.news_headline)}</div>` : ""}
   `;
+
   document.getElementById("modal-bg").classList.add("open");
+  renderStockChart(s, STATE.chartMode);
 }
 
 document.querySelectorAll("[data-h]").forEach(btn => btn.addEventListener("click", () => {
@@ -336,7 +616,10 @@ document.getElementById("stock-tbody").addEventListener("click", e => {
   if (row) openDetail(row.dataset.sym);
 });
 document.getElementById("modal-bg").addEventListener("click", e => {
-  if (e.target.id === "modal-bg") e.target.classList.remove("open");
+  if (e.target.id === "modal-bg") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
 });
 
 init();
