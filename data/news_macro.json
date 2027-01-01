@@ -43,8 +43,8 @@
     }
   },
   "news": {
-    "updated_at_kst": "2027-01-01 22:39 KST",
-    "analyzed_count": 44,
+    "updated_at_kst": "2027-01-01 22:45 KST",
+    "analyzed_count": 43,
     "overall": {
       "score": 41,
       "level": "주의",
@@ -53,7 +53,7 @@
     "briefing": [
       "글로벌 거시 환경은 '중립·순환매'(50점) 국면이며, 미 10년물 5.2% · VIX 17.69 · 원/달러 1326.8원 흐름입니다.",
       "뉴스 레이더 종합 위험도는 41점(주의)으로, 현재 '관세·규제'(41점) 부문의 경계감이 가장 높습니다.",
-      "최근 48시간 기사 44건 중 주요 악재 4건, 호재 0건이 감지되었습니다. 핵심 헤드라인: \"中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루\""
+      "최근 48시간 기사 43건 중 주요 악재 4건, 호재 0건이 감지되었습니다. 핵심 헤드라인: \"中, 미국의 AI 반도체 수출 규제에 단계적 보복 검토…美·中 무역갈등 재점화 가능성 - 더구루\""
     ],
     "categories": {
       "macro": {
@@ -72,12 +72,12 @@
     "ticker_news": {
       "QQQ": {
         "score": 0.0,
-        "count": 4,
+        "count": 3,
         "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
       },
       "MU": {
         "score": 0.0,
-        "count": 12,
+        "count": 11,
         "top_headline": "Micron vs. Sandisk: Which Stock Could Win Big as the AI Memory Boom Faces a Major Test in 2027? - Nasdaq"
       },
       "AVGO": {
@@ -108,12 +108,12 @@
       "AMD": {
         "score": 0.0,
         "count": 2,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail"
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
       },
       "INTC": {
         "score": 0.0,
         "count": 1,
-        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Globe and Mail"
+        "top_headline": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price. - The Motley Fool"
       },
       "240810.KQ": {
         "score": 0.0,
@@ -157,8 +157,8 @@
       }
     },
     "group_news": {
-      "지수·ETF": 0.0,
       "반도체 코어": 0.0,
+      "지수·ETF": 0.0,
       "장비·소부장": 0.0,
       "빅테크·AI": 0.0
     },
