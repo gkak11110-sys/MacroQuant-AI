@@ -20,7 +20,10 @@ from config import DATA_DIR, FRED_SERIES, KST, MACRO_TICKERS, UNIVERSE
 os.makedirs(DATA_DIR, exist_ok=True)
 MACRO_CSV_PATH = os.path.join(DATA_DIR, "macro_history.csv")
 NEWS_MACRO_JSON = os.path.join(DATA_DIR, "news_macro.json")
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
+}
 
 # 자동 실적 발표일 감시 대상 (글로벌 AI·반도체 풍향계 8종목)
 EARNINGS_WATCH = [
@@ -35,16 +38,38 @@ EARNINGS_WATCH = [
 ]
 
 # FOMC · 미국 CPI · 삼성전자 잠정실적 등 확정 거시 일정을 코드에 고정하고 싶을 때 추가
-# 형식 예시:
-# {"date": "2027-01-27", "title": "FOMC 금리 결정", "category": "거시", "impact": "high", "symbols": []}
 MANUAL_EVENTS = []
 
 RSS_QUERIES = [
-    {"query": "반도체 관세 OR 수출규제 OR 삼성전자 OR SK하이닉스 OR HBM", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
-    {"query": "연준 금리 OR 미국 증시 OR 환율 OR AI 규제 OR 전력기기", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
-    {"query": "NVIDIA OR TSMC OR ASML OR semiconductor tariff OR chip export control", "lang": "en", "gl": "US", "ceid": "US:en"},
-    {"query": "Federal Reserve rate OR US inflation OR recession OR AI data center power", "lang": "en", "gl": "US", "ceid": "US:en"},
-    {"query": "Microsoft OR Apple OR Broadcom OR Micron OR AMD stock earnings", "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"query": "(반도체 OR 관세 OR 삼성전자 OR SK하이닉스 OR HBM) when:4d", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"query": "(연준 OR 금리 OR 미국 증시 OR 환율 OR 전력기기) when:4d", "lang": "ko", "gl": "KR", "ceid": "KR:ko"},
+    {"query": "(NVIDIA OR TSMC OR ASML OR semiconductor OR tariff) when:4d", "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"query": "(Federal Reserve OR inflation OR recession OR AI data center) when:4d", "lang": "en", "gl": "US", "ceid": "US:en"},
+    {"query": "(Microsoft OR Apple OR Broadcom OR Micron OR AMD stock) when:4d", "lang": "en", "gl": "US", "ceid": "US:en"},
+]
+
+# 구글 뉴스 차단·휴장일 대비 직접 RSS 피드 (항상 병행 수집)
+DIRECT_RSS_FEEDS = [
+    {
+        "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA,TSM,ASML,AVGO,AMD,MU,MSFT,AAPL&region=US&lang=en-US",
+        "lang": "en",
+        "source": "Yahoo Finance",
+    },
+    {
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839135",
+        "lang": "en",
+        "source": "CNBC Markets",
+    },
+    {
+        "url": "https://www.hankyung.com/feed/finance",
+        "lang": "ko",
+        "source": "한국경제",
+    },
+    {
+        "url": "https://www.mk.co.kr/rss/50200011/",
+        "lang": "ko",
+        "source": "매일경제",
+    },
 ]
 
 RISK_LEXICON = {
@@ -53,13 +78,13 @@ RISK_LEXICON = {
         "ko": {
             "금리 인상": 20, "매파": 15, "스태그플레이션": 24, "경기 침체": 22, "침체 우려": 18,
             "물가 쇼크": 20, "인플레이션 재점화": 18, "국채금리 급등": 16, "환율 급등": 15,
-            "유가 급등": 14, "긴축": 14, "파월 경고": 16, "신용경색": 22,
+            "유가 급등": 14, "긴축": 14, "파월 경고": 16, "신용경색": 22, "금리": 6, "환율": 6,
             "금리 인하": -14, "물가 둔화": -12, "연착륙": -12, "비둘기파": -12, "환율 안정": -8,
         },
         "en": {
             "rate hike": 20, "hawkish": 15, "stagflation": 24, "recession": 22, "inflation surge": 20,
             "hotter than expected": 16, "yield spike": 16, "higher for longer": 16, "tightening": 14,
-            "rate cut": -14, "cooling inflation": -12, "soft landing": -12, "dovish": -12,
+            "inflation": 7, "fed": 5, "rate cut": -14, "cooling inflation": -12, "soft landing": -12, "dovish": -12,
         },
     },
     "policy": {
@@ -81,16 +106,16 @@ RISK_LEXICON = {
         "ko": {
             "어닝 쇼크": 22, "실적 하회": 18, "가이던스 하향": 22, "투자의견 하향": 16,
             "재고 과잉": 16, "감산": 14, "수율 문제": 18, "발주 취소": 22, "납품 지연": 16,
-            "AI 거품": 16, "고점 논란": 14, "급락": 16, "폭락": 20, "적자 전환": 18,
+            "AI 거품": 16, "고점 논란": 14, "급락": 16, "폭락": 20, "적자 전환": 18, "하락": 8, "약세": 8,
             "어닝 서프라이즈": -16, "실적 상회": -14, "사상 최대": -12, "대규모 수주": -16,
-            "공급 계약": -14, "증설": -10, "목표가 상향": -12, "신고가": -10,
+            "공급 계약": -14, "증설": -10, "목표가 상향": -12, "신고가": -10, "강세": -8, "반등": -8, "상승": -6,
         },
         "en": {
             "earnings miss": 22, "guidance cut": 22, "lowered outlook": 20, "downgrade": 16,
             "oversupply": 16, "yield issue": 18, "order cut": 22, "delay": 14, "ai bubble": 16,
-            "sell-off": 15, "selloff": 15, "plunge": 18, "slump": 15, "weak demand": 18,
+            "sell-off": 15, "selloff": 15, "plunge": 18, "slump": 15, "weak demand": 18, "drop": 8, "falls": 8, "slide": 8,
             "earnings beat": -16, "raises guidance": -18, "upgrade": -12, "record revenue": -14,
-            "strong demand": -14, "major order": -14, "rally": -10, "surge": -10,
+            "strong demand": -14, "major order": -14, "rally": -10, "surge": -10, "jumps": -9, "gains": -7, "soars": -10,
         },
     },
 }
@@ -149,6 +174,20 @@ def sanitize(obj):
     if isinstance(obj, (np.integer, int)):
         return int(obj)
     return obj
+
+
+def load_previous_news() -> dict | None:
+    if not os.path.exists(NEWS_MACRO_JSON):
+        return None
+    try:
+        with open(NEWS_MACRO_JSON, "r", encoding="utf-8") as f:
+            prev = json.load(f)
+        news = prev.get("news")
+        if isinstance(news, dict) and news.get("analyzed_count", 0) > 0:
+            return news
+    except Exception:
+        pass
+    return None
 
 
 def fetch_fred_series(series_id: str, lag_days: int, yoy: bool) -> pd.Series | None:
@@ -274,7 +313,7 @@ def build_macro_dataset() -> tuple[pd.DataFrame, dict]:
             "US10Y": {"val": round(tnx, 2), "chg20": round(tnx_chg, 2), "unit": "%", "name": "미 국채 10년"},
             "VIX": {"val": round(vix, 2), "chg20": round(vix - prev_vix, 2), "unit": "", "name": "공포지수 VIX"},
             "USDKRW": {"val": round(krw, 1), "chg20": round(krw_chg, 2), "unit": "원", "name": "원/달러 환율"},
-            "SOX": {"val": round(sox_now, 1), "chg20": round(sox_chg, 2), "unit": "%", "name": "필라델피아 반도체"},
+            "SOX": {"val": round(sox_now, 1), "chg20": round(sox_chg, 2), "unit": "pt", "name": "필라델피아 반도체"},
             "T10Y2Y": {"val": round(t10y2y, 2), "chg20": 0.0, "unit": "%p", "name": "장단기 금리차"},
             "CPI": {"val": round(cpi_yoy, 2), "chg20": 0.0, "unit": "%", "name": "미국 CPI(YoY)"},
         },
@@ -291,35 +330,74 @@ def norm_key(title: str) -> str:
     return re.sub(r"[^a-zA-Z0-9가-힣]", "", t.lower())[:45]
 
 
+def _parse_entry_time(entry, fallback: datetime) -> datetime:
+    t_struct = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
+    if t_struct:
+        try:
+            return datetime(*t_struct[:6], tzinfo=timezone.utc)
+        except Exception:
+            pass
+    return fallback
+
+
 def collect_news() -> list[dict]:
-    print("[2/4] 한·영 RSS 뉴스 수집 시작...", flush=True)
+    print("[2/4] 한·영 다중 소스 RSS 뉴스 수집 시작...", flush=True)
     items = []
     now = datetime.now(timezone.utc)
-    cutoff = now - timedelta(hours=48)
+    cutoff = now - timedelta(hours=96)  # 주말·공휴일 대응 4일 창
 
+    g_cnt = 0
     for cfg in RSS_QUERIES:
         url = (
             f"https://news.google.com/rss/search?q={quote(cfg['query'])}"
             f"&hl={cfg['lang']}&gl={cfg['gl']}&ceid={cfg['ceid']}"
         )
         try:
-            resp = requests.get(url, timeout=10, headers=HEADERS)
+            resp = requests.get(url, timeout=8, headers=HEADERS)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
-            for entry in feed.entries[:25]:
-                pub = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc) if getattr(entry, "published_parsed", None) else now
+            for entry in feed.entries[:40]:
+                pub = _parse_entry_time(entry, now)
                 if pub < cutoff:
+                    continue
+                title = clean_text(entry.get("title", ""))
+                if not title:
                     continue
                 src = entry.source.title if hasattr(entry, "source") and hasattr(entry.source, "title") else "Google News"
                 items.append({
-                    "title": clean_text(entry.get("title", "")),
+                    "title": title,
                     "link": entry.get("link", ""),
                     "source": src,
                     "lang": cfg["lang"],
                     "pub_utc": pub,
                 })
+                g_cnt += 1
         except Exception as e:
-            print(f"[WARN] RSS 스킵 ({cfg['lang']}): {e}", flush=True)
+            print(f"[WARN] Google RSS 스킵 ({cfg['lang']}): {e}", flush=True)
+
+    d_cnt = 0
+    for cfg in DIRECT_RSS_FEEDS:
+        try:
+            resp = requests.get(cfg["url"], timeout=8, headers=HEADERS)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+            for entry in feed.entries[:30]:
+                pub = _parse_entry_time(entry, now)
+                if pub < cutoff:
+                    continue
+                title = clean_text(entry.get("title", ""))
+                if not title:
+                    continue
+                items.append({
+                    "title": title,
+                    "link": entry.get("link", ""),
+                    "source": cfg["source"],
+                    "lang": cfg["lang"],
+                    "pub_utc": pub,
+                })
+                d_cnt += 1
+        except Exception as e:
+            print(f"[WARN] Direct RSS 스킵 ({cfg['source']}): {e}", flush=True)
 
     items.sort(key=lambda x: x["pub_utc"], reverse=True)
     seen, unique = set(), []
@@ -328,7 +406,7 @@ def collect_news() -> list[dict]:
         if k and k not in seen:
             seen.add(k)
             unique.append(it)
-    print(f"[2/4] 중복 제거 후 뉴스 {len(unique)}건 확보", flush=True)
+    print(f"[2/4] 수집 완료 (Google {g_cnt}건 + 직접RSS {d_cnt}건 -> 중복제거 {len(unique)}건)", flush=True)
     return unique
 
 
@@ -354,16 +432,20 @@ def batch_translate(titles: list[str]) -> list[str]:
     return out
 
 
-def analyze_news(macro_snapshot: dict) -> dict:
+def analyze_news(macro_snapshot: dict, prev_news: dict | None = None) -> dict:
     articles = collect_news()
+    if not articles and prev_news:
+        print("[WARN] 신규 뉴스 0건 -> 기존 뉴스 데이터 유지", flush=True)
+        return prev_news
+
     now = datetime.now(timezone.utc)
     analyzed = []
 
     for art in articles:
         txt = art["title"].lower()
         lang = art["lang"]
-        age_h = (now - art["pub_utc"]).total_seconds() / 3600.0
-        decay = 1.0 if age_h <= 6 else (0.65 if age_h <= 24 else 0.35)
+        age_h = max(0.0, (now - art["pub_utc"]).total_seconds() / 3600.0)
+        decay = 1.0 if age_h <= 12 else (0.7 if age_h <= 36 else 0.4)
 
         cat_scores = {"macro": 0.0, "policy": 0.0, "semi_ai": 0.0}
         for ck, cdata in RISK_LEXICON.items():
@@ -390,7 +472,7 @@ def analyze_news(macro_snapshot: dict) -> dict:
             **art,
             "risk_score": round(raw, 1),
             "cat_scores": cat_scores,
-            "category": RISK_LEXICON.get(pcat, {}).get("name", "일반"),
+            "category": RISK_LEXICON.get(pcat, {}).get("name", "시장 일반"),
             "symbols": matched_syms[:6],
             "groups": list(matched_groups),
         })
@@ -407,10 +489,22 @@ def analyze_news(macro_snapshot: dict) -> dict:
         for ck, cdata in RISK_LEXICON.items()
     }
 
-    top_risks = sorted([a for a in analyzed if a["risk_score"] > 2], key=lambda x: x["risk_score"], reverse=True)[:10]
-    top_pos = sorted([a for a in analyzed if a["risk_score"] < -2], key=lambda x: x["risk_score"])[:6]
+    top_risks = sorted([a for a in analyzed if a["risk_score"] > 1], key=lambda x: x["risk_score"], reverse=True)[:10]
+    top_pos = sorted([a for a in analyzed if a["risk_score"] < -1], key=lambda x: x["risk_score"])[:8]
 
-    en_sel = [a for a in (top_risks + top_pos) if a["lang"] == "en"]
+    # 휴장일 등으로 강한 키워드 기사가 없더라도 최신 주요 기사가 비지 않게 보완
+    if not top_risks and analyzed:
+        top_risks = analyzed[:6]
+    if not top_pos and analyzed:
+        pos_fallback = [a for a in analyzed if a not in top_risks][:6]
+        top_pos = pos_fallback or analyzed[:6]
+
+    en_sel = []
+    seen_en = set()
+    for a in (top_risks + top_pos):
+        if a["lang"] == "en" and id(a) not in seen_en:
+            seen_en.add(id(a))
+            en_sel.append(a)
     for art, ko in zip(en_sel, batch_translate([a["title"] for a in en_sel])):
         art["title_ko"] = ko
 
@@ -426,10 +520,13 @@ def analyze_news(macro_snapshot: dict) -> dict:
             group_news[g] = group_news.get(g, 0.0) + a["risk_score"]
 
     top_cat = max(cat_gauges.values(), key=lambda x: x["score"])
+    risk_cnt = sum(1 for a in analyzed if a["risk_score"] > 1)
+    pos_cnt = sum(1 for a in analyzed if a["risk_score"] < -1)
+
     briefing = [
         f"글로벌 거시 환경은 '{macro_snapshot['regime_label']}'({macro_snapshot['regime_score']}점) 국면이며, 미 10년물 {macro_snapshot['indicators']['US10Y']['val']}% · VIX {macro_snapshot['indicators']['VIX']['val']} · 원/달러 {macro_snapshot['indicators']['USDKRW']['val']}원 흐름입니다.",
         f"뉴스 레이더 종합 위험도는 {overall}점({level})으로, 현재 '{top_cat['name']}'({top_cat['score']}점) 부문의 경계감이 가장 높습니다.",
-        f"최근 48시간 기사 {len(analyzed)}건 중 주요 악재 {len(top_risks)}건, 호재 {len(top_pos)}건이 감지되었습니다."
+        f"최근 96시간 기사 {len(analyzed)}건 중 주요 악재 {risk_cnt}건, 호재 {pos_cnt}건이 감지되었습니다."
         + (f" 핵심 헤드라인: \"{top_risks[0].get('title_ko', top_risks[0]['title'])}\"" if top_risks else " 뚜렷한 돌발 대형 악재는 없습니다."),
     ]
 
@@ -499,7 +596,6 @@ def collect_upcoming_events() -> list[dict]:
     today_kst = datetime.now(KST).date()
     events = []
 
-    # 1) 코드에 등록된 확정 거시·실적 일정
     for ev in MANUAL_EVENTS:
         d = _to_date(ev.get("date"))
         if d is None or d < today_kst - timedelta(days=1) or d > today_kst + timedelta(days=90):
@@ -513,7 +609,6 @@ def collect_upcoming_events() -> list[dict]:
             "source": "manual",
         })
 
-    # 2) 글로벌 핵심 AI·반도체 8종목 실적 발표일 자동 조회 (총 25초 예산)
     t_start = time.time()
     for item in EARNINGS_WATCH:
         if time.time() - t_start > 25:
@@ -542,8 +637,9 @@ def collect_upcoming_events() -> list[dict]:
 
 def run_macro_news():
     t0 = time.time()
+    prev_news = load_previous_news()
     _, macro_snap = build_macro_dataset()
-    news_data = analyze_news(macro_snap)
+    news_data = analyze_news(macro_snap, prev_news=prev_news)
     events_data = collect_upcoming_events()
     payload = sanitize({"macro": macro_snap, "news": news_data, "events": events_data})
     with open(NEWS_MACRO_JSON, "w", encoding="utf-8") as f:
