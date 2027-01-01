@@ -5,6 +5,7 @@ DATA_DIR = "data"
 
 # 예측 기간 (거래일 기준: 단기 1주 / 중기 1개월 / 장기 1분기)
 HORIZONS = {
+    "day1": {"days": 1, "label": "익일 (1거래일)", "news_weight": 1.35, "macro_weight": 0.2},
     "short": {"days": 5, "label": "단기 (5거래일)", "news_weight": 1.0, "macro_weight": 0.4},
     "mid": {"days": 20, "label": "중기 (20거래일)", "news_weight": 0.45, "macro_weight": 0.75},
     "long": {"days": 60, "label": "장기 (60거래일)", "news_weight": 0.15, "macro_weight": 1.0},
